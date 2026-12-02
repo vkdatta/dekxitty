@@ -414,7 +414,7 @@ function fixCapsBlocks(doc, root) {
 
 // Commands that just wrap text: keep the content, drop the command.
 const LX_WRAP = new Set(["text","textbf","textit","textrm","textsf","texttt","textnormal","textsc","textsl","mbox","hbox",
-  "mathbf","mathrm","mathit","mathsf","mathtt","mathcal","mathbb","mathfrak","boldsymbol","bm","operatorname","emph","underline","overline","vec","hat","bar","tilde","displaystyle","textstyle"]);
+  "mathbf","mathrm","mathit","mathsf","mathtt","mathcal","mathbb","mathfrak","boldsymbol","bm","operatorname","emph","underline","overline","vec","hat","bar","tilde","displaystyle","textstyle","boxed"]);
 const LX_SYM = {
   times: "x", cdot: "·", div: "÷", pm: "±", mp: "∓", leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠",
   approx: "≈", equiv: "≡", sim: "~", propto: "∝", infty: "∞", rightarrow: "→", to: "→", leftarrow: "←", Rightarrow: "⇒",
@@ -495,7 +495,14 @@ function lxConvert(s, math) {
         out += s[i]; i++; continue;                         // unknown command: leave untouched
       }
       const n = s[i + 1];
-      if (n === "\\") { out += " "; i += 2; continue; }
+      if (n === "\\") {
+        // Doubled backslash from an extra escaping step (\\text{..}, \\times, \\%): the page's
+        // LaTeX was escaped once too often. If a real command or escape follows, drop one "\".
+        const after = s.slice(i + 2, i + 42);
+        const dm = /^([A-Za-z]+)/.exec(after);
+        if ((dm && (LX_KNOWN.has(dm[1]) || dm[1] === "boxed")) || /^[%$&#_{}]/.test(after)) { i++; continue; }
+        out += " "; i += 2; continue;                      // genuine LaTeX line break
+      }
       if (n && ",;: ".includes(n)) { out += " "; i += 2; continue; }
       if (n === "!") { i += 2; continue; }
       if (n && "%$&#_{}".includes(n)) { out += n; i += 2; continue; }
