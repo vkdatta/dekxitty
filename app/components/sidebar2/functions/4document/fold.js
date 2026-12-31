@@ -55,7 +55,7 @@ function saveFoldState() {
   if (typeof saveNotes === 'function') saveNotes();
 }
 
-// FIX (gutter-chevron-downron persistence): this file is an ES module, so a bare
+// FIX (gutter-chevron persistence): this file is an ES module, so a bare
 // `function saveFoldState()` declaration only exists in module scope — it
 // never becomes a global. editor.js lives in a plain IIFE and reaches for it
 // via `typeof saveFoldState === 'function'`, which resolves against the
@@ -143,7 +143,7 @@ export const removeContentInsideFolds = (...a) => preserveSelection(async () => 
       const { from, to } = range;
       const foldedText = cm.getRange(from, to);
 
-      // Detect delimiter pairs: brace blocks  { … }  or paren groarrow-ups  ( … )
+      // Detect delimiter pairs: brace blocks  { … }  or paren groups  ( … )
       const firstChar = foldedText[0];
       const lastChar  = foldedText[foldedText.length - 1];
 
@@ -169,6 +169,6 @@ export const removeContentInsideFolds = (...a) => preserveSelection(async () => 
   applyFoldToAllLines("unfold");
   saveFoldState();
 
-  if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
+  if (typeof updateNoteMetadata === "function") updateNoteMetadata();
   showNotification("Removed contents inside folds");
 })(...a);

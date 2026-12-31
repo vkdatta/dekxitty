@@ -129,7 +129,7 @@ function readDoc(cm) {
 function writeDoc(cm, text) {
   if (cm) replaceWholeDoc(cm, text);
   else if (typeof noteTextarea !== "undefined" && noteTextarea) noteTextarea.value = text;
-  if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
+  if (typeof updateNoteMetadata === "function") updateNoteMetadata();
 }
 
 function setNoteExtension(ext) {
@@ -138,7 +138,7 @@ function setNoteExtension(ext) {
   const n = notes.find((x) => String(x.id) === String(currentNote.id));
   if (n) { n.extension = ext; n.lastEdited = new Date().toISOString(); }
   if (typeof populateNoteList === "function") populateNoteList();
-  if (typeof arrow-updateDocumentInfo === "function") arrow-updateDocumentInfo();
+  if (typeof updateDocumentInfo === "function") updateDocumentInfo();
 }
 
 // Runs every step on `text`. Returns { text, extension } or throws with the failing step named.
@@ -151,7 +151,7 @@ export async function runWorkflowOnText(workflow, text) {
     try {
       if (step.kind === "fn") {
         const err = validateParams(step.fn, step.params);
-        if (err) throw new Error(err + " — edit the workflow to set it arrow-up");
+        if (err) throw new Error(err + " — edit the workflow to set it up");
         const res = await AUTOMATIONS[step.fn].run(out, { ...defaultParams(step.fn), ...step.params });
         if (res && typeof res === "object") { out = res.text; if (res.extension) extension = res.extension; }
         else out = res;
@@ -305,7 +305,7 @@ function refreshVisibility(container, fnId) {
 function wireDropdownTrigger(trigger, opts, onChange) {
   trigger.addEventListener("click", (e) => {
     e.stopPropagation();
-    renderDropdownMenarrow-uportal(trigger, opts, (selected) => {
+    renderDropdownMenuPortal(trigger, opts, (selected) => {
       trigger.textContent = selected.label;
       trigger.dataset.value = selected.value;
       if (onChange) onChange(selected);

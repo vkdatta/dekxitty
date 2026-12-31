@@ -37,7 +37,7 @@ export const DEFAULT_PROFORMA = {
     {
       id: "pipe",
       label: "Pipe table",
-      scroll: "| a | b | c | rows, with or without the |---|---| separator line (Markdown tables).",
+      description: "| a | b | c | rows, with or without the |---|---| separator line (Markdown tables).",
       engine: "pipe",
       enabled: true,
       params: { dropSeparator: true, blankEmpty: true }
@@ -45,7 +45,7 @@ export const DEFAULT_PROFORMA = {
     {
       id: "delimited",
       label: "Delimited (tab / ; / ,)",
-      scroll: "Rows whose separator count is consistent: TSV from Excel, CSV, semicolon CSV. Quotes are honoured.",
+      description: "Rows whose separator count is consistent: TSV from Excel, CSV, semicolon CSV. Quotes are honoured.",
       engine: "delimited",
       enabled: true,
       params: { candidates: ["\t", ";", ","], minColumns: 2, minAgreement: 0.8, blankEmpty: false }
@@ -53,7 +53,7 @@ export const DEFAULT_PROFORMA = {
     {
       id: "spaced",
       label: "Aligned columns",
-      scroll: "Columns separated by 2+ spaces or a tab (text-aligned tables).",
+      description: "Columns separated by 2+ spaces or a tab (text-aligned tables).",
       engine: "regex",
       enabled: true,
       params: { splitRegex: "\\t| {2,}", minAgreement: 0.8, blankEmpty: true }
@@ -61,7 +61,7 @@ export const DEFAULT_PROFORMA = {
     {
       id: "runs",
       label: "Flattened table (words & numbers)",
-      scroll: "No separators at all: header like 'Column A Column B …'; numbers are cells, runs of words are cells.",
+      description: "No separators at all: header like 'Column A Column B …'; numbers are cells, runs of words are cells.",
       engine: "runs",
       enabled: true,
       params: { headerLeader: true, minAgreement: 0.7, blankEmpty: true }
@@ -69,7 +69,7 @@ export const DEFAULT_PROFORMA = {
     {
       id: "glued",
       label: "Glued table (separators lost)",
-      scroll: "'042Average rainfall1,200 mm' — cells touch each other; boundaries are found at digit↔letter and lower→arrow-upper changes.",
+      description: "'042Average rainfall1,200 mm' — cells touch each other; boundaries are found at digit↔letter and lower→Upper changes.",
       engine: "glued",
       enabled: true,
       params: {
@@ -79,14 +79,14 @@ export const DEFAULT_PROFORMA = {
         rules: [
           { id: "digitLetter", regex: "(?<=\\d)(?=[A-Za-z])", strength: 2 },
           { id: "letterDigit", regex: "(?<=[A-Za-z]{2})(?=\\d)", strength: 2 },
-          { id: "lowerarrow-upper", regex: "(?<=[a-z])(?=[A-Z])", strength: 1 }
+          { id: "lowerUpper", regex: "(?<=[a-z])(?=[A-Z])", strength: 1 }
         ]
       }
     },
     {
       id: "vertical",
       label: "One cell per line",
-      scroll: "Header cells, then every cell on its own line. Column count is found from the data (numeric vs text columns).",
+      description: "Header cells, then every cell on its own line. Column count is found from the data (numeric vs text columns).",
       engine: "vertical",
       enabled: true,
       params: { maxColumns: 12, minDataRows: 3, minPurity: 0.8, blankEmpty: true }
@@ -114,7 +114,7 @@ export function validateProforma(pf) {
   for (const p of pf.patterns) {
     if (!p || typeof p.id !== "string" || !p.id.trim()) return { ok: false, error: "Every pattern needs an \"id\"" };
     if (p.id === "auto" || p.id === "plain") return { ok: false, error: `"${p.id}" is a reserved pattern id` };
-    if (seen.has(p.id)) return { ok: false, error: `Darrow-uplicate pattern id "${p.id}"` };
+    if (seen.has(p.id)) return { ok: false, error: `Duplicate pattern id "${p.id}"` };
     seen.add(p.id);
     if (!ENGINE_IDS.includes(p.engine)) return { ok: false, error: `Pattern "${p.id}": engine must be one of ${ENGINE_IDS.join(", ")}` };
     if (!p.params || typeof p.params !== "object") return { ok: false, error: `Pattern "${p.id}": missing "params"` };
@@ -146,7 +146,7 @@ export function resetProforma() { try { localStorage.removeItem(LS_PROFORMA); } 
 
 /** Patterns the user can pick in note settings (enabled ones, pro-forma order). */
 export function listPatterns(pf) {
-  return (pf || getProforma()).patterns.filter((p) => p.enabled !== false).map((p) => ({ id: p.id, label: p.label || p.id, scroll: p.scroll || "" }));
+  return (pf || getProforma()).patterns.filter((p) => p.enabled !== false).map((p) => ({ id: p.id, label: p.label || p.id, description: p.description || "" }));
 }
 
 /* ───────────────────────── delimited primitives ───────────────────────── */

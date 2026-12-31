@@ -17,11 +17,11 @@
  */
 
 import {
-  toarrow-upper, toLower, capitalizeWordsText, capitalizeSentencesText, reverseWordsText,
+  toUpper, toLower, capitalizeWordsText, capitalizeSentencesText, reverseWordsText,
   reverseAllText, bulletListText, numberedListText, indentText, outdentText
 } from "../1formatting/textops.js";
 import { applyDesignerFont, listFontChoices } from "../1formatting/fontpicker.js";
-import { cleanarrow-upText } from "./cleanarrow-up.js";
+import { cleanupText } from "./cleanup.js";
 import { addTextToLines } from "./add.js";
 import { replaceBetweenDelimiters } from "./pattern.js";
 import { generateMD5 } from "../3code/md5.js";
@@ -41,14 +41,14 @@ const SEPARATORS = { comma: ",", pipe: "|", tab: "\t", space: " " };
 
 export const AUTOMATIONS = {
   // ── Formatting › Basic ────────────────────────────────────────────────────
-  handlearrow-uppercase:     { params: [], run: (t) => toarrow-upper(t) },
+  handleUppercase:     { params: [], run: (t) => toUpper(t) },
   handleLowercase:     { params: [], run: (t) => toLower(t) },
   capitalizeWords:     { params: [], run: (t) => capitalizeWordsText(t) },
   capitalizeSentences: { params: [], run: (t) => capitalizeSentencesText(t) },
   reverseWords:        { params: [], run: (t) => reverseWordsText(t) },
   reverseText:         { params: [], run: (t) => reverseAllText(t) },
 
-  // ── Formatting › Alignment / Markarrow-up ───────────────────────────────────────
+  // ── Formatting › Alignment / Markup ───────────────────────────────────────
   increaseIndentation: { params: [], run: (t) => indentText(t) },
   decreaseIndentation: { params: [], run: (t) => outdentText(t) },
   handleBulletList: {
@@ -71,27 +71,27 @@ export const AUTOMATIONS = {
   },
 
   // ── Operations ────────────────────────────────────────────────────────────
-  handleCleanarrow-upText: {
+  handleCleanupText: {
     params: [
       {
-        key: "cleanarrow-upStyle", label: "Cleanarrow-up style", type: "select", required: true, default: "",
+        key: "cleanupStyle", label: "Cleanup style", type: "select", required: true, default: "",
         options: [
-          { label: "Select cleanarrow-up style", value: "" },
+          { label: "Select cleanup style", value: "" },
           { label: "Remove Linebreaks", value: "remove_linebreaks" },
           { label: "Remove Parabreaks", value: "remove_parabreaks" },
           { label: "Remove Both Line & Para Breaks", value: "remove_both" },
-          { label: "Whitespace Cleanarrow-up", value: "whitespace_cleanarrow-up" },
+          { label: "Whitespace Cleanup", value: "whitespace_cleanup" },
           { label: "Trim Columns", value: "trim_columns" },
           { label: "Tidy Lines", value: "tidy_lines" }
         ]
       },
-      { key: "trimNumber", label: "Number of columns", type: "number", default: 1, min: 1, showIf: (v) => v.cleanarrow-upStyle === "trim_columns" },
+      { key: "trimNumber", label: "Number of columns", type: "number", default: 1, min: 1, showIf: (v) => v.cleanupStyle === "trim_columns" },
       {
-        key: "trimSide", label: "Trim side", type: "select", default: "left", showIf: (v) => v.cleanarrow-upStyle === "trim_columns",
+        key: "trimSide", label: "Trim side", type: "select", default: "left", showIf: (v) => v.cleanupStyle === "trim_columns",
         options: [{ label: "Left", value: "left" }, { label: "Right", value: "right" }]
       }
     ],
-    run: (t, p) => cleanarrow-upText(t, p)
+    run: (t, p) => cleanupText(t, p)
   },
   handlePattern: {
     params: [

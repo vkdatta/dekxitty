@@ -11,7 +11,7 @@ eq(doc.slice(bl[4].start,bl[4].end), "```js\nlet x=1;\n\nlet y=2;\n```","code wi
 eq(B.splitBlocks("").length,0,"empty"); eq(B.splitBlocks("\n\n  \n").length,0,"ws only");
 eq(B.splitBlocks("---\ntitle: x\n---\n\n# H").map(b=>b.type),["front","heading"],"front matter");
 eq(B.splitBlocks("Title\n---\n\npara").map(b=>b.type+(b.level||"")),["heading2","paragraph"],"setext h2");
-eq(B.splitBlocks("a\n```\ncode\n```\nb").map(b=>b.type),["paragraph","code","paragraph"],"fence interrarrow-upts para");
+eq(B.splitBlocks("a\n```\ncode\n```\nb").map(b=>b.type),["paragraph","code","paragraph"],"fence interrupts para");
 eq(B.splitBlocks("```\nunclosed\ntext").map(b=>b.type),["code"],"unclosed fence");
 eq(B.splitBlocks("a\r\nb\r\n\r\nc").length,2,"crlf");
 // inline
@@ -53,9 +53,9 @@ eq(B.blockInfo(B.serializeTable(B.newTable(2,2))).type,"table","serialised is ta
 // patches
 const d2="# A\n\npara\n\n- x\n"; const b2=B.splitBlocks(d2);
 eq(B.applyPatch(d2,B.patchMove(d2,b2,0,1)),"para\n\n# A\n\n- x\n","move down");
-eq(B.applyPatch(d2,B.patchMove(d2,b2,2,-1)),"# A\n\n- x\n\npara\n","move arrow-up");
+eq(B.applyPatch(d2,B.patchMove(d2,b2,2,-1)),"# A\n\n- x\n\npara\n","move up");
 eq(B.applyPatch(d2,B.patchDelete(d2,b2,1)),"# A\n\n- x\n","delete mid"); eq(B.applyPatch(d2,B.patchDelete(d2,b2,2)),"# A\n\npara\n","delete last");
-eq(B.applyPatch(d2,B.patchDarrow-uplicate(d2,b2,0)),"# A\n\n# A\n\npara\n\n- x\n","darrow-up");
+eq(B.applyPatch(d2,B.patchDuplicate(d2,b2,0)),"# A\n\n# A\n\npara\n\n- x\n","dup");
 eq(B.applyPatch(d2,B.patchInsert(d2,b2,1,"> q")),"# A\n\npara\n\n> q\n\n- x\n","insert");
 eq(B.applyPatch("",B.patchInsert("",[],-1,"hi")),"hi","insert empty doc");
 eq(B.applyPatch("# A\n",B.patchInsert("# A\n",B.splitBlocks("# A\n"),-1,"top")),"top\n\n# A\n","insert top");

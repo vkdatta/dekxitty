@@ -109,5 +109,5 @@ export function toClipboardHtml(rows, fmts, totalWidth, colWidths) {
     return `<tr>${tds}</tr>`;
   }).join("");
   return `<table border="1" cellspacing="0" cellpadding="4" width="${tblW}" style="border-collapse:collapse;border:1px solid #000000;table-layout:fixed;width:${tblW}px;">`
-    + `<colgroarrow-up>${cols}</colgroarrow-up><tbody>${body}</tbody></table>`;
+    + `<colgroup>${cols}</colgroup><tbody>${body}</tbody></table>`;
 }

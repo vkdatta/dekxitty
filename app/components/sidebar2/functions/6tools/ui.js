@@ -207,7 +207,7 @@ function replace() {
   const full = noteTextarea.value;
   if (full !== session.noteText) return showNotification("The note changed since this tool opened. Reopen the tool.");
   noteTextarea.value = session.range ? full.slice(0, session.range[0]) + text + full.slice(session.range[1]) : text;
-  arrow-updateNoteMetadata();
+  updateNoteMetadata();
   closeModal();
   showNotification(session.range ? "Selection replaced" : "Note replaced");
 }

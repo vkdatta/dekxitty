@@ -69,8 +69,8 @@ organized by category with cascading dropdowns and live search. Pin any function
 or add it to your personal collection (User DB) so it appears under <em>Categories</em>.</p>
 
 <h2>Automated Workflows</h2>
-<p>A workflow performs its steps one after another on the whole note: find/replace steps add any
-automatable function (arrow-uppercase, MD5, fetch URL, designer fonts &hellip;). Each function step asks
+<p>A workflow performs its steps one after another on the whole note: find/replace steps plus any
+automatable function (uppercase, MD5, fetch URL, designer fonts &hellip;). Each function step asks
 for everything it needs when you add it &mdash; the URL to fetch, the font to apply, the cipher keys
 &mdash; so running the workflow never stops to prompt. Functions that open files, recover versions
 or otherwise aren&rsquo;t pure text actions can&rsquo;t be added. Re-run a workflow on any note, or
@@ -86,8 +86,8 @@ graph, connected by the links between them &mdash; tap any point to jump straigh
 all live in Settings, reachable from the file manager sidebar or from inside any note.</p>
 
 <h2>Staying in sync</h2>
-<p>Sign in with Google from the homepage to back arrow-up notes to your Drive&rsquo;s app-data folder
-and pick arrow-up where you left off on another device. Everything still works fully offline without an
+<p>Sign in with Google from the homepage to back up notes to your Drive&rsquo;s app-data folder
+and pick up where you left off on another device. Everything still works fully offline without an
 account &mdash; sync is optional.</p>
 
   `;

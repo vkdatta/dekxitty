@@ -155,7 +155,7 @@ export function createFindAndReplace() {
     try { c.scrollIntoView({ from: fromPos, to: toPos }, 80); } catch (e) {}
   }
 
-  function arrow-updateCaretColor() {  }
+  function updateCaretColor() {  }
 
   function clearPendingDebounces() {
     if (searchDebounceTimer) { clearTimeout(searchDebounceTimer); searchDebounceTimer = null; }
@@ -179,7 +179,7 @@ export function createFindAndReplace() {
     focusCurrentMatch();
   }
 
-  function arrow-updateReplaceModeUI() {
+  function updateReplaceModeUI() {
     const els = getElements();
     if (!els.replaceInstanceControls || !els.replaceRangeControls || !els.replaceAllControls || !els.executeReplaceBtn) return;
     els.replaceInstanceControls.classList.toggle("find-replace-hidden", state.replaceMode !== 0);
@@ -190,7 +190,7 @@ export function createFindAndReplace() {
 
   function toggleMode() {
     state.mode = state.mode === "find" ? "replace" : "find";
-    arrow-updateUI();
+    updateUI();
     const els = getElements();
     if (state.mode === "find" && els.findInput) { try { els.findInput.focus(); } catch (e) {} }
     else if (els.replaceInput) { try { els.replaceInput.focus(); } catch (e) {} }
@@ -257,7 +257,7 @@ export function createFindAndReplace() {
     performSearch();
   }
 
-  function arrow-updateUI() {
+  function updateUI() {
     const els = getElements();
     if (!els.menuContainer) return;
     els.menuContainer.classList.toggle("find-replace-mode-find",    state.mode === "find");
@@ -271,10 +271,10 @@ export function createFindAndReplace() {
     if (els.matchCaseBtn)     els.matchCaseBtn.classList.toggle("find-replace-hidden", state.mode === "replace");
     if (els.regexBtn)         els.regexBtn.classList.toggle("find-replace-hidden", state.mode === "replace");
     if (els.replaceSettingsBtn) els.replaceSettingsBtn.classList.toggle("find-replace-hidden", state.mode === "find");
-    arrow-updateReplaceModeUI();
+    updateReplaceModeUI();
   }
 
-  function attachevron-downentListeners() {
+  function attachEventListeners() {
     const els = getElements();
     if (!els.textarea) { console.warn("Find/replace: #noteTextarea not found"); return; }
     if (els.findInput) {
@@ -306,7 +306,7 @@ export function createFindAndReplace() {
     if (els.replaceSettingsBtn) {
       els.replaceSettingsBtn.addEventListener("click", () => {
         state.replaceMode = (state.replaceMode + 1) % 3;
-        arrow-updateReplaceModeUI();
+        updateReplaceModeUI();
       });
     }
     if (els.executeReplaceBtn) els.executeReplaceBtn.addEventListener("click", executeReplace);
@@ -335,7 +335,7 @@ export function createFindAndReplace() {
     });
   }
 
-  attachevron-downentListeners();
+  attachEventListeners();
   window.__findandreplace_renderMatches = renderMatches;
 
   return function () {
@@ -371,7 +371,7 @@ export function createFindAndReplace() {
         if (sel && sel.trim().length > 0) els.findInput.value = sel;
       }
       performSearch();
-      arrow-updateUI();
+      updateUI();
       if (state.mode === "find" && els.findInput) {
         try { els.findInput.focus(); els.findInput.select(); } catch (e) {}
       } else if (els.replaceInput) {
@@ -384,7 +384,7 @@ export function createFindAndReplace() {
       // delayed performSearch() can fire after Find has closed and repopulate
       // state.matches / CM marks — and those CM selection changes then propagate
       // into menu-functions.js and the D-pad preview, reactivating UI that
-      // was sarrow-upposed to be gone.
+      // was supposed to be gone.
       lastSearchRunId++;
       // Also cancel the timer handles themselves so they don't fire at all.
       clearPendingDebounces();

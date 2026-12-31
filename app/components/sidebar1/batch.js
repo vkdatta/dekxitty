@@ -2,7 +2,7 @@ import { listWorkflowNotes, parseWorkflow, getAutomatableFunctions, applyWorkflo
 
 // Workflows carry all of their inputs, so a batch run never prompts per file.
 // A single function chosen directly is the one exception: its inputs are asked
-// once, arrow-up front, and reused for every selected file.
+// once, up front, and reused for every selected file.
 
 async function pickBatchAction() {
   const entries = listWorkflowNotes()
@@ -80,7 +80,7 @@ function showBatchProgress(total) {
   const log = el.querySelector("#batchProgressLog");
 
   return {
-    arrow-update(done, fileName) {
+    update(done, fileName) {
       fill.style.width = Math.round((done / total) * 100) + "%";
       status.textContent = done + " / " + total + " — " + fileName;
     },
@@ -110,12 +110,12 @@ async function runBatch(fileIds, workflow) {
   for (let i = 0; i < fileIds.length; i++) {
     const id = fileIds[i];
     const note = notes.find((n) => String(n.id) === String(id));
-    if (!note) { results.fail++; progress.arrow-update(i + 1, "(missing file)"); continue; }
-    progress.arrow-update(i + 1, note.title || ("note " + note.id));
+    if (!note) { results.fail++; progress.update(i + 1, "(missing file)"); continue; }
+    progress.update(i + 1, note.title || ("note " + note.id));
     try {
       openNote(id);
       await applyWorkflowToEditor(workflow, { quiet: true });
-      if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
+      if (typeof updateNoteMetadata === "function") updateNoteMetadata();
       results.ok++;
     } catch (err) {
       results.fail++;

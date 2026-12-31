@@ -200,7 +200,7 @@ export function createGrid(host, hooks) {
 
   /* ═════════════════════════════ rendering ═════════════════════════════ */
   function requestRender() { if (rafPending) return; rafPending = true; requestAnimationFrame(() => { rafPending = false; render(); }); }
-  function arrow-updateSizes() {
+  function updateSizes() {
     sizer.style.width = (RHW + colX[COLS]) + "px";
     sizer.style.height = (HEADH + rowY[ROWS]) + "px";
     stage.style.width = scroller.clientWidth + "px";
@@ -238,7 +238,7 @@ export function createGrid(host, hooks) {
     if (!active) return;
     const vw = scroller.clientWidth, vh = scroller.clientHeight;
     if (!vw || !vh) return;
-    if (stage.style.width !== vw + "px" || stage.style.height !== vh + "px") arrow-updateSizes();
+    if (stage.style.width !== vw + "px" || stage.style.height !== vh + "px") updateSizes();
     const fc = FC(), fr = FR(), vb = visibleBounds(), s = rect();
     const rowsList = [], colsList = [];
     for (let r = 0; r < fr; r++) rowsList.push(r);
@@ -282,7 +282,7 @@ export function createGrid(host, hooks) {
       editor.style.width = Math.max(sizeC(ed.c), 200 * zoom) + "px";
       sizeEditor();
     } else editor.style.display = "none";
-    positionSuggest(); arrow-updateStatus();
+    positionSuggest(); updateStatus();
   }
   function showRect(el, rc) { if (rc) { const q = screenRect(rc); place(el, q.x, q.y, q.w, q.h); el.style.display = "block"; } else el.style.display = "none"; }
   function place(el, x, y, w, h) { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; }
@@ -292,7 +292,7 @@ export function createGrid(host, hooks) {
     const need = Math.min(Math.max(280 * zoom, sizeR(ed.r)), Math.max(sizeR(ed.r), editor.scrollHeight + 2));
     editor.style.height = need + "px";
   }
-  function arrow-updateStatus() {
+  function updateStatus() {
     let s;
     if (sheet.running && sheet.progress.total) s = `Calculating ${sheet.progress.done}/${sheet.progress.total}…`;
     else if (sheet.isError(cur.r, cur.c)) s = sheet.errorMessage(cur.r, cur.c);
@@ -355,10 +355,10 @@ export function createGrid(host, hooks) {
   onCacheChange(scheduleMeta);
   let recalcPending = false;
   let refilterPending = false;      // re-evaluate the filter once formula values are known (load / structural change / undo)
-  function refilter() { if (!sheet.filter && !sheet.fltR.size) return; sheet.computeFilter(); rebuildGeom(); arrow-updateSizes(); requestRender(); }
+  function refilter() { if (!sheet.filter && !sheet.fltR.size) return; sheet.computeFilter(); rebuildGeom(); updateSizes(); requestRender(); }
   function afterRecalc() { if (refilterPending && !sheet.running && !recalcPending) { refilterPending = false; refilter(); } requestRender(); }
   function scheduleRecalc() { recalcPending = true; clearTimeout(recalcT); recalcT = setTimeout(() => { recalcPending = false; Promise.resolve(sheet.recalc()).then(afterRecalc, () => {}); requestRender(); }, 30); }
-  sheet.onarrow-update = () => requestRender();
+  sheet.onUpdate = () => requestRender();
   function changed(metaToo) { schedulePersist(); scheduleRecalc(); if (metaToo) scheduleMeta(); requestRender(); }
 
   /* ═════════════════════════════ mutations + undo ═════════════════════════════ */
@@ -394,7 +394,7 @@ export function createGrid(host, hooks) {
     const err = fn();
     if (typeof err === "string" && err) { sheet.restore(before); rebuildGeom(); notify(err); return false; }
     sheet.computeFilter(); if (sheet.filter && !layoutOnly) refilterPending = true;
-    rebuildGeom(); arrow-updateSizes(); keepCursorVisible();
+    rebuildGeom(); updateSizes(); keepCursorVisible();
     pushUndo({ t: "s", before, after: sheet.snapshot(), cur: { ...cur }, ext: { ...ext } });
     if (layoutOnly) { schedulePersist(); scheduleMeta(); requestRender(); } else { sheet.values.clear(); changed(true); }
     syncBar();
@@ -406,7 +406,7 @@ export function createGrid(host, hooks) {
     cur = { r, c: cur.c }; ext = { ...cur };
   }
   function applyEntry(e, dir) {
-    if (e.t === "s") { sheet.restore(dir < 0 ? e.before : e.after); rebuildGeom(); arrow-updateSizes(); }
+    if (e.t === "s") { sheet.restore(dir < 0 ? e.before : e.after); rebuildGeom(); updateSizes(); }
     else {
       for (const x of dir < 0 ? e.ch.slice().reverse() : e.ch) sheet.set(x.r, x.c, dir < 0 ? x.o : x.n);
       for (const x of e.fch || []) { const v = dir < 0 ? x.o : x.n; if (v) sheet.fmt.set(x.k, v); else sheet.fmt.delete(x.k); }
@@ -446,7 +446,7 @@ export function createGrid(host, hooks) {
     ensureVisible(cur.r, cur.c); requestRender();
     const inp = focusedInput(); inp.focus();
     try { inp.setSelectionRange(text.length, text.length); } catch (e) {}
-    arrow-updateSuggest();
+    updateSuggest();
   }
   /** keepKb: after Enter/Tab on a touch screen, jump to the next cell AND stay in an edit box so the soft keyboard never closes */
   function commitEdit(move, keepKb) {
@@ -458,7 +458,7 @@ export function createGrid(host, hooks) {
     if (!kb) { editor.style.display = "none"; resetPlaceholders(); }
     cur = { r: e.r, c: e.c }; ext = { ...cur };
     setCells([{ r: e.r, c: e.c, v }]);
-    if (move === "down") moveCur(1, 0, false); else if (move === "arrow-up") moveCur(-1, 0, false);
+    if (move === "down") moveCur(1, 0, false); else if (move === "up") moveCur(-1, 0, false);
     else if (move === "right") moveCur(0, 1, false); else if (move === "left") moveCur(0, -1, false);
     syncBar(); selChanged();
     if (kb) {
@@ -472,7 +472,7 @@ export function createGrid(host, hooks) {
   function onEditInput(src) {
     if (!ed) return;
     if (src === editor) fxIn.value = src.value; else editor.value = src.value;
-    ed.touched = true; ed.ref = null; sizeEditor(); arrow-updateSuggest();
+    ed.touched = true; ed.ref = null; sizeEditor(); updateSuggest();
   }
   editor.addEventListener("input", () => onEditInput(editor));
   fxIn.addEventListener("input", () => { if (!ed) startEditFromBar(); onEditInput(fxIn); });
@@ -489,16 +489,16 @@ export function createGrid(host, hooks) {
   function editKeydown(e, inp) {
     if (suggest.items.length) {
       if (e.key === "ArrowDown") { e.preventDefault(); suggest.idx = (suggest.idx + 1) % suggest.items.length; renderSuggest(); return; }
-      if (e.key === "Arrowarrow-up") { e.preventDefault(); suggest.idx = (suggest.idx - 1 + suggest.items.length) % suggest.items.length; renderSuggest(); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); suggest.idx = (suggest.idx - 1 + suggest.items.length) % suggest.items.length; renderSuggest(); return; }
       if (e.key === "Tab" || (e.key === "Enter" && suggest.idx >= 0)) { e.preventDefault(); acceptSuggest(suggest.idx >= 0 ? suggest.idx : 0); return; }
       if (e.key === "Escape") { e.preventDefault(); hideSuggest(); return; }
     }
-    if (e.key === "Enter") { e.preventDefault(); if (e.altKey) insertNewline(inp); else commitEdit(e.shiftKey ? "arrow-up" : "down", touchUI); }
+    if (e.key === "Enter") { e.preventDefault(); if (e.altKey) insertNewline(inp); else commitEdit(e.shiftKey ? "up" : "down", touchUI); }
     else if (e.key === "Tab") { e.preventDefault(); commitEdit(e.shiftKey ? "left" : "right", touchUI); }
     else if (e.key === "Escape") { e.preventDefault(); cancelEdit(); }
     else if (ed && ed.mode === "enter" && ed.origin === "cell" && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && inp.value[0] !== "=" &&
-             (e.key === "Arrowarrow-up" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-      e.preventDefault(); commitEdit(e.key === "Arrowarrow-up" ? "arrow-up" : e.key === "ArrowDown" ? "down" : e.key === "ArrowLeft" ? "left" : "right");
+             (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      e.preventDefault(); commitEdit(e.key === "ArrowUp" ? "up" : e.key === "ArrowDown" ? "down" : e.key === "ArrowLeft" ? "left" : "right");
     }
   }
   editor.addEventListener("keydown", (e) => editKeydown(e, editor));
@@ -514,7 +514,7 @@ export function createGrid(host, hooks) {
   editor.addEventListener("blur", onBlur); fxIn.addEventListener("blur", onBlur);
 
   /* ═════════════════════════════ function autocomplete ═════════════════════════════ */
-  function arrow-updateSuggest() {
+  function updateSuggest() {
     if (!ed) { hideSuggest(); return; }
     const inp = focusedInput(), v = inp.value;
     if (v[0] !== "=") { hideSuggest(); return; }
@@ -524,7 +524,7 @@ export function createGrid(host, hooks) {
     if (!m) { hideSuggest(); return; }
     const prev = before[before.length - m[1].length - 1];
     if (prev && !/[=(,;+\-*\/^&<>\s]/.test(prev)) { hideSuggest(); return; }
-    const p = m[1].toarrow-upperCase(), items = FUNCTION_LIST.filter((f) => f.name.startsWith(p)).slice(0, 8);
+    const p = m[1].toUpperCase(), items = FUNCTION_LIST.filter((f) => f.name.startsWith(p)).slice(0, 8);
     if (!items.length || (items.length === 1 && items[0].name === p && v[pos] === "(")) { hideSuggest(); return; }
     suggest = { items, idx: -1, prefix: m[1] }; renderSuggest();
   }
@@ -1171,7 +1171,7 @@ export function createGrid(host, hooks) {
     if (z === zoom) return false;
     const oz = zoom, oRHW = RHW, oHEAD = HEADH, sl = scroller.scrollLeft, st = scroller.scrollTop;
     const px = anchor ? anchor.px : (fx - oRHW + sl) / oz, py = anchor ? anchor.py : (fy - oHEAD + st) / oz;
-    zoom = z; setZoomVars(); rebuildGeom(); arrow-updateSizes();
+    zoom = z; setZoomVars(); rebuildGeom(); updateSizes();
     scroller.scrollLeft = Math.max(0, RHW + px * zoom - fx); scroller.scrollTop = Math.max(0, HEADH + py * zoom - fy);
     closePill(); scheduleMeta(); showZoomTip(); requestRender();
     return true;
@@ -1197,7 +1197,7 @@ export function createGrid(host, hooks) {
     const [a, b] = pts, bb = stage.getBoundingClientRect(), fx = (a.x + b.x) / 2 - bb.left, fy = (a.y + b.y) / 2 - bb.top;
     pinch = { d0: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), z0: zoom, px: (fx - RHW + scroller.scrollLeft) / zoom, py: (fy - HEADH + scroller.scrollTop) / zoom };
   }
-  function arrow-updatePinch() {
+  function updatePinch() {
     const pts = pinchPts(); if (!pts || !pinch) return;
     const [a, b] = pts, bb = stage.getBoundingClientRect();
     applyZoomAt(pinch.z0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d0, (a.x + b.x) / 2 - bb.left, (a.y + b.y) / 2 - bb.top, { px: pinch.px, py: pinch.py });
@@ -1207,7 +1207,7 @@ export function createGrid(host, hooks) {
     const d = drag; if (!d) return;
     drag = null; endTick(); clearTimeout(d.lp);
     try { stage.releasePointerCapture(d.id); } catch (x) {}
-    if (d.type === "resize" && d.moved) { sheet.restore(d.before); rebuildGeom(); arrow-updateSizes(); }
+    if (d.type === "resize" && d.moved) { sheet.restore(d.before); rebuildGeom(); updateSizes(); }
     fillPrev = null; movePrev = null; requestRender();
   }
   scroller.addEventListener("wheel", (e) => {                                  // Ctrl/⌘ + wheel or trackpad pinch
@@ -1252,13 +1252,13 @@ export function createGrid(host, hooks) {
     const l = scroller.scrollLeft, t = scroller.scrollTop; scroller.scrollLeft += dx; scroller.scrollTop += dy;
     return l !== scroller.scrollLeft || t !== scroller.scrollTop;
   }
-  function tick() { if (!drag || !AUTO.has(drag.type)) { endTick(); return; } if (autoScrollStep()) dragarrow-update(lastPtr.x, lastPtr.y); }
-  function dragarrow-update(cx, cy) {
+  function tick() { if (!drag || !AUTO.has(drag.type)) { endTick(); return; } if (autoScrollStep()) dragUpdate(lastPtr.x, lastPtr.y); }
+  function dragUpdate(cx, cy) {
     const d = drag; if (!d) return;
     if (d.type === "resize") {
       const nv = d.axis === "c" ? clamp(Math.round(d.orig + (cx - d.start) / zoom), MINW, MAXW) : clamp(Math.round(d.orig + (cy - d.start) / zoom), MINH, 546);
       for (const i of d.idxs) { if (d.axis === "c") sheet.colW[i] = nv; else sheet.rowH[i] = nv; }
-      d.moved = true; rebuildGeom(); arrow-updateSizes(); requestRender(); return;
+      d.moved = true; rebuildGeom(); updateSizes(); requestRender(); return;
     }
     const hh = hitClamped(cx, cy);
     switch (d.type) {
@@ -1284,7 +1284,7 @@ export function createGrid(host, hooks) {
     if (h.zone === "cell") {
       if (ed) commitEdit(null);
       const s = rect();
-      if (h.r >= s.r1 && h.r <= s.r2 && h.c >= s.c1 && h.c <= s.c2) {                      // long-press on the selection → pick it arrow-up and drag
+      if (h.r >= s.r1 && h.r <= s.r2 && h.c >= s.c1 && h.c <= s.c2) {                      // long-press on the selection → pick it up and drag
         drag = { type: "move", id: d.id, src: s, grab: { r: h.r, c: h.c }, copy: false, dr: 0, dc: 0 }; tickT = setInterval(tick, 30); notify("Drag to move · release to drop"); return;
       }
       cur = { r: h.r, c: h.c }; ext = { ...cur }; selChanged(false); showPill(d.x, d.y);
@@ -1390,7 +1390,7 @@ export function createGrid(host, hooks) {
   stage.addEventListener("pointermove", (e) => {
     lastPtr = { x: e.clientX, y: e.clientY };
     if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pinch) { if (pointers.size >= 2) arrow-updatePinch(); return; }
+    if (pinch) { if (pointers.size >= 2) updatePinch(); return; }
     if (!drag) { if (e.pointerType === "mouse") hover(e); return; }
     if (e.pointerId !== drag.id) return;
     const d = drag;
@@ -1403,7 +1403,7 @@ export function createGrid(host, hooks) {
       }
       return;
     }
-    dragarrow-update(e.clientX, e.clientY);
+    dragUpdate(e.clientX, e.clientY);
   });
   function startInertia(d) {
     const a = d.samples[0], b = d.samples[d.samples.length - 1], dt = b.t - a.t;
@@ -1452,17 +1452,17 @@ export function createGrid(host, hooks) {
       case "move": { const mp = movePrev; movePrev = null; if (mp && !cancelled && (d.dr || d.dc)) moveBlock(d.src, d.dr, d.dc, d.copy); else requestRender(); return; }
       case "resize":
         if (d.moved && !cancelled) { pushUndo({ t: "s", before: d.before, after: sheet.snapshot(), cur: { ...cur }, ext: { ...ext } }); changed(true); }
-        else if (d.moved) { sheet.restore(d.before); rebuildGeom(); arrow-updateSizes(); requestRender(); }
+        else if (d.moved) { sheet.restore(d.before); rebuildGeom(); updateSizes(); requestRender(); }
         return;
       default: requestRender();
     }
   }
   function dropPointer(e) { pointers.delete(e.pointerId); if (pinch && pointers.size < 2) { pinch = null; scheduleMeta(); } }
-  stage.addEventListener("pointerarrow-up", (e) => { dropPointer(e); endPointer(e, false); });
+  stage.addEventListener("pointerup", (e) => { dropPointer(e); endPointer(e, false); });
   stage.addEventListener("pointercancel", (e) => { dropPointer(e); endPointer(e, true); });
   scroller.addEventListener("scroll", requestRender, { passive: true });
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { arrow-updateSizes(); requestRender(); }).observe(scroller);
-  window.addEventListener("resize", () => { if (active) { arrow-updateSizes(); requestRender(); } });
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { updateSizes(); requestRender(); }).observe(scroller);
+  window.addEventListener("resize", () => { if (active) { updateSizes(); requestRender(); } });
 
   /* ═════════════════════════════ keyboard ═════════════════════════════ */
   root.addEventListener("keydown", (e) => {
@@ -1489,7 +1489,7 @@ export function createGrid(host, hooks) {
       if (lk === "h") { e.preventDefault(); openFind(true); return; }
       if (lk === "v" && e.shiftKey) { pasteMode = "values"; return; }
       if (k === " ") { e.preventDefault(); selectCols(cur.c, ext.c); return; }
-      if (k === "Arrowarrow-up") { e.preventDefault(); jump(-1, 0, e.shiftKey); return; }
+      if (k === "ArrowUp") { e.preventDefault(); jump(-1, 0, e.shiftKey); return; }
       if (k === "ArrowDown") { e.preventDefault(); jump(1, 0, e.shiftKey); return; }
       if (k === "ArrowLeft") { e.preventDefault(); jump(0, -1, e.shiftKey); return; }
       if (k === "ArrowRight") { e.preventDefault(); jump(0, 1, e.shiftKey); return; }
@@ -1498,12 +1498,12 @@ export function createGrid(host, hooks) {
     }
     if (k === " " && e.shiftKey) { e.preventDefault(); selectRows(cur.r, ext.r); return; }
     switch (k) {
-      case "Arrowarrow-up": e.preventDefault(); moveCur(-1, 0, e.shiftKey); return;
+      case "ArrowUp": e.preventDefault(); moveCur(-1, 0, e.shiftKey); return;
       case "ArrowDown": e.preventDefault(); moveCur(1, 0, e.shiftKey); return;
       case "ArrowLeft": e.preventDefault(); moveCur(0, -1, e.shiftKey); return;
       case "ArrowRight": e.preventDefault(); moveCur(0, 1, e.shiftKey); return;
       case "PageDown": e.preventDefault(); moveCur(Math.max(1, Math.floor(scroller.clientHeight / (DEF_ROWH * zoom)) - 2), 0, e.shiftKey); return;
-      case "Pagearrow-up": e.preventDefault(); moveCur(-Math.max(1, Math.floor(scroller.clientHeight / (DEF_ROWH * zoom)) - 2), 0, e.shiftKey); return;
+      case "PageUp": e.preventDefault(); moveCur(-Math.max(1, Math.floor(scroller.clientHeight / (DEF_ROWH * zoom)) - 2), 0, e.shiftKey); return;
       case "Home": e.preventDefault(); cur = { r: cur.r, c: 0 }; ext = { ...cur }; selChanged(); return;
       case "End": e.preventDefault(); { const u = usedRange(); cur = { r: cur.r, c: Math.max(0, u.maxC) }; ext = { ...cur }; selChanged(); } return;
       case "Enter": e.preventDefault(); moveCur(e.shiftKey ? -1 : 1, 0, false); return;
@@ -1519,7 +1519,7 @@ export function createGrid(host, hooks) {
   /* ═════════════════════════════ toolbar ═════════════════════════════ */
   nameBox.addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return; e.preventDefault();
-    const v = nameBox.value.trim().toarrow-upperCase(); let m;
+    const v = nameBox.value.trim().toUpperCase(); let m;
     if ((m = /^([A-Z]{1,2}):([A-Z]{1,2})$/.exec(v)) && colIndex(m[1]) < COLS && colIndex(m[2]) < COLS) selectCols(colIndex(m[1]), colIndex(m[2]));
     else if ((m = /^(\d{1,4}):(\d{1,4})$/.exec(v)) && +m[1] >= 1 && +m[1] <= ROWS && +m[2] >= 1 && +m[2] <= ROWS) selectRows(+m[1] - 1, +m[2] - 1);
     else {
@@ -1562,11 +1562,11 @@ export function createGrid(host, hooks) {
     undoStack = []; redoStack = []; ed = null; clip = null; refRect = null; fillPrev = null; movePrev = null; drag = null; hideSuggest(); closeMenu(); closePill();
     pointers.clear(); pinch = null; resetPlaceholders();
     editor.style.display = "none"; scroller.scrollLeft = 0; scroller.scrollTop = 0;
-    arrow-updateSizes(); syncBar(); requestRender();
+    updateSizes(); syncBar(); requestRender();
     sheet.recalc().then(requestRender);
     return rec;
   }
-  function show() { active = true; host.style.display = ""; arrow-updateSizes(); syncBar(); requestRender(); setTimeout(() => { try { root.focus({ preventScroll: true }); } catch (e) {} }, 0); }
+  function show() { active = true; host.style.display = ""; updateSizes(); syncBar(); requestRender(); setTimeout(() => { try { root.focus({ preventScroll: true }); } catch (e) {} }, 0); }
   function hide() { if (ed) commitEdit(null); closeMenu(); closePill(); active = false; }
 
   function setReadOnly(on) {
@@ -1579,5 +1579,5 @@ export function createGrid(host, hooks) {
     else host.querySelectorAll('.cx-find [data-f="rep"], .cx-find [data-f="all"], .cx-find .cx-fr').forEach((el) => { el.style.display = ""; });
     syncBar(); requestRender();
   }
-  return { setReadOnly, isReadOnly: () => readOnly, load, show, hide, flush, undo, redo, getCsv: () => serializeGrid(sheet.raw), isActive: () => active, openPicker, insertFunction, refresh: () => { arrow-updateSizes(); requestRender(); }, getZoom: () => zoom, setZoom: (z) => zoomTo(z), sheet };
+  return { setReadOnly, isReadOnly: () => readOnly, load, show, hide, flush, undo, redo, getCsv: () => serializeGrid(sheet.raw), isActive: () => active, openPicker, insertFunction, refresh: () => { updateSizes(); requestRender(); }, getZoom: () => zoom, setZoom: (z) => zoomTo(z), sheet };
 }

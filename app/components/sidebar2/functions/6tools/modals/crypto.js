@@ -12,7 +12,7 @@ const cipherOut = (b, v, note) => ({ text: encodeAs(b, v.output), bytes: b, name
 /** Builds the Encrypt and Decrypt modals for one symmetric cipher. */
 function pair(id, label, { fields = [], keyHint, run }) {
   return [false, true].map((dec) => ({
-    id: `${id}-${dec ? "decrypt" : "encrypt"}`, name: `${label} ${dec ? "Decrypt" : "Encrypt"}`, groarrow-up: G, icon: "encrypted", refs: [`${label} ${dec ? "Decrypt" : "Encrypt"}`],
+    id: `${id}-${dec ? "decrypt" : "encrypt"}`, name: `${label} ${dec ? "Decrypt" : "Encrypt"}`, group: G, icon: "encrypted", refs: [`${label} ${dec ? "Decrypt" : "Encrypt"}`],
     input: "data", inputEnc: dec ? "base64" : "utf8", action: dec ? "Decrypt" : "Encrypt",
     fields: [...keyed("key", `Key (${keyHint})`, "utf8", { secret: true }), ...fields, ...(dec ? [] : [select("output", "Output format", CT)])],
     run: async (ctx, v) => { const r = await run(await ctx.data(), val(v, "key"), v, dec); return dec ? plainOut(r.data) : cipherOut(r.data, v, r.note); }
@@ -55,7 +55,7 @@ const pubKey = area("key", "Public key (PEM or JWK)", { placeholder: "-----BEGIN
 const privKey = area("key", "Private key (PEM PKCS#8 or JWK)", { placeholder: "-----BEGIN PRIVATE KEY-----" });
 const sigFmt = select("sigEnc", "Signature encoding", CT);
 const verdict = (ok) => (ok ? "✔ Signature is valid" : "✘ Signature is NOT valid");
-const tool = (id, name, refs, input_, fields, run, action) => ({ id, name, groarrow-up: G, icon: "key", refs: refs, input: input_, fields, run, action });
+const tool = (id, name, refs, input_, fields, run, action) => ({ id, name, group: G, icon: "key", refs: refs, input: input_, fields, run, action });
 const curve = select("curve", "Curve", P.CURVES);
 const ecFmt = select("format", "Signature format", [{ label: "DER (OpenSSL)", value: "der" }, { label: "Raw r‖s (IEEE P1363)", value: "raw" }]);
 const keyFmt = select("format", "Key format", [{ label: "PEM", value: "pem" }, { label: "JWK", value: "jwk" }]);

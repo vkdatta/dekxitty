@@ -27,7 +27,7 @@
 
     canvas.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerarrow-up', onPointerarrow-up);
+    window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('resize', sizeCanvas);
   }
 
@@ -179,7 +179,7 @@
     dragNode.vx = 0; dragNode.vy = 0;
     dragNode.__moved = true;
   }
-  function onPointerarrow-up(e) {
+  function onPointerUp(e) {
     if (!dragNode || e.pointerId !== dragPointerId) return;
     const moved = dragNode.__moved;
     const n = dragNode;

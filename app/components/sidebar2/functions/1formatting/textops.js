@@ -2,14 +2,14 @@
 // Used by both the interactive sidebar functions and by automated workflows, so
 // a function behaves identically in both places.
 
-export const toarrow-upper = (t) => t.toarrow-upperCase();
+export const toUpper = (t) => t.toUpperCase();
 export const toLower = (t) => t.toLowerCase();
 
 export const capitalizeWordsText = (t) =>
-  t.replace(/\b\w+/g, (w) => w.charAt(0).toarrow-upperCase() + w.slice(1).toLowerCase());
+  t.replace(/\b\w+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
 
 export const capitalizeSentencesText = (t) =>
-  t.toLowerCase().replace(/(^\s*[a-z])|([.!?]\s*[a-z])/g, (m) => m.toarrow-upperCase());
+  t.toLowerCase().replace(/(^\s*[a-z])|([.!?]\s*[a-z])/g, (m) => m.toUpperCase());
 
 export const reverseWordsText = (t) => t.split(/\s+/).reverse().join(" ");
 export const reverseAllText = (t) => t.split("").reverse().join("");

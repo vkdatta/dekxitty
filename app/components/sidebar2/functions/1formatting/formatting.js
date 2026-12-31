@@ -1,4 +1,4 @@
-import { toarrow-upper, toLower, capitalizeWordsText, capitalizeSentencesText, reverseWordsText, reverseAllText, bulletListText, numberedListText, indentText, outdentText } from "./textops.js";
+import { toUpper, toLower, capitalizeWordsText, capitalizeSentencesText, reverseWordsText, reverseAllText, bulletListText, numberedListText, indentText, outdentText } from "./textops.js";
 
 export const handleFormat = function (t) {
   return preserveSelection(async function () {
@@ -12,12 +12,12 @@ export const handleFormat = function (t) {
     }
     const formatOptions =
       t === "italic"
-        ? "MarkDown (*text*),Markarrow-up (<i>text</i>)"
+        ? "MarkDown (*text*),MarkUp (<i>text</i>)"
         : t === "underline"
-        ? "MarkDown (__text__),Markarrow-up (<u>text</u>)"
+        ? "MarkDown (__text__),MarkUp (<u>text</u>)"
         : t === "bold"
-        ? "MarkDown (**text**),Markarrow-up (<b>text</b>)"
-        : "MarkDown (```),Markarrow-up (<code>)";
+        ? "MarkDown (**text**),MarkUp (<b>text</b>)"
+        : "MarkDown (```),MarkUp (<code>)";
     const optionsArray = [
       { label: "Select option", value: "" },
       { label: formatOptions.split(",")[0], value: "1" },
@@ -25,7 +25,7 @@ export const handleFormat = function (t) {
     ];
     const result = await showModal({
       header: `<div class="modal-title">${
-        t[0].toarrow-upperCase() + t.slice(1)
+        t[0].toUpperCase() + t.slice(1)
       } Text</div>`,
       body: `<div style="display:flex;flex-direction:column;gap:10px;"><div><label class="modal-label">Choose Format</label><div class="custom-dropdown"><div id="formatType" class="custom-dropdown-trigger modal-input" data-options='${JSON.stringify(
         optionsArray
@@ -47,7 +47,7 @@ export const handleFormat = function (t) {
       formatted =
         formatValue === "2" ? `<code>${sel}</code>` : `\`\`\`\n${sel}\n\`\`\``;
     noteTextarea.value = v.slice(0, s) + formatted + v.slice(e);
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification(`Text ${t} applied!`);
   })();
 };
@@ -76,7 +76,7 @@ export const handleBulletList = function () {
     const optionsArray = [
       { label: "Select option", value: "" },
       { label: "MarkDown (- item)", value: "1" },
-      { label: "Markarrow-up (&lt;ul&gt;&lt;li&gt;)", value: "2" }
+      { label: "MarkUp (&lt;ul&gt;&lt;li&gt;)", value: "2" }
     ];
     const result = await showModal({
       header: `<div class="modal-title">Bullet List</div>`,
@@ -90,7 +90,7 @@ export const handleBulletList = function () {
     if (!formatValue) return;
     const formatted = bulletListText(v.slice(s, e), formatValue);
     noteTextarea.value = v.slice(0, s) + formatted + v.slice(e);
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Bullet list applied!");
   })();
 };
@@ -108,7 +108,7 @@ export const handleNumberedList = function () {
     const optionsArray = [
       { label: "Select option", value: "" },
       { label: "MarkDown (1. item)", value: "1" },
-      { label: "Markarrow-up (&lt;ol&gt;&lt;li&gt;)", value: "2" }
+      { label: "MarkUp (&lt;ol&gt;&lt;li&gt;)", value: "2" }
     ];
     const result = await showModal({
       header: `<div class="modal-title">Numbered List</div>`,
@@ -122,7 +122,7 @@ export const handleNumberedList = function () {
     if (!formatValue) return;
     const formatted = numberedListText(v.slice(s, e), formatValue);
     noteTextarea.value = v.slice(0, s) + formatted + v.slice(e);
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Numbered list applied!");
   })();
 };
@@ -147,7 +147,7 @@ export const handleInsertLink = function () {
     const formatOptionsArray = [
       { label: "Select option", value: "" },
       { label: "Markdown", value: "markdown" },
-      { label: "Markarrow-up", value: "markarrow-up" }
+      { label: "MarkUp", value: "markup" }
     ];
     const result = await showModal({
       header: `<div class="modal-title">Insert Link</div>`,
@@ -162,11 +162,11 @@ export const handleInsertLink = function () {
     const format = result.format;
     if (!url || !text || !format) return;
     const link =
-      format === "markarrow-up"
+      format === "markup"
         ? `<a href="${url}">${text}</a>`
         : `[${text}](${url})`;
     noteTextarea.value = v.slice(0, s) + link + v.slice(e);
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Link inserted!");
   })();
 };
@@ -193,7 +193,7 @@ export const handleInsertImage = function () {
     const formatOptionsArray = [
       { label: "Select option", value: "" },
       { label: "Markdown", value: "markdown" },
-      { label: "Markarrow-up", value: "markarrow-up" }
+      { label: "MarkUp", value: "markup" }
     ];
     const result = await showModal({
       header: `<div class="modal-title">Insert Image</div>`,
@@ -207,12 +207,12 @@ export const handleInsertImage = function () {
     const format = result.format;
     if (!url || !format) return;
     const image =
-      format === "markarrow-up"
+      format === "markup"
         ? `<img src="${url}" alt="Image" />`
         : `![Image](${url})`;
     noteTextarea.value =
       s === e ? v + image : v.slice(0, s) + image + v.slice(e);
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Image inserted!");
   })();
 };
@@ -229,7 +229,7 @@ export const handleImageSubmit = function () {
   closeModal({ action: "submit", url: url, format: format });
 };
 
-export const handlearrow-uppercase = function () {
+export const handleUppercase = function () {
   const r = preserveSelection(function () {
     if (!currentNote || !noteTextarea) return;
     const s = noteTextarea.selectionStart,
@@ -238,11 +238,11 @@ export const handlearrow-uppercase = function () {
     if (!v) return;
     const f =
       s === e
-        ? toarrow-upper(v)
-        : v.slice(0, s) + toarrow-upper(v.slice(s, e)) + v.slice(e);
+        ? toUpper(v)
+        : v.slice(0, s) + toUpper(v.slice(s, e)) + v.slice(e);
     noteTextarea.value = f;
-    arrow-updateNoteMetadata();
-    showNotification("Converted to arrow-uppercase!");
+    updateNoteMetadata();
+    showNotification("Converted to uppercase!");
   });
   return typeof r === "function" ? r() : r;
 };
@@ -259,7 +259,7 @@ export const handleLowercase = function () {
         ? toLower(v)
         : v.slice(0, s) + toLower(v.slice(s, e)) + v.slice(e);
     noteTextarea.value = f;
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Converted to lowercase!");
   });
   return typeof r === "function" ? r() : r;
@@ -295,7 +295,7 @@ export const increaseIndentation = function () {
     const i = indentText(noteTextarea.value.slice(s, e));
     noteTextarea.value =
       noteTextarea.value.slice(0, s) + i + noteTextarea.value.slice(e);
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Text indented!");
   });
   return "function" == typeof r ? r() : r;
@@ -313,7 +313,7 @@ export const decreaseIndentation = function () {
     const i = outdentText(noteTextarea.value.slice(s, e));
     noteTextarea.value =
       noteTextarea.value.slice(0, s) + i + noteTextarea.value.slice(e);
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Indentation removed!");
   });
   return "function" == typeof r ? r() : r;
@@ -350,7 +350,7 @@ export const handleCutNote = function () {
           ? ""
           : noteTextarea.value.slice(0, s) + noteTextarea.value.slice(e);
       noteTextarea.selectionStart = noteTextarea.selectionEnd = s;
-      arrow-updateNoteMetadata();
+      updateNoteMetadata();
       showNotification("Cut to clipboard!");
     })
     .catch(() => showNotification("Cut failed (clipboard not available)."));
@@ -367,7 +367,7 @@ export const handleClearNote = function () {
     } else {
       noteTextarea.value = v.slice(0, s) + v.slice(e);
     }
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Note cleared!");
   });
   return "function" == typeof r ? r() : r;
@@ -377,7 +377,7 @@ export const handlePasteNote = function () {
   const r = async function () {
     if (!currentNote || !noteTextarea) return;
     if (!navigator.clipboard || !navigator.permissions) {
-      showNotification("Paste not sarrow-upported in this browser.");
+      showNotification("Paste not supported in this browser.");
       return;
     }
     try {
@@ -397,7 +397,7 @@ export const handlePasteNote = function () {
         noteTextarea.value.slice(0, s) + clip + noteTextarea.value.slice(e);
       const n = s + clip.length;
       noteTextarea.selectionStart = noteTextarea.selectionEnd = n;
-      arrow-updateNoteMetadata();
+      updateNoteMetadata();
       showNotification("Pasted from clipboard!");
     } catch {
       showNotification("Paste failed (permission denied or empty clipboard).");
@@ -420,11 +420,11 @@ export const reverseText = (...a) => preserveSelection(async () => {
     noteTextarea.value = t.substring(0, s) + r + t.substring(e);
   }
   try {
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     showNotification("Text reversed!");
   } catch (err) {
-    console.error("Error arrow-updating note metadata:", err);
-    showNotification("Failed to arrow-update note metadata");
+    console.error("Error updating note metadata:", err);
+    showNotification("Failed to update note metadata");
   }
 })(...a);
 
@@ -440,7 +440,7 @@ export const reverseWords = (...a) => preserveSelection(async () => {
     const r = reverseWordsText(n);
     noteTextarea.value = t.substring(0, s) + r + t.substring(e);
   }
-  arrow-updateNoteMetadata();
+  updateNoteMetadata();
   showNotification("Words reversed!");
 })(...a);
 
@@ -456,7 +456,7 @@ export const capitalizeWords = (...a) => preserveSelection(async () => {
     const r = capitalizeWordsText(n);
     noteTextarea.value = t.substring(0, s) + r + t.substring(e);
   }
-  arrow-updateNoteMetadata();
+  updateNoteMetadata();
   showNotification("Words capitalized!");
 })(...a);
 
@@ -472,6 +472,6 @@ export const capitalizeSentences = (...a) => preserveSelection(async () => {
     const r = capitalizeSentencesText(n);
     noteTextarea.value = t.substring(0, s) + r + t.substring(e);
   }
-  arrow-updateNoteMetadata();
+  updateNoteMetadata();
   showNotification("Sentences capitalized!");
 })(...a);

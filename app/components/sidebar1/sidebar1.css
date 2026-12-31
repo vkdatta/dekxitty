@@ -48,7 +48,7 @@ body.topbar-closed .sidebar { top:10px; }
 .dex-row.dex-pick-active .dex-ic { color:var(--c-green); }
 .dex-row.dex-pick-active .dex-ic delluna-icon svg,
 .dex-row.dex-pick-active .dex-ic delluna-icon svg * { fill:var(--c-green); stroke:var(--c-green); }
-.dex-chevron-down.onpath { color:var(--c-blue); }
+.dex-chev.onpath { color:var(--c-blue); }
 .dex-ic { width:var(--icon-size); height:var(--icon-size); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--c-text-dim); }
 .dex-ic delluna-icon svg,
 .dex-ic delluna-icon svg * { fill:var(--c-text-dim); stroke:var(--c-text-dim); }
@@ -102,11 +102,11 @@ body.topbar-closed .sidebar { top:10px; }
 .dex-sort-toggle .dex-mini-check delluna-icon svg * { fill:var(--c-black); stroke:var(--c-black); }
 .dex-sort-toggle .dex-mini-check svg { width:13px; height:13px; }
 .dex-sort-toggle.on .dex-mini-check { background:var(--c-accent); border-color:var(--c-accent); }
-.dex-chevron-down { width:16px; height:16px; display:flex; align-items:center; justify-content:center; color:var(--c-text-faint); transition:transform .2s ease; flex-shrink:0; }
-.dex-chevron-down delluna-icon svg,
-.dex-chevron-down delluna-icon svg * { fill:var(--c-text-faint); stroke:var(--c-text-faint); }
-.dex-chevron-down.open { transform:rotate(90deg); }
-.dex-chevron-down svg { width:14px; height:14px; }
+.dex-chev { width:16px; height:16px; display:flex; align-items:center; justify-content:center; color:var(--c-text-faint); transition:transform .2s ease; flex-shrink:0; }
+.dex-chev delluna-icon svg,
+.dex-chev delluna-icon svg * { fill:var(--c-text-faint); stroke:var(--c-text-faint); }
+.dex-chev.open { transform:rotate(90deg); }
+.dex-chev svg { width:14px; height:14px; }
 .dex-children { position:relative; padding-left:18px; }
 .dex-children::before { content:""; position:absolute; left:13px; top:0; bottom:8px; width:1px; background:linear-gradient(to bottom,color-mix(in srgb,var(--c-white) 32%,transparent),color-mix(in srgb,var(--c-white) 05%,transparent)); }
 .dex-kind-row { display:flex; gap:8px; margin-top:4px; }
@@ -153,7 +153,7 @@ body.mode-filemanager.fm-nav-closed .filemanager-app-sidebar { display:none; }
 /* FM divider */
 .fm-divider { width:26px; height:1px; background:color-mix(in srgb,var(--c-white) 08%,transparent); border-radius:999px; margin:4px 0; flex-shrink:0; }
 
-/* Sarrow-uppress topbar + editor content in FM route */
+/* Suppress topbar + editor content in FM route */
 body.mode-filemanager .topbar              { display:none !important; }
 body.mode-filemanager .topbar-edge-hotspot { display:none !important; }
 body.mode-filemanager .note-container      { display:none !important; }

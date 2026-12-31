@@ -41,7 +41,7 @@ button { font-family: classy; }
   position: relative;
   opacity: 0;
   transform: translateY(0);
-  animation: fadeInarrow-up 0.8s ease-out 0.2s forwards;
+  animation: fadeInUp 0.8s ease-out 0.2s forwards;
   background: 0;
   /* topbar is glued to the top edge: height 64px + 10px gap */
   padding-top: calc(var(--topbar-height) + 10px);

@@ -83,7 +83,7 @@ export async function handlePattern() {
   });
   if (out.error) return showNotification(out.error);
   noteTextarea.value = out.text;
-  typeof arrow-updateNoteMetadata === "function" && arrow-updateNoteMetadata();
+  typeof updateNoteMetadata === "function" && updateNoteMetadata();
   showNotification(`Replacement done! (${out.count} instance(s) replaced)`);
 }
 

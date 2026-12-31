@@ -7,7 +7,7 @@
     import(UI).then((m) => m.openTool(id)).catch((e) => { console.error(e); showNotification("Could not load the tool. Check your connection."); });
   };
   FunctionRegistry.registerLevel1({ id: "tools", name: "Tools", icon: "apps" });
-  // [id, name, groarrow-up, icon, automatable]
+  // [id, name, group, icon, automatable]
   [
     ["crc","CRC (all widths)","Hash","encrypted",1],
     ["crc16","CRC-16","Hash","encrypted",1],
@@ -45,10 +45,10 @@
     ["kmacxof128","KMACXOF128","Hash","encrypted",1],
     ["kmac256","KMAC256","Hash","encrypted",1],
     ["kmacxof256","KMACXOF256","Hash","encrypted",1],
-    ["tarrow-uplehash128","Tarrow-upleHash128","Hash","encrypted",0],
-    ["tarrow-uplehashxof128","Tarrow-upleHashXOF128","Hash","encrypted",0],
-    ["tarrow-uplehash256","Tarrow-upleHash256","Hash","encrypted",0],
-    ["tarrow-uplehashxof256","Tarrow-upleHashXOF256","Hash","encrypted",0],
+    ["tuplehash128","TupleHash128","Hash","encrypted",0],
+    ["tuplehashxof128","TupleHashXOF128","Hash","encrypted",0],
+    ["tuplehash256","TupleHash256","Hash","encrypted",0],
+    ["tuplehashxof256","TupleHashXOF256","Hash","encrypted",0],
     ["parallelhash128","ParallelHash128","Hash","encrypted",1],
     ["parallelhashxof128","ParallelHashXOF128","Hash","encrypted",1],
     ["parallelhash256","ParallelHash256","Hash","encrypted",1],
@@ -102,23 +102,23 @@
     ["jws-verify","JWS / JWT Verify","Cryptography","key",0],
     ["jwe-encrypt","JWE Encryption","Cryptography","key",0],
     ["jwe-decrypt","JWE Decryption","Cryptography","key",0],
-    ["gzip-compress","GZIP Compress","Compression","compress",0],
-    ["gzip-decompress","GZIP Decompress","Compression","compress",0],
-    ["brotli-compress","Brotli Compress","Compression","compress",0],
-    ["brotli-decompress","Brotli Decompress","Compression","compress",0],
-    ["zstd-compress","Zstandard Compress","Compression","compress",0],
-    ["zstd-decompress","Zstandard Decompress","Compression","compress",0],
-    ["xz-compress","XZ Compress","Compression","compress",0],
-    ["xz-decompress","XZ Decompress","Compression","compress",0],
-    ["lzip-compress","LZIP Compress","Compression","compress",0],
-    ["lzip-decompress","LZIP Decompress","Compression","compress",0],
-    ["lzma-compress","LZMA-Alone Compress","Compression","compress",0],
-    ["lzma-decompress","LZMA-Alone Decompress","Compression","compress",0],
-    ["deflate-compress","DEFLATE Compress","Compression","compress",0],
-    ["deflate-decompress","DEFLATE Decompress","Compression","compress",0],
-    ["zip-create","ZIP Create","Compression","compress",0],
+    ["gzip-compress","GZIP Compress","Compression","minimize",0],
+    ["gzip-decompress","GZIP Decompress","Compression","minimize",0],
+    ["brotli-compress","Brotli Compress","Compression","minimize",0],
+    ["brotli-decompress","Brotli Decompress","Compression","minimize",0],
+    ["zstd-compress","Zstandard Compress","Compression","minimize",0],
+    ["zstd-decompress","Zstandard Decompress","Compression","minimize",0],
+    ["xz-compress","XZ Compress","Compression","minimize",0],
+    ["xz-decompress","XZ Decompress","Compression","minimize",0],
+    ["lzip-compress","LZIP Compress","Compression","minimize",0],
+    ["lzip-decompress","LZIP Decompress","Compression","minimize",0],
+    ["lzma-compress","LZMA-Alone Compress","Compression","minimize",0],
+    ["lzma-decompress","LZMA-Alone Decompress","Compression","minimize",0],
+    ["deflate-compress","DEFLATE Compress","Compression","minimize",0],
+    ["deflate-decompress","DEFLATE Decompress","Compression","minimize",0],
+    ["zip-create","ZIP Create","Compression","minimize",0],
     ["zip-extract","ZIP Extract","Compression","folder-open",0],
-    ["tar-create","TAR Create","Compression","compress",0],
+    ["tar-create","TAR Create","Compression","minimize",0],
     ["tar-extract","TAR Extract","Compression","folder-open",0],
     ["hex-encode","Hex Encode","Encoding","swap-horiz",1],
     ["hex-decode","Hex Decode","Encoding","swap-horiz",1],
@@ -160,9 +160,9 @@
     ["uuid-v7","UUID v7 Generator","Generator","key",0],
     ["password-generator","Password Generator","Generator","key",0],
     ["qr-generator","QR Code Generator","Generator","apps",0],
-    ["qr-scanner","QR Code Scanner","Generator","image",0]
-  ].forEach(([id, name, groarrow-up, icon, auto]) => FunctionRegistry.register({
-    function: "tool_" + id.replace(/-/g, "_"), name: name, icon: icon, under: ["tools", groarrow-up],
+    ["qr-scanner","QR Code Scanner","Generator","image-square",0]
+  ].forEach(([id, name, group, icon, auto]) => FunctionRegistry.register({
+    function: "tool_" + id.replace(/-/g, "_"), name: name, icon: icon, under: ["tools", group],
     isAutomatable: auto === 1, onclick: "window.dexTool('" + id + "')"
   }));
 })();

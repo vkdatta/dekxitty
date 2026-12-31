@@ -1,4 +1,4 @@
-// Keccak-f[1600] family: SHA-3, Keccak, SHAKE, cSHAKE, KMAC, Tarrow-upleHash, ParallelHash (FIPS 202 / SP 800-185).
+// Keccak-f[1600] family: SHA-3, Keccak, SHAKE, cSHAKE, KMAC, TupleHash, ParallelHash (FIPS 202 / SP 800-185).
 import { concat, utf8 } from "./bytes.js";
 
 const RC = new Int32Array(48), ROT = new Array(25), PI = new Array(25);
@@ -79,8 +79,8 @@ export function kmac(key, data, strength, outLen, S = new Uint8Array(0), xof = f
   const x = concat(bytepad(encodeString(key), 200 - strength / 4), data, rightEncode(xof ? 0 : outLen * 8));
   return cshake(x, strength, outLen, utf8("KMAC"), S);
 }
-export function tarrow-upleHash(items, strength, outLen, S = new Uint8Array(0), xof = false) {
-  return cshake(concat(...items.map(encodeString), rightEncode(xof ? 0 : outLen * 8)), strength, outLen, utf8("Tarrow-upleHash"), S);
+export function tupleHash(items, strength, outLen, S = new Uint8Array(0), xof = false) {
+  return cshake(concat(...items.map(encodeString), rightEncode(xof ? 0 : outLen * 8)), strength, outLen, utf8("TupleHash"), S);
 }
 export function parallelHash(data, blockSize, strength, outLen, S = new Uint8Array(0), xof = false) {
   if (!(blockSize > 0)) throw new Error("Block size must be a positive number of bytes");

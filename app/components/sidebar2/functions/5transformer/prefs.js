@@ -2,14 +2,14 @@
  * Docs copier — saved preferences (pure, no DOM besides localStorage).
  *
  * One schema drives everything: the Settings screen renders it, the converter reads it.
- *   key       storage / lookarrow-up key
+ *   key       storage / lookup key
  *   def       default value (boolean toggles, or a number for type:"number")
- *   groarrow-up     which collapsible sub-section of the Settings screen it lives under
- *             (see DOCS_COPIER_GROarrow-upS)
+ *   group     which collapsible sub-section of the Settings screen it lives under
+ *             (see DOCS_COPIER_GROUPS)
  *   children  sub-options; each child's `showWhen` is "on" or "off" — it is only shown
  *             (and only matters) while its parent toggle is in that state.
  */
-export const DOCS_COPIER_GROarrow-upS = [
+export const DOCS_COPIER_GROUPS = [
   { key: "structure", label: "Structure",       hint: "Headings, lists, tables, quotes, lines" },
   { key: "text",      label: "Text styling",    hint: "Bold, italics, underline, capitals" },
   { key: "code",      label: "Links and code",  hint: "Hyperlinks, inline code, code blocks" }
@@ -18,7 +18,7 @@ export const DOCS_COPIER_GROarrow-upS = [
 export const DOCS_COPIER_OPTIONS = [
   /* ── Structure ── */
   {
-    key: "headings", groarrow-up: "structure", label: "Retain headings", def: true,
+    key: "headings", group: "structure", label: "Retain headings", def: true,
     desc: "Keep headings as real Google Docs headings (Heading 1–6).",
     children: [
       { key: "headingsBold", label: "Use bold instead", def: true, showWhen: "off",
@@ -26,7 +26,7 @@ export const DOCS_COPIER_OPTIONS = [
     ]
   },
   {
-    key: "lists", groarrow-up: "structure", label: "Retain lists", def: true,
+    key: "lists", group: "structure", label: "Retain lists", def: true,
     desc: "Keep bullet and numbered lists as real Docs lists.",
     children: [
       { key: "listsText", label: "Keep bullets and numbers as typed text", def: true, showWhen: "off",
@@ -34,11 +34,11 @@ export const DOCS_COPIER_OPTIONS = [
     ]
   },
   {
-    key: "tables", groarrow-up: "structure", label: "Retain tables", def: true,
+    key: "tables", group: "structure", label: "Retain tables", def: true,
     desc: "Keep tables as real Docs tables, whether written with pipes or with tabs / aligned columns. Off turns them into tab-separated lines.",
     children: [
       { key: "tableWidth", type: "number", label: "Table width", def: 450, min: 100, max: 2000, unit: "px", showWhen: "on",
-        desc: "Total width. Columns are sized to their content (long words never break); the table only grows past this, arrow-up to a page width, when the longest words need it. Default 450." },
+        desc: "Total width. Columns are sized to their content (long words never break); the table only grows past this, up to a page width, when the longest words need it. Default 450." },
       { key: "tableHeader", label: "Bold, shaded header row", def: true, showWhen: "on",
         desc: "Make the first row bold with a light grey background." },
       { key: "tableBorders", label: "Table borders", def: true, showWhen: "on",
@@ -49,23 +49,23 @@ export const DOCS_COPIER_OPTIONS = [
         desc: "Line spacing inside table cells (1.15 is the Docs default). Only used when \"Set table line spacing\" is on." }
     ]
   },
-  { key: "blockquotes", groarrow-up: "structure", label: "Retain quotes", def: true, desc: "Keep > quoted text indented." },
-  { key: "rules",       groarrow-up: "structure", label: "Retain horizontal lines", def: true,
+  { key: "blockquotes", group: "structure", label: "Retain quotes", def: true, desc: "Keep > quoted text indented." },
+  { key: "rules",       group: "structure", label: "Retain horizontal lines", def: true,
     desc: "Keep --- as a horizontal line. Off removes it, so no stray line or gap is left in Docs." },
 
   /* ── Text styling ── */
-  { key: "bold",       groarrow-up: "text", label: "Retain bold",          def: true, desc: "Keep **bold** text." },
-  { key: "italics",    groarrow-up: "text", label: "Retain italics",       def: true, desc: "Keep *italic* text." },
-  { key: "underlines", groarrow-up: "text", label: "Retain underlines",    def: true, desc: "Keep underlined text. Markdown has no underline of its own, so this only affects text written as <u>…</u>." },
-  { key: "strike",     groarrow-up: "text", label: "Retain strikethrough", def: true, desc: "Keep ~~struck-out~~ text." },
-  { key: "capsBlock",  groarrow-up: "text", label: "Retain block of capital letters", def: false,
+  { key: "bold",       group: "text", label: "Retain bold",          def: true, desc: "Keep **bold** text." },
+  { key: "italics",    group: "text", label: "Retain italics",       def: true, desc: "Keep *italic* text." },
+  { key: "underlines", group: "text", label: "Retain underlines",    def: true, desc: "Keep underlined text. Markdown has no underline of its own, so this only affects text written as <u>…</u>." },
+  { key: "strike",     group: "text", label: "Retain strikethrough", def: true, desc: "Keep ~~struck-out~~ text." },
+  { key: "capsBlock",  group: "text", label: "Retain block of capital letters", def: false,
     desc: "Off (default) turns long ALL-CAPS passages into normal sentence case: HELLO THIS IS A GOOD DAY → Hello this is a good day. One or two capital words, like HELLO or GST, are never touched." },
 
   /* ── Links and code ── */
-  { key: "links",      groarrow-up: "code", label: "Retain hyperlinks",   def: true, desc: "Keep links clickable. Off keeps just the link text." },
-  { key: "code",       groarrow-up: "code", label: "Retain inline code",  def: true, desc: "Keep `code` in a monospace font." },
-  { key: "codeBlocks", groarrow-up: "code", label: "Retain code blocks",  def: true, desc: "Keep fenced code blocks in a monospace font." },
-  { key: "latex",      groarrow-up: "code", label: "Retain LaTeX",        def: false,
+  { key: "links",      group: "code", label: "Retain hyperlinks",   def: true, desc: "Keep links clickable. Off keeps just the link text." },
+  { key: "code",       group: "code", label: "Retain inline code",  def: true, desc: "Keep `code` in a monospace font." },
+  { key: "codeBlocks", group: "code", label: "Retain code blocks",  def: true, desc: "Keep fenced code blocks in a monospace font." },
+  { key: "latex",      group: "code", label: "Retain LaTeX",        def: false,
     desc: "Off (default) turns LaTeX into plain text: \\text{₹1,00,000} \\times \\frac{2}{5} → ₹1,00,000 x (2/5). On leaves the LaTeX exactly as written." }
 ];
 

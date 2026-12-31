@@ -25,7 +25,7 @@
  * Recursive tree rendering (v2):
  *   - refreshCategories() now calls FunctionRegistry.buildTree() and renders
  *     the result recursively via renderTreeNode(node, parentEl, depth).
- *   - Sarrow-upports unlimited nesting depth — no code changes needed when new
+ *   - Supports unlimited nesting depth — no code changes needed when new
  *     sub-levels are added to the registry.
  *   - Indentation: BASE(12) + depth*STEP(20)px; vline: indent + 7px.
  *   - Accordion is local to each level (siblings of the toggled node only).
@@ -98,7 +98,7 @@
     renderQuickActions();      // 1  font-size + clipboard grid
     renderStaticItems();       // 2  Settings / Rename / Download — top-level style
     renderSearchBar();         // 3  search — below Download Note, above Categories
-    renderCategoriesGroarrow-up();   // 4  "Categories" collapsible wrapper (OG icon + structure)
+    renderCategoriesGroup();   // 4  "Categories" collapsible wrapper (OG icon + structure)
     renderFunctionsBtn(); // 5  Functions launch row
   }
 
@@ -171,8 +171,8 @@
     ];
 
     staticItems.forEach(it => {
-      const groarrow-up = document.createElement('div');
-      groarrow-up.className = 'secondary-sidebar-category-groarrow-up';
+      const group = document.createElement('div');
+      group.className = 'secondary-sidebar-category-group';
 
       const btn = document.createElement('button');
       btn.type              = 'button';
@@ -192,20 +192,20 @@
 
       left.append(ic, label);
       btn.appendChild(left);
-      // No chevron-downron — non-collapse items
-      groarrow-up.appendChild(btn);
-      cardScroll.appendChild(groarrow-up);
+      // No chevron — non-collapse items
+      group.appendChild(btn);
+      cardScroll.appendChild(group);
     });
   }
 
-  // ── 4. Categories groarrow-up — OG "Categories" collapsible wrapping all L1s ───
+  // ── 4. Categories group — OG "Categories" collapsible wrapping all L1s ───
   // Matches the original HTML: <div class='collapse open' icon='category' text='Categories'>
-  function renderCategoriesGroarrow-up() {
+  function renderCategoriesGroup() {
     // Outer "Categories" collapsible — depth-0, OG icon = 'category'
-    const outerGroarrow-up = document.createElement('div');
-    outerGroarrow-up.id        = 'sidebar2CategoriesOuter';
-    outerGroarrow-up.className = 'secondary-sidebar-category-groarrow-up has-line open';
-    outerGroarrow-up.style.setProperty('--vline-left', '19px');
+    const outerGroup = document.createElement('div');
+    outerGroup.id        = 'sidebar2CategoriesOuter';
+    outerGroup.className = 'secondary-sidebar-category-group has-line open';
+    outerGroup.style.setProperty('--vline-left', '19px');
 
     const outerHeader = document.createElement('button');
     outerHeader.type              = 'button';
@@ -217,7 +217,7 @@
         <delluna-icon name="category"></delluna-icon>
         <span class="secondary-sidebar-label">Categories</span>
       </span>
-      <delluna-icon name="maximize" class="secondary-sidebar-chevron-downron"></delluna-icon>`;
+      <delluna-icon name="maximize" class="secondary-sidebar-chevron"></delluna-icon>`;
 
     const outerContent = document.createElement('div');
     outerContent.id        = 'sidebar2Categories';
@@ -226,22 +226,22 @@
     outerContent.style.height = 'auto';
     outerContent.style.overflow = 'auto';
 
-    outerHeader.addEventListener('click', () => toggleGroarrow-upInline(outerGroarrow-up, outerContent, outerHeader));
+    outerHeader.addEventListener('click', () => toggleGroupInline(outerGroup, outerContent, outerHeader));
 
-    outerGroarrow-up.appendChild(outerHeader);
-    outerGroarrow-up.appendChild(outerContent);
-    cardScroll.appendChild(outerGroarrow-up);
+    outerGroup.appendChild(outerHeader);
+    outerGroup.appendChild(outerContent);
+    cardScroll.appendChild(outerGroup);
 
-    // Set --line-top for outer groarrow-up
+    // Set --line-top for outer group
     requestAnimationFrame(() => {
-      outerGroarrow-up.style.setProperty('--line-top', outerHeader.offsetHeight + 'px');
+      outerGroup.style.setProperty('--line-top', outerHeader.offsetHeight + 'px');
     });
 
     refreshCategories(outerContent);
   }
 
   // ── Indentation constants ─────────────────────────────────────────────────
-  // depth 0 = "Categories" header (rendered by renderCategoriesGroarrow-up)
+  // depth 0 = "Categories" header (rendered by renderCategoriesGroup)
   // depth 1 = L1 nodes (e.g. Formatting)   → paddingLeft = BASE + 1*STEP = 32px
   // depth 2 = L2 nodes (e.g. Basic)         → paddingLeft = BASE + 2*STEP = 52px
   // depth N = BASE + N*STEP
@@ -270,9 +270,9 @@
     const isEmpty = !hasChildren && !hasLeaves && !hasDirectLeaves;
     if (isEmpty) return;
 
-    const groarrow-up = document.createElement('div');
-    groarrow-up.className = 'secondary-sidebar-nav-item-groarrow-up has-line';
-    groarrow-up.style.setProperty('--vline-left', vlinePx(depth) + 'px');
+    const group = document.createElement('div');
+    group.className = 'secondary-sidebar-nav-item-group has-line';
+    group.style.setProperty('--vline-left', vlinePx(depth) + 'px');
 
     const toggle = document.createElement('button');
     toggle.type              = 'button';
@@ -289,7 +289,7 @@
         ${iconHtml}
         <span class="secondary-sidebar-label">${escHtml(node.name)}</span>
       </span>
-      <delluna-icon name="maximize" class="secondary-sidebar-chevron-downron"></delluna-icon>`;
+      <delluna-icon name="maximize" class="secondary-sidebar-chevron"></delluna-icon>`;
 
     const subList = document.createElement('div');
     subList.className = 'secondary-sidebar-sub-list';
@@ -298,12 +298,12 @@
     // Use :scope so we only target direct-children of parentEl, not
     // descendants — keeps deeply nested branches independent.
     toggle.addEventListener('click', () => {
-      const isOpen = groarrow-up.classList.contains('open');
+      const isOpen = group.classList.contains('open');
       if (!isOpen) {
-        // Close sibling groarrow-ups only (direct children of same parent)
+        // Close sibling groups only (direct children of same parent)
         Array.from(parentEl.children).forEach(sibling => {
-          if (sibling === groarrow-up) return;
-          if (!sibling.classList.contains('secondary-sidebar-nav-item-groarrow-up')) return;
+          if (sibling === group) return;
+          if (!sibling.classList.contains('secondary-sidebar-nav-item-group')) return;
           if (!sibling.classList.contains('open')) return;
           const sibContent = sibling.querySelector(':scope > .secondary-sidebar-sub-list');
           const sibToggle  = sibling.querySelector(':scope > .secondary-sidebar-nav-toggle');
@@ -317,16 +317,16 @@
           sibling.classList.remove('open');
         });
       }
-      toggleGroarrow-upInline(groarrow-up, subList, toggle);
+      toggleGroupInline(group, subList, toggle);
     });
 
     // ── FIX 2: All category nodes start collapsed; only search (forceExpand) opens them ──
-    // The outer "Categories" wrapper (depth=0) is handled by renderCategoriesGroarrow-up
+    // The outer "Categories" wrapper (depth=0) is handled by renderCategoriesGroup
     // and always starts open — that is the level-0 node that should be open.
     // L1 nodes (Formatting, Document…) and deeper all start collapsed.
     const shouldOpen = forceExpand;
     if (shouldOpen) {
-      groarrow-up.classList.add('open');
+      group.classList.add('open');
       toggle.setAttribute('aria-expanded', 'true');
       subList.setAttribute('aria-hidden', 'false');
       subList.style.height = 'auto';
@@ -337,12 +337,12 @@
       subList.style.height = '0';
     }
     if (forceExpand) {
-      groarrow-up.dataset.searchExpanded = 'true';
+      group.dataset.searchExpanded = 'true';
     }
 
-    groarrow-up.appendChild(toggle);
-    groarrow-up.appendChild(subList);
-    parentEl.appendChild(groarrow-up);
+    group.appendChild(toggle);
+    group.appendChild(subList);
+    parentEl.appendChild(group);
 
     // Direct leaves (functions registered directly under an L1 with no sub-level)
     if (hasDirectLeaves) {
@@ -367,7 +367,7 @@
 
     // Set --line-top after layout
     requestAnimationFrame(() => {
-      groarrow-up.style.setProperty('--line-top', toggle.offsetHeight + 'px');
+      group.style.setProperty('--line-top', toggle.offsetHeight + 'px');
     });
   }
 
@@ -473,8 +473,8 @@
   // FIX 7: Plain non-collapse tree item — no divider, no special border/bg,
   //         no right arrow. Identical structure to Settings/Rename/Download.
   function renderFunctionsBtn() {
-    const groarrow-up = document.createElement('div');
-    groarrow-up.className = 'secondary-sidebar-category-groarrow-up';
+    const group = document.createElement('div');
+    group.className = 'secondary-sidebar-category-group';
 
     const btn = document.createElement('button');
     btn.type              = 'button';
@@ -485,7 +485,7 @@
     left.className = 'secondary-sidebar-left';
 
     const ic = document.createElement('delluna-icon');
-    ic.setAttribute('name', 'function-arrow');
+    ic.setAttribute('name', 'function_arrow');
 
     const label = document.createElement('span');
     label.className   = 'secondary-sidebar-label';
@@ -493,8 +493,8 @@
 
     left.append(ic, label);
     btn.appendChild(left);
-    // No chevron-downron, no right icon — non-collapse item
-    groarrow-up.appendChild(btn);
+    // No chevron, no right icon — non-collapse item
+    group.appendChild(btn);
 
     btn.addEventListener('click', () => {
       if (window.Functions) {
@@ -503,7 +503,7 @@
       }
     });
 
-    cardScroll.appendChild(groarrow-up);
+    cardScroll.appendChild(group);
   }
 
   // ── Leaf button factory ───────────────────────────────────────────────────
@@ -528,17 +528,17 @@
   }
 
   // ── Inline collapsible toggle ─────────────────────────────────────────────
-  function toggleGroarrow-upInline(groarrow-up, content, header) {
-    const isOpen = groarrow-up.classList.contains('open');
+  function toggleGroupInline(group, content, header) {
+    const isOpen = group.classList.contains('open');
     if (isOpen) {
       content.style.height = content.scrollHeight + 'px';
       requestAnimationFrame(() => { content.style.height = '0'; });
-      groarrow-up.classList.remove('open');
+      group.classList.remove('open');
       header.setAttribute('aria-expanded', 'false');
       content.setAttribute('aria-hidden', 'true');
       setTimeout(() => { content.style.height = ''; }, 350);
     } else {
-      groarrow-up.classList.add('open');
+      group.classList.add('open');
       header.setAttribute('aria-expanded', 'true');
       content.setAttribute('aria-hidden', 'false');
       content.style.height = '0';
@@ -552,7 +552,7 @@
   // The recursive filterNode() / renderTreeNode() pipeline handles:
   //   - showing only matching branches
   //   - auto-expanding the full ancestor chain for every match
-  //   - hiding the outer "Categories" groarrow-up when nothing matches
+  //   - hiding the outer "Categories" group when nothing matches
   function applySearch(query) {
     const q = query.toLowerCase().trim();
 
@@ -562,17 +562,17 @@
 
     // Show/hide the outer Categories collapsible depending on whether
     // anything rendered inside it
-    const outerGroarrow-up = document.getElementById('sidebar2CategoriesOuter');
-    if (outerGroarrow-up && section) {
+    const outerGroup = document.getElementById('sidebar2CategoriesOuter');
+    if (outerGroup && section) {
       const hasContent = section.children.length > 0;
-      outerGroarrow-up.style.display = (!q || hasContent) ? '' : 'none';
+      outerGroup.style.display = (!q || hasContent) ? '' : 'none';
 
-      // If searching and content is present, ensure the outer groarrow-up is open
+      // If searching and content is present, ensure the outer group is open
       if (q && hasContent) {
-        const outerContent = outerGroarrow-up.querySelector('.secondary-sidebar-category-content');
-        const outerHeader  = outerGroarrow-up.querySelector('.secondary-sidebar-category-header');
-        if (outerContent && !outerGroarrow-up.classList.contains('open')) {
-          outerGroarrow-up.classList.add('open');
+        const outerContent = outerGroup.querySelector('.secondary-sidebar-category-content');
+        const outerHeader  = outerGroup.querySelector('.secondary-sidebar-category-header');
+        if (outerContent && !outerGroup.classList.contains('open')) {
+          outerGroup.classList.add('open');
           outerContent.style.height = 'auto';
           outerContent.removeAttribute('aria-hidden');
           if (outerHeader) outerHeader.setAttribute('aria-expanded', 'true');

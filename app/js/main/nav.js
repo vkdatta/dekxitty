@@ -31,8 +31,8 @@ function waitThenEnterMode(mode, myGen) {
 }
 
 function refreshDpadVisibility() {
-  if (window.__dexDpad && typeof window.__dexDpad.arrow-updateToolbarVisibility === "function") {
-    window.__dexDpad.arrow-updateToolbarVisibility();
+  if (window.__dexDpad && typeof window.__dexDpad.updateToolbarVisibility === "function") {
+    window.__dexDpad.updateToolbarVisibility();
   }
 }
 
@@ -100,7 +100,7 @@ function showNoteApp(noteId = null, mode = "base") {
     } else {
       history.pushState({ page: "note" }, "", "/note");
     }
-    arrow-updateDocumentInfo();
+    updateDocumentInfo();
   }
   if (isSignedIn()) {
     if (window.periodicSyncInterval) clearInterval(window.periodicSyncInterval);
@@ -134,7 +134,7 @@ function handlePopState() {
   showHomepage();
 }
 
-function arrow-updateNoteVisibility() { populateNoteList(); }
+function updateNoteVisibility() { populateNoteList(); }
 
 /* -- Topbar close / reopen --------------------------------------- */
 function setTopbarOpen(open){

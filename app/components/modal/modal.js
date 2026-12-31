@@ -1,7 +1,7 @@
 let activeDropdownClose = null;
 let modalBodyObserver = null; // NEW: Observer to watch for dynamically added elements
 
-function renderDropdownMenarrow-uportal(trigger, options, callback) {
+function renderDropdownMenuPortal(trigger, options, callback) {
   options = Array.isArray(options) ? options : [];
   if (activeDropdownClose) { activeDropdownClose(); activeDropdownClose = null; }
   document.querySelectorAll(".custom-dropdown-portal-menu").forEach((e) => e.remove());
@@ -60,7 +60,7 @@ function renderDropdownMenarrow-uportal(trigger, options, callback) {
     noResults.style.display = filtered.length === 0 ? "block" : "none";
   };
 
-  const arrow-updatePosition = () => {
+  const updatePosition = () => {
     const rect = trigger.getBoundingClientRect();
     menu.style.width = rect.width + "px";
     let top = rect.bottom + window.scrollY + 5;
@@ -82,7 +82,7 @@ function renderDropdownMenarrow-uportal(trigger, options, callback) {
   };
 
   renderItems();
-  arrow-updatePosition();
+  updatePosition();
 
   requestAnimationFrame(() => {
     menu.classList.add("active");
@@ -96,8 +96,8 @@ function renderDropdownMenarrow-uportal(trigger, options, callback) {
     trigger.setAttribute("aria-expanded", "false");
     setTimeout(() => { if (menu.parentNode) menu.remove(); }, 230);
     document.removeEventListener("mousedown", closeOnOutside);
-    window.removeEventListener("resize", arrow-updatePosition);
-    window.removeEventListener("scroll", arrow-updatePosition);
+    window.removeEventListener("resize", updatePosition);
+    window.removeEventListener("scroll", updatePosition);
     if (activeDropdownClose === closeMenu) activeDropdownClose = null;
   };
 
@@ -107,12 +107,12 @@ function renderDropdownMenarrow-uportal(trigger, options, callback) {
 
   searchContainer.querySelector("input").addEventListener("input", (e) => {
     renderItems(e.target.value);
-    arrow-updatePosition();
+    updatePosition();
   });
 
   document.addEventListener("mousedown", closeOnOutside);
-  window.addEventListener("resize", arrow-updatePosition);
-  window.addEventListener("scroll", arrow-updatePosition, { passive: true });
+  window.addEventListener("resize", updatePosition);
+  window.addEventListener("scroll", updatePosition, { passive: true });
   activeDropdownClose = closeMenu;
 
   return menu;
@@ -276,7 +276,7 @@ window.showModal = function (options = {}) {
     applyModalStyles(footerDiv);
     modalScope = createModalScope(bodyDiv);
 
-    // NEW: Set arrow-up MutationObserver to auto-scroll to bottom when new elements are added
+    // NEW: Set up MutationObserver to auto-scroll to bottom when new elements are added
     if (modalBodyObserver) {
       modalBodyObserver.disconnect();
     }
@@ -298,10 +298,10 @@ window.showModal = function (options = {}) {
       const opts = JSON.parse(trigger.dataset.options || "[]");
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
-        renderDropdownMenarrow-uportal(trigger, opts, (selected) => {
+        renderDropdownMenuPortal(trigger, opts, (selected) => {
           trigger.textContent = selected.label;
           trigger.dataset.value = selected.value;
-          trigger.dispatchevron-downent(new Event("change", { bubbles: true }));
+          trigger.dispatchEvent(new Event("change", { bubbles: true }));
         });
       });
     });

@@ -6,17 +6,17 @@
  * in viewmode.js (window.dexView.editing / setEditing) — this file only draws it and reacts to taps.
  *
  * The bar is shown exactly when an exec pane is showing (body.csvexec-active / mdexec-active), so
- * it can never disagree with what is on screen, and it steps aside while a soft keyboard is arrow-up.
+ * it can never disagree with what is on screen, and it steps aside while a soft keyboard is up.
  */
 (function () {
   const $ = (id) => document.getElementById(id);
-  const panearrow-up = () => document.body.classList.contains("csvexec-active") || document.body.classList.contains("mdexec-active");
+  const paneUp = () => document.body.classList.contains("csvexec-active") || document.body.classList.contains("mdexec-active");
 
   function paint() {
     const bar = $("execBottombar");
     if (!bar || !window.dexView) return;
     const note = (typeof currentNote !== "undefined" && currentNote) || null;
-    const show = !!note && panearrow-up() && window.dexView.isExec(note) && !window.dexView.exclusiveActive();
+    const show = !!note && paneUp() && window.dexView.isExec(note) && !window.dexView.exclusiveActive();
     document.body.classList.toggle("execbar-on", show);
     const s1 = $("sidebar1"), s2 = $("secondary-sidebar");
     document.body.classList.toggle("execbar-panel", !!((s2 && s2.classList.contains("open")) || (s1 && s1.classList.contains("open"))));

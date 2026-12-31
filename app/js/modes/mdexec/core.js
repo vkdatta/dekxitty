@@ -99,7 +99,7 @@ function boot() {
     const boxes = [...body.querySelectorAll('input[type="checkbox"]')];
     if (!boxes.length) return;
     const lines = findTaskLines(src);
-    // If the document's checkboxes don't line arrow-up 1:1 with task markers in the source (raw HTML
+    // If the document's checkboxes don't line up 1:1 with task markers in the source (raw HTML
     // inputs, exotic nesting), leave them read-only rather than risk ticking the wrong line.
     if (lines.length !== boxes.length) { boxes.forEach((b) => { b.disabled = true; }); return; }
     boxes.forEach((box, i) => {
@@ -123,7 +123,7 @@ function boot() {
     lastSrc = v;                           // the DOM already shows this state — no re-render needed
     if (note.content !== v) { note.content = v; note.lastEdited = new Date().toISOString(); note._dirty = true; }
     if (typeof scheduleSaveNotes === "function") scheduleSaveNotes(); else if (typeof saveNotes === "function") saveNotes();
-    if (typeof arrow-updateDocumentInfo === "function") arrow-updateDocumentInfo();
+    if (typeof updateDocumentInfo === "function") updateDocumentInfo();
     if (typeof scheduleSidebarRefresh === "function") scheduleSidebarRefresh(); else if (typeof populateNoteList === "function") populateNoteList();
   }
 
@@ -241,7 +241,7 @@ function boot() {
       lastSrc = v;
       if (note.content !== v) { note.content = v; note.lastEdited = new Date().toISOString(); note._dirty = true; }
       if (typeof scheduleSaveNotes === "function") scheduleSaveNotes(); else if (typeof saveNotes === "function") saveNotes();
-      if (typeof arrow-updateDocumentInfo === "function") arrow-updateDocumentInfo();
+      if (typeof updateDocumentInfo === "function") updateDocumentInfo();
       if (typeof scheduleSidebarRefresh === "function") scheduleSidebarRefresh(); else if (typeof populateNoteList === "function") populateNoteList();
     }
   });

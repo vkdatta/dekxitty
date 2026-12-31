@@ -1,4 +1,4 @@
-import { DOCS_COPIER_OPTIONS, DOCS_COPIER_GROarrow-upS, getPrefs as getDcPrefs, setPref as setDcPref, childVisible as dcChildVisible, cleanNumber as dcCleanNumber } from "../sidebar2/functions/5transformer/prefs.js";
+import { DOCS_COPIER_OPTIONS, DOCS_COPIER_GROUPS, getPrefs as getDcPrefs, setPref as setDcPref, childVisible as dcChildVisible, cleanNumber as dcCleanNumber } from "../sidebar2/functions/5transformer/prefs.js";
 import { getProforma, saveProforma, resetProforma, validateProforma, listPatterns, recognise, DEFAULT_PROFORMA, describeDelimiter, parseDelimiterInput } from "../../js/modes/csvexec/recogniser.js";
 
 /**
@@ -111,7 +111,7 @@ export function createSettingsManager() {
 
   function fire(name, detail) {
     try {
-      window.dispatchevron-downent(new CustomEvent(name, { detail }));
+      window.dispatchEvent(new CustomEvent(name, { detail }));
     } catch (e) {
       console.error('[settings] event dispatch failed:', name, e);
     }
@@ -173,7 +173,7 @@ export function createSettingsManager() {
     }
   }
   window.addEventListener('dexSettingsChanged', onDexSettingsChanged);
-  // the Note tab follows whichevron-downer note is open (only repaint while the panel is on screen)
+  // the Note tab follows whichever note is open (only repaint while the panel is on screen)
   const NOTE_EVENTS = ['dexNoteOpened', 'dexViewModeChanged', 'dexCsvRecognised'];
   function onNoteEvent() { if (overlay && overlay.style.display !== 'none') paint(); }
   NOTE_EVENTS.forEach((ev) => window.addEventListener(ev, onNoteEvent));
@@ -242,7 +242,7 @@ export function createSettingsManager() {
               <div class="settings-item-desc">CodeMirror colour scheme. Editor background stays uniform (#000 for dark themes, #cacaca for light).</div>
             </div>
             <div class="settings-row-value" id="cmThemeCurrent">Mint Night</div>
-            <div class="settings-row-chevron-downron">›</div>
+            <div class="settings-row-chevron">›</div>
           </div>
           <div class="settings-item" data-key="PRISM">
             <div class="settings-item-text">
@@ -287,7 +287,7 @@ export function createSettingsManager() {
               <div class="settings-item-desc">Every pattern the csv recogniser knows — its engine, regexes, boundary rules and thresholds — as editable JSON. Disable, reorder, tune or add patterns. Applies to all notes.</div>
             </div>
             <div class="settings-row-value" id="proformaCount"></div>
-            <div class="settings-row-chevron-downron">›</div>
+            <div class="settings-row-chevron">›</div>
           </div>
         </div>
         <div class="settings-section" id="dcSection">
@@ -298,7 +298,7 @@ export function createSettingsManager() {
                 <span class="dc-fold-hint">What the Transformer › document copier keeps when it copies a note for Google Docs.</span>
               </span>
               <span class="dc-fold-count" id="dcCountAll"></span>
-              <span class="dc-fold-chevron-downron" aria-hidden="true">›</span>
+              <span class="dc-fold-chevron" aria-hidden="true">›</span>
             </summary>
             <div class="dc-fold-body">
               ${dcSectionHtml()}
@@ -338,7 +338,7 @@ export function createSettingsManager() {
                 <div class="settings-item-desc">Auto-detect picks the best-fitting pattern. If it guesses wrong, choose the pattern yourself.</div>
               </div>
               <div class="settings-row-value" id="csvPatternCurrent">Auto-detect</div>
-              <div class="settings-row-chevron-downron">›</div>
+              <div class="settings-row-chevron">›</div>
             </div>
             <div class="settings-item" data-key="CSVDELIM">
               <div class="settings-item-text">
@@ -346,7 +346,7 @@ export function createSettingsManager() {
                 <div class="settings-item-desc">Auto, or your own separator (tab, comma, ;, |, ::, …). A delimiter set here is used exactly.</div>
               </div>
               <div class="settings-row-value" id="csvDelimCurrent">Auto</div>
-              <div class="settings-row-chevron-downron">›</div>
+              <div class="settings-row-chevron">›</div>
             </div>
             <div class="settings-item settings-item-info" data-key="CSVDETECT">
               <div class="settings-item-text">
@@ -538,11 +538,11 @@ export function createSettingsManager() {
     const n = noteNow();
     if (!isCsvNote(n)) return;
     const cur = (n.csvSettings && n.csvSettings.pattern) || 'auto';
-    const items = [{ id: 'auto', label: 'Auto-detect', scroll: 'Picks the best-fitting pattern from the pro-forma.' }]
+    const items = [{ id: 'auto', label: 'Auto-detect', description: 'Picks the best-fitting pattern from the pro-forma.' }]
       .concat(listPatterns(getProforma()))
-      .concat([{ id: 'plain', label: 'Plain CSV / TSV', scroll: 'No transformation — read the text as ordinary separated values.' }]);
+      .concat([{ id: 'plain', label: 'Plain CSV / TSV', description: 'No transformation — read the text as ordinary separated values.' }]);
     const body = items.map((it) =>
-      `<button class="theme-pick pick-item${it.id === cur ? ' theme-pick-active' : ''}" data-pattern="${escHtml(it.id)}"><span class="pick-label">${escHtml(it.label)}</span><span class="pick-desc">${escHtml(it.scroll || '')}</span></button>`).join('');
+      `<button class="theme-pick pick-item${it.id === cur ? ' theme-pick-active' : ''}" data-pattern="${escHtml(it.id)}"><span class="pick-label">${escHtml(it.label)}</span><span class="pick-desc">${escHtml(it.description || '')}</span></button>`).join('');
     const onPick = (e) => {
       const btn = e.target.closest('.pick-item');
       if (!btn) return;
@@ -630,10 +630,10 @@ export function createSettingsManager() {
       return `<button class="theme-pick${active ? ' theme-pick-active' : ''}" data-theme="${esc(t)}">${esc(themeLabel(t))}</button>`;
     }).join('');
     const themesToShow = (tone === 'light') ? LIGHT_THEMES : DARK_THEMES;
-    const groarrow-upTitle = (tone === 'light') ? 'Light' : 'Dark';
+    const groupTitle = (tone === 'light') ? 'Light' : 'Dark';
     return `
       <div id="theme-picker-container">
-        <div class="theme-groarrow-up-title">${groarrow-upTitle}</div>
+        <div class="theme-group-title">${groupTitle}</div>
         ${buildRows(themesToShow)}
       </div>
     `;
@@ -702,21 +702,21 @@ export function createSettingsManager() {
               <div class="settings-item-desc">${esc(o.desc || '')}</div>
             </div>`;
       return o.type === 'number'
-        ? base + `<div class="settings-row-value" id="dcv_${o.key}"></div><div class="settings-row-chevron-downron">›</div></div>`
+        ? base + `<div class="settings-row-value" id="dcv_${o.key}"></div><div class="settings-row-chevron">›</div></div>`
         : base + `<div class="settings-toggle" aria-hidden="true"></div></div>`;
     };
-    return DOCS_COPIER_GROarrow-upS.map((g) => `
-      <details class="dc-fold dc-fold-inner" data-dc-groarrow-up="${g.key}">
+    return DOCS_COPIER_GROUPS.map((g) => `
+      <details class="dc-fold dc-fold-inner" data-dc-group="${g.key}">
         <summary>
           <span class="dc-fold-text">
             <span class="dc-fold-title">${esc(g.label)}</span>
             <span class="dc-fold-hint">${esc(g.hint)}</span>
           </span>
           <span class="dc-fold-count" id="dcCount_${g.key}"></span>
-          <span class="dc-fold-chevron-downron" aria-hidden="true">›</span>
+          <span class="dc-fold-chevron" aria-hidden="true">›</span>
         </summary>
         <div class="dc-fold-body">
-          ${DOCS_COPIER_OPTIONS.filter((o) => o.groarrow-up === g.key).map((o) => row(o, false) + (o.children || []).map((c) => row(c, true, o.key)).join('')).join('')}
+          ${DOCS_COPIER_OPTIONS.filter((o) => o.group === g.key).map((o) => row(o, false) + (o.children || []).map((c) => row(c, true, o.key)).join('')).join('')}
         </div>
       </details>`).join('');
   }
@@ -741,8 +741,8 @@ export function createSettingsManager() {
 
     // Small "4 of 5 on" summaries so a closed sub-section still tells you its state.
     let totalOn = 0, total = 0;
-    DOCS_COPIER_GROarrow-upS.forEach((g) => {
-      const opts = DOCS_COPIER_OPTIONS.filter((o) => o.groarrow-up === g.key);
+    DOCS_COPIER_GROUPS.forEach((g) => {
+      const opts = DOCS_COPIER_OPTIONS.filter((o) => o.group === g.key);
       const on = opts.filter((o) => prefs[o.key]).length;
       totalOn += on; total += opts.length;
       const el = overlay.querySelector('#dcCount_' + g.key);

@@ -49,7 +49,7 @@ function boot() {
         if (!note.csvSrc && note === activeNote && lastRec && lastRec.pattern !== "plain") note.csvSrc = { raw: note.content };   // first edit rewrites the text: keep the original
         note.content = csv; note.lastEdited = new Date().toISOString(); note._dirty = true; }
       if (typeof scheduleSaveNotes === "function") scheduleSaveNotes(); else if (typeof saveNotes === "function") saveNotes();
-      if (typeof scheduleDocInfo === "function" && note === currentNote) scheduleDocInfo(); else if (typeof arrow-updateDocumentInfo === "function" && note === currentNote) arrow-updateDocumentInfo();
+      if (typeof scheduleDocInfo === "function" && note === currentNote) scheduleDocInfo(); else if (typeof updateDocumentInfo === "function" && note === currentNote) updateDocumentInfo();
       if (typeof scheduleSidebarRefresh === "function") scheduleSidebarRefresh(); else if (typeof populateNoteList === "function") populateNoteList();
       if (note === currentNote) {            // keep the hidden editor in step for sidebar tools
         selfWrite = true;
@@ -79,7 +79,7 @@ function boot() {
     document.body.classList.remove("csvexec-active");
   }
 
-  /** Make the UI match whichevron-downer note is current. Cheap enough to call often. */
+  /** Make the UI match whichever note is current. Cheap enough to call often. */
   function sync() {
     const note = (typeof currentNote !== "undefined" && currentNote) || null;
     const want = wantsGrid(note) ? note : null;
@@ -113,7 +113,7 @@ function boot() {
     if (note === currentNote) { selfWrite = true; try { window.dexEditor.setValue(text || "", { silent: true }); } catch (e) {} selfWrite = false; }
     if (typeof saveNotes === "function") saveNotes();
     if (typeof showNotification === "function") showNotification(`Read as ${lastRec.label}`);
-    window.dispatchevron-downent(new CustomEvent("dexCsvRecognised", { detail: { note, rec: lastRec } }));
+    window.dispatchEvent(new CustomEvent("dexCsvRecognised", { detail: { note, rec: lastRec } }));
   }
   window.addEventListener("dexNoteSettingsChanged", (e) => { const n = e.detail && e.detail.note; if (n && activeNote && String(n.id) === String(activeNote.id)) reapply(); });
   window.addEventListener("dexProformaChanged", reapply);

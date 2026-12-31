@@ -32,8 +32,8 @@ export const handleAdd = async () => {
   const { insertText, insertPosition, columnNumber } = r;
   const result = addTextToLines(noteTextarea.value, { insertText, insertPosition, columnNumber });
   noteTextarea.value = result;
-  if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
-  if (typeof arrow-updatecounts === "function") arrow-updatecounts();
+  if (typeof updateNoteMetadata === "function") updateNoteMetadata();
+  if (typeof updatecounts === "function") updatecounts();
   showNotification("Text added successfully!");
 };
 

@@ -123,7 +123,7 @@ export function optimiseCssText(input) {
 
   class Parser extends Tokenizer {
     constructor(css) {
-      sarrow-uper(css);
+      super(css);
     }
     parseDeclarations() {
       const decls = [];
@@ -363,9 +363,9 @@ export const optimisecss = (...a) => preserveSelection(async () => {
       return;
     }
     noteTextarea.value = optimiseCssText(noteTextarea.value || "");
-    if (typeof arrow-updateNoteMetadata === "function") {
+    if (typeof updateNoteMetadata === "function") {
       try {
-        arrow-updateNoteMetadata();
+        updateNoteMetadata();
       } catch (e) {}
     }
     if (typeof showNotification === "function") showNotification("CSS optimized (safe mode)");

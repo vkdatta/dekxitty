@@ -14,8 +14,8 @@
  *   • Lossless: blocks carry exact character offsets (blocks.js), so editing one block patches
  *     only its characters. Nothing else in the file is ever re-serialised.
  *   • Sidebar 2 keeps working: the selection inside the open block is mirrored into the hidden
- *     editor (offset by the block's start), so every existing function — Bold, arrow-uppercase, Find &
- *     Replace, Pattern, Cleanarrow-up, Cipher … — acts on exactly what you selected. When a function
+ *     editor (offset by the block's start), so every existing function — Bold, Uppercase, Find &
+ *     Replace, Pattern, Cleanup, Cipher … — acts on exactly what you selected. When a function
  *     rewrites the text, the designer re-splits the document and re-opens the same place.
  *   • Undo / redo are the editor's own history, so top-bar undo works.
  *
@@ -24,7 +24,7 @@
 import {
   splitBlocks, blockInfo, blockAt, toggleWrap, insertLink, insertImage, convertBlock, seedBlock, seedCaret,
   indentLines, smartEnter, parseTable, serializeTable, tableOps, newTable, parseGrid,
-  patchMove, patchDarrow-uplicate, patchDelete, patchInsert, findTaskLines, setTaskChecked
+  patchMove, patchDuplicate, patchDelete, patchInsert, findTaskLines, setTaskChecked
 } from "./blocks.js";
 import {
   serialize, serializeCell, htmlToMd, normHtml, mdOffsetAt, domPointAt, textNodes, plainOf, domPlain, setSel, selRange, savePlain, restorePlain,
@@ -42,8 +42,8 @@ const INSERT_ITEMS = [
   ["Paragraph", "p"], ["Heading 1", "h1"], ["Heading 2", "h2"], ["Heading 3", "h3"], ["Bullet list", "ul"], ["Numbered list", "ol"], ["Task list", "task"],
   ["Quote", "quote"], ["Code block", "code"], ["Mermaid diagram", "mermaid"], ["Table…", "table"], ["Divider", "hr"], ["Image…", "image"]
 ];
-const CASE_ITEMS = [["arrow-upPERCASE", "handlearrow-uppercase"], ["lowercase", "handlelowercase"], ["Capitalise Words", "capitalizeWords"], ["Capitalise Sentences", "capitalizeSentences"], ["Reverse Words", "reverseWords"]];
-const CASE_FN = { handlearrow-uppercase: "handlearrow-uppercase", handlelowercase: "handleLowercase", capitalizeWords: "capitalizeWords", capitalizeSentences: "capitalizeSentences", reverseWords: "reverseWords" };
+const CASE_ITEMS = [["UPPERCASE", "handleUppercase"], ["lowercase", "handlelowercase"], ["Capitalise Words", "capitalizeWords"], ["Capitalise Sentences", "capitalizeSentences"], ["Reverse Words", "reverseWords"]];
+const CASE_FN = { handleUppercase: "handleUppercase", handlelowercase: "handleLowercase", capitalizeWords: "capitalizeWords", capitalizeSentences: "capitalizeSentences", reverseWords: "reverseWords" };
 
 export function createDesigner(env) {
   const { pane, toolbar, scroller, body } = env;
@@ -220,7 +220,7 @@ export function createDesigner(env) {
     if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
   }
 
-  /** Close the open block: tidy arrow-up an empty one, forget the editor. Does not re-render. */
+  /** Close the open block: tidy up an empty one, forget the editor. Does not re-render. */
   function commitActive() {
     if (!active) return null;
     clearTimeout(tblTimer); flushTable();
@@ -273,7 +273,7 @@ export function createDesigner(env) {
     active.ta = ta;
     ta.addEventListener("input", onTaInput);
     ta.addEventListener("keydown", onTaKey);
-    ["select", "keyarrow-up", "pointerarrow-up", "focus", "touchend"].forEach((ev) => ta.addEventListener(ev, mirrorSel));
+    ["select", "keyup", "pointerup", "focus", "touchend"].forEach((ev) => ta.addEventListener(ev, mirrorSel));
     if (info2.type === "mermaid") {
       const pv = document.createElement("div"); pv.className = "mdb-preview"; sec.appendChild(pv); active.preview = pv; drawPreview();
     }
@@ -289,7 +289,7 @@ export function createDesigner(env) {
       if (ev.key === "Enter") { ev.preventDefault(); insertAfter(active.i, "p"); }
       else if (ev.key === "Backspace" || ev.key === "Delete") { ev.preventDefault(); removeBlock(active.i, true); }
       else if (ev.key === "Escape") { ev.preventDefault(); done(); }
-      else if (ev.key === "Arrowarrow-up" && active.i > 0) { ev.preventDefault(); activate(active.i - 1, 1e9); }
+      else if (ev.key === "ArrowUp" && active.i > 0) { ev.preventDefault(); activate(active.i - 1, 1e9); }
       else if (ev.key === "ArrowDown" && active.i < blocks.length - 1) { ev.preventDefault(); activate(active.i + 1, 0); }
     });
   }
@@ -398,7 +398,7 @@ export function createDesigner(env) {
     if (ev.key === "Backspace" && s === 0 && e === 0 && active.i > 0 && t === "") {
       ev.preventDefault(); const i = active.i; removeBlock(i, true); return;
     }
-    if (ev.key === "Arrowarrow-up" && s === e && s === 0 && active.i > 0 && !ev.shiftKey) { ev.preventDefault(); activate(active.i - 1, 1e9); return; }
+    if (ev.key === "ArrowUp" && s === e && s === 0 && active.i > 0 && !ev.shiftKey) { ev.preventDefault(); activate(active.i - 1, 1e9); return; }
     if (ev.key === "ArrowDown" && s === e && s === t.length && active.i < blocks.length - 1 && !ev.shiftKey) { ev.preventDefault(); activate(active.i + 1, 0); return; }
   }
 
@@ -466,7 +466,7 @@ export function createDesigner(env) {
       if (a) { e.preventDefault(); if ((e.ctrlKey || e.metaKey) && a.href) window.open(a.href, "_blank", "noopener"); }
     });
     host.addEventListener("change", () => { active.mapDirty = true; richSync(); });
-    ["keyarrow-up", "pointerarrow-up", "focus", "touchend"].forEach((ev) => host.addEventListener(ev, schedSel));
+    ["keyup", "pointerup", "focus", "touchend"].forEach((ev) => host.addEventListener(ev, schedSel));
   }
 
   function schedSel() {
@@ -649,10 +649,10 @@ export function createDesigner(env) {
       return;
     }
     if (!r || !r.collapsed || ev.shiftKey || ev.altKey) return;
-    const arrow-up = ev.key === "Arrowarrow-up" || ev.key === "ArrowLeft", down = ev.key === "ArrowDown" || ev.key === "ArrowRight";
-    if (!arrow-up && !down) return;
-    const vertical = ev.key === "Arrowarrow-up" || ev.key === "ArrowDown";
-    if (arrow-up && active.i > 0 && (vertical ? onEdgeLine(host, r, -1) : insideStart(host, r))) { ev.preventDefault(); activate(active.i - 1, 1e9); }
+    const up = ev.key === "ArrowUp" || ev.key === "ArrowLeft", down = ev.key === "ArrowDown" || ev.key === "ArrowRight";
+    if (!up && !down) return;
+    const vertical = ev.key === "ArrowUp" || ev.key === "ArrowDown";
+    if (up && active.i > 0 && (vertical ? onEdgeLine(host, r, -1) : insideStart(host, r))) { ev.preventDefault(); activate(active.i - 1, 1e9); }
     else if (down && active.i < blocks.length - 1 && (vertical ? onEdgeLine(host, r, 1) : insideEnd(host, r))) { ev.preventDefault(); activate(active.i + 1, 0); }
   }
   function onEdgeLine(host, range, dir) {
@@ -951,7 +951,7 @@ export function createDesigner(env) {
       if (nr >= t.rows.length) { tableOps.addRow(t, t.rows.length); rebuildTable(); }
       if (nr >= -1) focusCell(nr, nc);
     } else if (ev.key === "ArrowDown" && r + 1 < t.rows.length) { ev.preventDefault(); focusCell(r + 1, c); }
-    else if (ev.key === "Arrowarrow-up" && r - 1 >= -1) { ev.preventDefault(); focusCell(r - 1, c); }
+    else if (ev.key === "ArrowUp" && r - 1 >= -1) { ev.preventDefault(); focusCell(r - 1, c); }
     else if (ev.key === "Escape") { ev.preventDefault(); done(); }
     else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); ev.shiftKey ? redo() : undo(); }
   }
@@ -988,10 +988,10 @@ export function createDesigner(env) {
     commitKeepIndex();
     const i = active.i;
     let p = null;
-    if (kind === "arrow-up") p = patchMove(src(), blocks, i, -1);
+    if (kind === "up") p = patchMove(src(), blocks, i, -1);
     else if (kind === "down") p = patchMove(src(), blocks, i, 1);
-    else if (kind === "darrow-up") p = patchDarrow-uplicate(src(), blocks, i);
-    if (!p) { notify(kind === "arrow-up" ? "Already the first block" : kind === "down" ? "Already the last block" : ""); return; }
+    else if (kind === "dup") p = patchDuplicate(src(), blocks, i);
+    if (!p) { notify(kind === "up" ? "Already the first block" : kind === "down" ? "Already the last block" : ""); return; }
     applyPatch(p);
     env.afterEdit();
     reparse2(p.focus);
@@ -1058,18 +1058,18 @@ export function createDesigner(env) {
     if (kind === "table") requestAnimationFrame(() => focusCell(0, 0));
   }
 
-  /** The row under the open block: add below, move, darrow-uplicate, delete, done. */
+  /** The row under the open block: add below, move, duplicate, delete, done. */
   function blockBar() {
     const bar = document.createElement("div");
     bar.className = "mdb-bar";
-    bar.innerHTML = '<button type="button" data-b="add">＋ Below ▾</button><button type="button" data-b="arrow-up" title="Move arrow-up">↑</button><button type="button" data-b="down" title="Move down">↓</button>' +
-      '<button type="button" data-b="darrow-up">Darrow-uplicate</button><button type="button" data-b="del" class="mdb-danger">Delete</button><button type="button" data-b="done" class="mdb-done">Done</button>';
+    bar.innerHTML = '<button type="button" data-b="add">＋ Below ▾</button><button type="button" data-b="up" title="Move up">↑</button><button type="button" data-b="down" title="Move down">↓</button>' +
+      '<button type="button" data-b="dup">Duplicate</button><button type="button" data-b="del" class="mdb-danger">Delete</button><button type="button" data-b="done" class="mdb-done">Done</button>';
     bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) e.preventDefault(); });
     bar.addEventListener("click", (e) => {
       const b = e.target.closest("[data-b]"); if (!b) return;
       const k = b.dataset.b;
       if (k === "add") { openMenu(b.getBoundingClientRect(), INSERT_ITEMS.map(([l, key]) => ({ l, a: () => run("ins:" + key) }))); return; }
-      run({ arrow-up: "arrow-up", down: "down", darrow-up: "darrow-up", del: "del", done: "done" }[k]);
+      run({ up: "up", down: "down", dup: "dup", del: "del", done: "done" }[k]);
     });
     return bar;
   }
@@ -1086,8 +1086,8 @@ export function createDesigner(env) {
       `${B("bold", "B", "Bold (Ctrl+B)", "cx-b")}${B("italic", "I", "Italic (Ctrl+I)", "cx-i")}${B("strike", "S̶", "Strikethrough")}${B("icode", "&lt;/&gt;", "Inline code")}${B("link", "Link", "Link (Ctrl+K)")}${B("image", "Img", "Image")}</div>` +
       `<div class="cx-row cx-row-actions mdx-r2">${B("ul", "• List", "Bullet list")}${B("ol", "1. List", "Numbered list")}${B("task", "☑ Task", "Task list")}${B("quote", "❝", "Quote")}${B("outdent", "⇤", "Outdent")}${B("indent", "⇥", "Indent")}${S}` +
       `${B("insert", "＋ Insert ▾", "Insert a block")}${B("case", "Aa ▾", "Change case")}${B("selblock", "Sel", "Select the whole block (so Sidebar 2 functions act on it)")}${B("src", "MD", "Edit this block as Markdown source (toggle)")}${B("find", "Find", "Find & replace")}${B("fx", "Fx", "All Sidebar 2 functions")}</div>` +
-      `<div class="cx-row cx-row-actions mdx-r3" style="display:none">${B("t-rowarrow-up", "Row ↑＋", "Insert row above")}${B("t-rowdn", "Row ↓＋", "Insert row below")}${B("t-colL", "Col ←＋", "Insert column left")}${B("t-colR", "Col →＋", "Insert column right")}${S}` +
-      `${B("t-delrow", "Row ✕", "Delete row")}${B("t-delcol", "Col ✕", "Delete column")}${S}${B("t-mvL", "◀", "Move column left")}${B("t-mvR", "▶", "Move column right")}${B("t-mvU", "▲", "Move row arrow-up")}${B("t-mvD", "▼", "Move row down")}${S}` +
+      `<div class="cx-row cx-row-actions mdx-r3" style="display:none">${B("t-rowup", "Row ↑＋", "Insert row above")}${B("t-rowdn", "Row ↓＋", "Insert row below")}${B("t-colL", "Col ←＋", "Insert column left")}${B("t-colR", "Col →＋", "Insert column right")}${S}` +
+      `${B("t-delrow", "Row ✕", "Delete row")}${B("t-delcol", "Col ✕", "Delete column")}${S}${B("t-mvL", "◀", "Move column left")}${B("t-mvR", "▶", "Move column right")}${B("t-mvU", "▲", "Move row up")}${B("t-mvD", "▼", "Move row down")}${S}` +
       `${B("t-al-l", "⇤ L", "Align left")}${B("t-al-c", "↔ C", "Centre")}${B("t-al-r", "R ⇥", "Align right")}${S}${B("t-sa", "A→Z", "Sort ascending")}${B("t-sd", "Z→A", "Sort descending")}</div>`;
     toolbar.addEventListener("pointerdown", (e) => { if (e.target.closest(".cx-btn")) e.preventDefault(); });   // keep the keyboard & selection
     toolbar.addEventListener("click", (e) => {
@@ -1111,7 +1111,7 @@ export function createDesigner(env) {
 
   function tableAction(a) {
     switch (a) {
-      case "rowarrow-up": tblDo((t, s) => { tableOps.addRow(t, Math.max(0, s.r)); return { r: Math.max(0, s.r), c: s.c }; }); break;
+      case "rowup": tblDo((t, s) => { tableOps.addRow(t, Math.max(0, s.r)); return { r: Math.max(0, s.r), c: s.c }; }); break;
       case "rowdn": tblDo((t, s) => { tableOps.addRow(t, s.r + 1); return { r: s.r + 1, c: s.c }; }); break;
       case "colL": tblDo((t, s) => { tableOps.addCol(t, s.c); return s; }); break;
       case "colR": tblDo((t, s) => { tableOps.addCol(t, s.c + 1); return { r: s.r, c: s.c + 1 }; }); break;
@@ -1232,7 +1232,7 @@ export function createDesigner(env) {
     if (active && active.rich) { const h = active.rich; if (!selRange(h)) h.focus(); toggleMark(h, MARK_OF[L]); afterDom(); return; }
     if (active && active.tbl) {
       const c = focusedCell(); if (!c) { notify("Tap into a cell first"); return; }
-      c.focus(); toggleMark(c, MARK_OF[L]); c.dispatchevron-downent(new Event("input", { bubbles: true })); paintToolbar(); return;
+      c.focus(); toggleMark(c, MARK_OF[L]); c.dispatchEvent(new Event("input", { bubbles: true })); paintToolbar(); return;
     }
     if (!needsText()) return;
     const ta = active.ta, r = toggleWrap(ta.value, ta.selectionStart, ta.selectionEnd, L, R);
@@ -1252,7 +1252,7 @@ export function createDesigner(env) {
       case "icode": return inline("`");
       case "link": {
         if (active && active.rich) return visualLink(active.rich, afterDom);
-        if (active && active.tbl) { const c = focusedCell(); if (c) return visualLink(c, () => c.dispatchevron-downent(new Event("input", { bubbles: true }))); notify("Tap into a cell first"); return; }
+        if (active && active.tbl) { const c = focusedCell(); if (c) return visualLink(c, () => c.dispatchEvent(new Event("input", { bubbles: true }))); notify("Tap into a cell first"); return; }
         if (!needsText()) return;
         const ta = active.ta, s = ta.selectionStart, e = ta.selectionEnd, sel = ta.value.slice(s, e);
         const sv = { s, e };
@@ -1295,7 +1295,7 @@ export function createDesigner(env) {
       }
       case "src": if (!active || active.tbl) { notify("Tap a text block first"); return; } viewPref = active.rich ? "source" : (viewPref === "source" ? "auto" : "visual"); reopenSame(); return;
       case "selblock": if (!active) { notify("Tap a block first"); return; } if (active.rich) { selectAllRich(); mirrorSel(); notify("Block selected — Sidebar 2 functions now act on it"); return; } if (active.ta) { active.ta.focus(); active.ta.select(); } mirrorSel(); notify("Block selected — Sidebar 2 functions now act on it"); return;
-      case "arrow-up": case "down": case "darrow-up": return blockOps(name);
+      case "up": case "down": case "dup": return blockOps(name);
       case "del": if (!active) { notify("Tap a block first"); return; } removeBlock(active.i, false); notify("Block deleted — Undo brings it back"); return;
       case "hr": return insertKind("hr");
       case "table": return insertKind("table");

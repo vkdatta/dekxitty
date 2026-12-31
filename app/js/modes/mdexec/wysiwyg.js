@@ -5,9 +5,9 @@
  * contenteditable made of the SAME HTML the Read view shows — bold looks bold, headings look
  * like headings — and this file turns what you did back into Markdown.
  *
- *  • serialize(host)      DOM → Markdown for ONE block, add a map from every text node to
+ *  • serialize(host)      DOM → Markdown for ONE block, plus a map from every text node to
  *                         its exact character offsets in that Markdown. The map is what lets
- *                         Sidebar 2 (arrow-uppercase, Find & Replace, Cipher …) act on precisely the
+ *                         Sidebar 2 (Uppercase, Find & Replace, Cipher …) act on precisely the
  *                         text you selected, even though you never see the Markdown.
  *  • mdOffsetAt / domPointAt   DOM selection ⇄ Markdown offset.
  *  • toggleMark / applyLink / list helpers   the actual editing commands (DOM only).
@@ -140,7 +140,7 @@ function fixLines(r) {
 
 /* ═════════════════ inline: DOM → flat items → nested marks → Markdown ═════════════════ */
 
-const RAW_INLINE = new Set(["Sarrow-up", "SUB", "MARK", "KBD", "U", "INS", "ABBR", "SMALL", "Q", "CITE", "VAR", "SAMP"]);
+const RAW_INLINE = new Set(["SUP", "SUB", "MARK", "KBD", "U", "INS", "ABBR", "SMALL", "Q", "CITE", "VAR", "SAMP"]);
 
 function styleBits(el) {
   const st = el.style || {}, fw = String(st.fontWeight || ""), td = String(st.textDecorationLine || st.textDecoration || "");
@@ -575,7 +575,7 @@ export function toggleMark(host, kind) {
   return true;
 }
 
-/** Which marks cover the whole selection (for lighting arrow-up the toolbar). */
+/** Which marks cover the whole selection (for lighting up the toolbar). */
 export function marksAt(host) {
   const out = { strong: false, em: false, del: false, code: false, a: false };
   const range = selRange(host); if (!range) return out;
@@ -599,7 +599,7 @@ export function linkAt(host) {
   return a && host.contains(a) ? a : null;
 }
 
-/** Make the selection a link (or arrow-update / remove the one under the caret). */
+/** Make the selection a link (or update / remove the one under the caret). */
 export function applyLink(host, range, href, label) {
   const doc = host.ownerDocument;
   if (range) setSel(doc, range.startContainer, range.startOffset, range.endContainer, range.endOffset);

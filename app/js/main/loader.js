@@ -86,7 +86,7 @@
   loadScript(APP + "js/modes/diffusion/diffusion.js");
   loadScript(APP + "js/modes/diffusion/mode.js");
   loadScript(APP + "js/modes/diffusion/overlay.js");
-  loadScript(APP + "js/modes/diffusion/setarrow-up.js");
+  loadScript(APP + "js/modes/diffusion/setup.js");
   loadScript(APP + "js/modes/diffusion/syncscroll.js");
 
   // Mermaid

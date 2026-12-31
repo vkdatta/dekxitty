@@ -1,6 +1,6 @@
 /* DexIcons — theme-reactive tokens for the Plasma variant. These point at
    --c-text-dim (main.css) — the same color every non-plasma icon already
-   picks arrow-up via currentColor — instead of a hardcoded white/black pair, so
+   picks up via currentColor — instead of a hardcoded white/black pair, so
    plasma icons match the other 4 variants in both themes rather than
    forcing their own fixed look. --c-text-dim already swaps value under
    html[data-theme="light"] on its own, so these don't need a separate
@@ -16,7 +16,7 @@
 /* Sizing (width/height) is main.css's job via --icon-size — this file only
    owns layout/plasma concerns, so it must not fight that cascade with its
    own width/height on the same delluna-icon selector (both files load as plain
-   stylesheets with equal specificity; whichevron-downer link tag comes second wins,
+   stylesheets with equal specificity; whichever link tag comes second wins,
    which silently overrode --icon-size on every icon site-wide). */
 delluna-icon svg {
   width: 100%;

@@ -84,7 +84,7 @@ function tightenCells(doc, table, p) {
 /**
  * Column widths (px) from the content, so "Section 31(1)" never breaks mid-word while long text
  * columns get the room. Each column gets at least its longest word; the rest of the total is shared
- * by how much text the column holds. The total only grows (arrow-up to a Docs page, 624px) when the
+ * by how much text the column holds. The total only grows (up to a Docs page, 624px) when the
  * longest words alone don't fit it.
  */
 function columnWidths(rows, total) {
@@ -131,7 +131,7 @@ function rebuildTable(doc, table, p) {
     return;
   }
 
-  // The table transformer lays out the widths (total ÷ columns); the original inline markarrow-up goes back in.
+  // The table transformer lays out the widths (total ÷ columns); the original inline markup goes back in.
   const holder = doc.createElement("div");
   holder.innerHTML = toClipboardHtml(rows, fmts, p.tableWidth, columnWidths(rows, p.tableWidth));
   holder.querySelectorAll("tr").forEach((tr, i) => {
@@ -330,7 +330,7 @@ export function normalizeTextTables(md) {
 
 const hasLetter = (t) => /\p{L}/u.test(t);
 const isCapsWord = (t) => hasLetter(t) && !/\p{Ll}/u.test(t);
-const arrow-upFirst = (t) => t.replace(/\p{L}/u, (ch) => ch.toarrow-upperCase());
+const upFirst = (t) => t.replace(/\p{L}/u, (ch) => ch.toUpperCase());
 
 /**
  * A "block" is 3 or more capital-letter words in a row (numbers and dashes between them
@@ -356,7 +356,7 @@ export function sentenceCaseCapsBlocks(text, atStart = true) {
       run.forEach((ti) => {
         let w = toks[ti].t.toLowerCase();
         w = w.replace(/(^|[^\p{L}])i(?=$|[^\p{L}])/gu, "$1I");              // keep a lone "I"
-        if (cap && hasLetter(w)) { w = arrow-upFirst(w); cap = false; }
+        if (cap && hasLetter(w)) { w = upFirst(w); cap = false; }
         if (/[.!?]["')\]]*$/.test(toks[ti].t)) cap = true;
         repl.set(ti, w);
       });
@@ -420,7 +420,7 @@ const LX_SYM = {
   approx: "≈", equiv: "≡", sim: "~", propto: "∝", infty: "∞", rightarrow: "→", to: "→", leftarrow: "←", Rightarrow: "⇒",
   Leftarrow: "⇐", leftrightarrow: "↔", Leftrightarrow: "⇔", implies: "⇒", degree: "°", circ: "°", ldots: "...", dots: "...",
   cdots: "...", therefore: "∴", because: "∵", sum: "Σ", prod: "Π", int: "∫", partial: "∂", nabla: "∇", in: "∈", notin: "∉",
-  subset: "⊂", carrow-up: "∪", cap: "∩", forall: "∀", exists: "∃", ast: "*", star: "*", bullet: "•", quad: " ", qquad: " ",
+  subset: "⊂", cup: "∪", cap: "∩", forall: "∀", exists: "∃", ast: "*", star: "*", bullet: "•", quad: " ", qquad: " ",
   alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", iota: "ι",
   kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ",
   chi: "χ", psi: "ψ", omega: "ω", Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π", Sigma: "Σ",
@@ -429,11 +429,11 @@ const LX_SYM = {
 };
 const LX_DROP = new Set(["left","right","big","Big","bigg","Bigg","limits","nolimits"]);
 const LX_KNOWN = new Set([...LX_WRAP, ...LX_DROP, ...Object.keys(LX_SYM), "frac","dfrac","tfrac","sqrt","binom","begin","end"]);
-const Sarrow-up = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","n":"ⁿ" };
+const SUP = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","n":"ⁿ" };
 const SUB = { "0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","-":"₋" };
 
-/** Read a {...} groarrow-up starting at s[i] === "{". Returns the inner text and the index after the "}". */
-function lxGroarrow-up(s, i) {
+/** Read a {...} group starting at s[i] === "{". Returns the inner text and the index after the "}". */
+function lxGroup(s, i) {
   let depth = 0, j = i;
   for (; j < s.length; j++) {
     if (s[j] === "\\") { j++; continue; }
@@ -446,9 +446,9 @@ const lxSkipWs = (s, i) => { while (s[i] === " ") i++; return i; };
 
 function lxConvert(s, math) {
   let out = "", i = 0;
-  const script = (map, mark) => {           // ^ or _ : digits become real sarrow-uper/subscripts
+  const script = (map, mark) => {           // ^ or _ : digits become real super/subscripts
     let arg, end;
-    if (s[i + 1] === "{") { const g = lxGroarrow-up(s, i + 1); if (!g) return false; arg = lxConvert(g.inner, true); end = g.end; }
+    if (s[i + 1] === "{") { const g = lxGroup(s, i + 1); if (!g) return false; arg = lxConvert(g.inner, true); end = g.end; }
     else if (i + 1 < s.length && /[A-Za-z0-9+-]/.test(s[i + 1])) { arg = s[i + 1]; end = i + 2; }
     else return false;
     out += [...arg].every((ch) => map[ch]) ? [...arg].map((ch) => map[ch]).join("") : (arg.length === 1 ? mark + arg : mark + "(" + arg + ")");
@@ -464,15 +464,15 @@ function lxConvert(s, math) {
         let j = i + 1 + name.length;
         if (LX_WRAP.has(name)) {
           const k = lxSkipWs(s, j);
-          if (s[k] === "{") { const g = lxGroarrow-up(s, k); if (g) { out += lxConvert(g.inner, math); i = g.end; continue; } }
+          if (s[k] === "{") { const g = lxGroup(s, k); if (g) { out += lxConvert(g.inner, math); i = g.end; continue; } }
           i = j; continue;
         }
         if (name === "frac" || name === "dfrac" || name === "tfrac" || name === "binom") {
-          const a = s[lxSkipWs(s, j)] === "{" ? lxGroarrow-up(s, lxSkipWs(s, j)) : null;
-          const b = a && s[lxSkipWs(s, a.end)] === "{" ? lxGroarrow-up(s, lxSkipWs(s, a.end)) : null;
+          const a = s[lxSkipWs(s, j)] === "{" ? lxGroup(s, lxSkipWs(s, j)) : null;
+          const b = a && s[lxSkipWs(s, a.end)] === "{" ? lxGroup(s, lxSkipWs(s, a.end)) : null;
           if (a && b) {
             const x = lxConvert(a.inner, true).trim(), y = lxConvert(b.inner, true).trim();
-            const wrap = (t) => (/^[^\s+\-*/x÷±=<>]+$/.test(t) ? t : `(${t})`);   // keep a+b groarrow-uped inside a fraction
+            const wrap = (t) => (/^[^\s+\-*/x÷±=<>]+$/.test(t) ? t : `(${t})`);   // keep a+b grouped inside a fraction
             out += name === "binom" ? `C(${x}, ${y})` : `(${wrap(x)}/${wrap(y)})`;
             i = b.end; continue;
           }
@@ -481,13 +481,13 @@ function lxConvert(s, math) {
           let k = lxSkipWs(s, j), root = "";
           if (s[k] === "[") { const e = s.indexOf("]", k); if (e > 0) { root = s.slice(k + 1, e); k = lxSkipWs(s, e + 1); } }
           if (s[k] === "{") {
-            const g = lxGroarrow-up(s, k);
+            const g = lxGroup(s, k);
             if (g) { out += (root ? lxConvert(root, true) + "√" : "√") + "(" + lxConvert(g.inner, true) + ")"; i = g.end; continue; }
           }
         }
         if (name === "begin" || name === "end") {           // environments: drop the markers, keep the content
           const k = lxSkipWs(s, j);
-          const g = s[k] === "{" ? lxGroarrow-up(s, k) : null;
+          const g = s[k] === "{" ? lxGroup(s, k) : null;
           if (g) { i = g.end; continue; }
         }
         if (LX_DROP.has(name)) { i = j; if (s[i] === " ") i++; continue; }
@@ -508,9 +508,9 @@ function lxConvert(s, math) {
       if (n && "%$&#_{}".includes(n)) { out += n; i += 2; continue; }
       out += c; i++; continue;
     }
-    if (math && c === "^" && script(Sarrow-up, "^")) continue;
+    if (math && c === "^" && script(SUP, "^")) continue;
     if (math && c === "_" && script(SUB, "_")) continue;
-    if (math && (c === "{" || c === "}")) { i++; continue; }   // groarrow-uping braces
+    if (math && (c === "{" || c === "}")) { i++; continue; }   // grouping braces
     out += c; i++;
   }
   return out;
@@ -635,7 +635,7 @@ export function markdownToDocsHtml(md, prefs = {}) {
     });
   }
 
-  // Horizontal lines (---) the user doesn't want. Also sweeps arrow-up any that survived as literal
+  // Horizontal lines (---) the user doesn't want. Also sweeps up any that survived as literal
   // text (a paragraph of only dashes, or a table row of only "---" cells), so none is left behind.
   if (!p.rules) {
     root.querySelectorAll("hr").forEach((h) => h.remove());

@@ -1,8 +1,8 @@
 /**
- * Dekxitty - click wiring for static markarrow-up.
+ * Dekxitty - click wiring for static markup.
  *
  * index.html carries no inline handlers; instead, elements declare what they
- * do with data-act="<name>" (add data-arg where needed) and this file binds
+ * do with data-act="<name>" (plus data-arg where needed) and this file binds
  * them. Handlers resolve their targets at click time (window.x && window.x()),
  * because the modules that define them (diffusion, mermaid, settings, ...) load
  * after this file.

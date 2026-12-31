@@ -6,16 +6,16 @@
  *
  * USAGE:
  *   FunctionRegistry.registerLevel1({
- *     id: 'formatting', name: 'Formatting', icon: 'format_color_fill'
+ *     id: 'formatting', name: 'Formatting', icon: 'format-color-fill'
  *   });
  *
  *   FunctionRegistry.register({
- *     function: 'handlearrow-uppercase',
- *     icon: 'arrow-uppercase',
- *     name: 'arrow-uppercase',
+ *     function: 'handleUppercase',
+ *     icon: 'uppercase',
+ *     name: 'Uppercase',
  *     under: ['formatting', 'basic'],
  *     batch: 'file',
- *     onclick: 'handlearrow-uppercase()'
+ *     onclick: 'handleUppercase()'
  *   });
  *
  * Structure:
@@ -67,7 +67,7 @@
    * @param {string}   [def.batch]   - batch attribute (file | app | exclude | once:*)
    * @param {string}   [def.onclick] - JS to execute, default = def.function + '()'
    * @param {boolean}  def.isAutomatable - REQUIRED tag. true only when the function is a
-   *                   whole-document text action whose every input can be captured arrow-up front
+   *                   whole-document text action whose every input can be captured up front
    *                   (needs a matching entry in functions/2operations/automations.js).
    *                   false for anything that opens UI, needs a selection/cursor, or acts
    *                   on the app (Open File, Recover Versions, Debug, Sync, md block tools...).
@@ -211,7 +211,7 @@
 //  BUILT-IN LEVEL-1 CATEGORIES  (add yours here or call registerLevel1 later)
 // ════════════════════════════════════════════════════════════════════════════
 
-FunctionRegistry.registerLevel1({ id: 'formatting',  name: 'Formatting',  icon: 'format_color_fill' });
+FunctionRegistry.registerLevel1({ id: 'formatting',  name: 'Formatting',  icon: 'format-color-fill' });
 FunctionRegistry.registerLevel1({ id: 'operations',  name: 'Operations',  icon: 'discover-tune'     });
 FunctionRegistry.registerLevel1({ id: 'code',        name: 'Code',        icon: 'code'              });
 FunctionRegistry.registerLevel1({ id: 'document',    name: 'Document',    icon: 'scroll'       });
@@ -227,37 +227,37 @@ FunctionRegistry.registerLevel1({ id: 'markdown',    name: 'Markdown',    icon: 
 FunctionRegistry.registerMany([
 
   // ── Formatting › Basic ────────────────────────────────────────────────────
-  { function: 'handlearrow-uppercase', isAutomatable: true,       icon: 'arrow-uppercase',             name: 'arrow-uppercase',             under: ['formatting', 'Basic'], batch: 'file',    onclick: 'handlearrow-uppercase()' },
+  { function: 'handleUppercase', isAutomatable: true,       icon: 'uppercase',             name: 'Uppercase',             under: ['formatting', 'Basic'], batch: 'file',    onclick: 'handleUppercase()' },
   { function: 'handleLowercase', isAutomatable: true,       icon: 'lowercase',             name: 'Lowercase',             under: ['formatting', 'Basic'], batch: 'file',    onclick: 'handleLowercase()' },
   { function: 'capitalizeWords', isAutomatable: true,       icon: 'match-case',            name: 'Capitalise Words',      under: ['formatting', 'Basic'], batch: 'file',    onclick: 'capitalizeWords()' },
-  { function: 'capitalizeSentences', isAutomatable: true,   icon: 'text_arrow-up',               name: 'Capitalise Sentences',  under: ['formatting', 'Basic'], batch: 'file',    onclick: 'capitalizeSentences()' },
-  { function: 'reverseWords', isAutomatable: true,          icon: 'arrow_left',            name: 'Reverse Words',         under: ['formatting', 'Basic'], batch: 'file',    onclick: 'reverseWords()' },
-  { function: 'reverseText', isAutomatable: true,           icon: 'fast_rewind',           name: 'Reverse All',           under: ['formatting', 'Basic'], batch: 'file',    onclick: 'reverseText()' },
+  { function: 'capitalizeSentences', isAutomatable: true,   icon: 'text-up',               name: 'Capitalise Sentences',  under: ['formatting', 'Basic'], batch: 'file',    onclick: 'capitalizeSentences()' },
+  { function: 'reverseWords', isAutomatable: true,          icon: 'arrow-left',            name: 'Reverse Words',         under: ['formatting', 'Basic'], batch: 'file',    onclick: 'reverseWords()' },
+  { function: 'reverseText', isAutomatable: true,           icon: 'rewind',           name: 'Reverse All',           under: ['formatting', 'Basic'], batch: 'file',    onclick: 'reverseText()' },
 
   // ── Formatting › Alignment ────────────────────────────────────────────────
-  { function: 'handleAlignLeft', isAutomatable: false,       icon: 'format_align_left',     name: 'Align Left',            under: ['formatting', 'Alignment'], batch: 'file', onclick: 'handleAlignLeft()' },
-  { function: 'handleAlignCenter', isAutomatable: false,     icon: 'format_align_center',   name: 'Align Center',          under: ['formatting', 'Alignment'], batch: 'file', onclick: 'handleAlignCenter()' },
-  { function: 'handleAlignRight', isAutomatable: false,      icon: 'format_align_right',    name: 'Align Right',           under: ['formatting', 'Alignment'], batch: 'file', onclick: 'handleAlignRight()' },
-  { function: 'decreaseIndentation', isAutomatable: true,   icon: 'format_indent_decrease',name: 'Decrease Indentation',  under: ['formatting', 'Alignment'], batch: 'file', onclick: 'decreaseIndentation()' },
-  { function: 'increaseIndentation', isAutomatable: true,   icon: 'format_indent_increase',name: 'Increase Indentation',  under: ['formatting', 'Alignment'], batch: 'file', onclick: 'increaseIndentation()' },
+  { function: 'handleAlignLeft', isAutomatable: false,       icon: 'format-align-left',     name: 'Align Left',            under: ['formatting', 'Alignment'], batch: 'file', onclick: 'handleAlignLeft()' },
+  { function: 'handleAlignCenter', isAutomatable: false,     icon: 'format-align-center',   name: 'Align Center',          under: ['formatting', 'Alignment'], batch: 'file', onclick: 'handleAlignCenter()' },
+  { function: 'handleAlignRight', isAutomatable: false,      icon: 'format-align-right',    name: 'Align Right',           under: ['formatting', 'Alignment'], batch: 'file', onclick: 'handleAlignRight()' },
+  { function: 'decreaseIndentation', isAutomatable: true,   icon: 'format-indent-decrease',name: 'Decrease Indentation',  under: ['formatting', 'Alignment'], batch: 'file', onclick: 'decreaseIndentation()' },
+  { function: 'increaseIndentation', isAutomatable: true,   icon: 'format-indent-increase',name: 'Increase Indentation',  under: ['formatting', 'Alignment'], batch: 'file', onclick: 'increaseIndentation()' },
 
-  // ── Formatting › Markarrow-up / Markdown ───────────────────────────────────────
-  { function: 'handleBold', isAutomatable: false,            icon: 'format_bold',           name: 'Bold',                  under: ['formatting', 'Markarrow-up/Markdown'], onclick: "handleFormat('bold')" },
-  { function: 'handleItalic', isAutomatable: false,          icon: 'format_italic',         name: 'Italic',                under: ['formatting', 'Markarrow-up/Markdown'], onclick: "handleFormat('italic')" },
-  { function: 'handleUnderline', isAutomatable: false,       icon: 'format_underlined',     name: 'Underline',             under: ['formatting', 'Markarrow-up/Markdown'], onclick: "handleFormat('underline')" },
-  { function: 'handleBulletList', isAutomatable: true,      icon: 'format_list_bulleted',  name: 'Bullet List',           under: ['formatting', 'Markarrow-up/Markdown'], batch: 'file', onclick: 'handleBulletList()' },
-  { function: 'handleNumberedList', isAutomatable: true,    icon: 'format_list_numbered',  name: 'Numbered List',         under: ['formatting', 'Markarrow-up/Markdown'], batch: 'file', onclick: 'handleNumberedList()' },
-  { function: 'handleCode', isAutomatable: false,            icon: 'code',                  name: 'Code',                  under: ['formatting', 'Markarrow-up/Markdown'], onclick: "handleFormat('code')" },
-  { function: 'handleInsertLink', isAutomatable: false,      icon: 'link',                  name: 'Insert Link',           under: ['formatting', 'Markarrow-up/Markdown'], batch: 'exclude', onclick: 'handleInsertLink()' },
-  { function: 'handleInsertImage', isAutomatable: false,     icon: 'image',                 name: 'Insert Image',          under: ['formatting', 'Markarrow-up/Markdown'], batch: 'exclude', onclick: 'handleInsertImage()' },
+  // ── Formatting › Markup / Markdown ───────────────────────────────────────
+  { function: 'handleBold', isAutomatable: false,            icon: 'format-bold',           name: 'Bold',                  under: ['formatting', 'Markup/Markdown'], onclick: "handleFormat('bold')" },
+  { function: 'handleItalic', isAutomatable: false,          icon: 'format-italic',         name: 'Italic',                under: ['formatting', 'Markup/Markdown'], onclick: "handleFormat('italic')" },
+  { function: 'handleUnderline', isAutomatable: false,       icon: 'format-underlined',     name: 'Underline',             under: ['formatting', 'Markup/Markdown'], onclick: "handleFormat('underline')" },
+  { function: 'handleBulletList', isAutomatable: true,      icon: 'format-list-bulleted',  name: 'Bullet List',           under: ['formatting', 'Markup/Markdown'], batch: 'file', onclick: 'handleBulletList()' },
+  { function: 'handleNumberedList', isAutomatable: true,    icon: 'format-list-numbered',  name: 'Numbered List',         under: ['formatting', 'Markup/Markdown'], batch: 'file', onclick: 'handleNumberedList()' },
+  { function: 'handleCode', isAutomatable: false,            icon: 'code',                  name: 'Code',                  under: ['formatting', 'Markup/Markdown'], onclick: "handleFormat('code')" },
+  { function: 'handleInsertLink', isAutomatable: false,      icon: 'link',                  name: 'Insert Link',           under: ['formatting', 'Markup/Markdown'], batch: 'exclude', onclick: 'handleInsertLink()' },
+  { function: 'handleInsertImage', isAutomatable: false,     icon: 'image-square',                 name: 'Insert Image',          under: ['formatting', 'Markup/Markdown'], batch: 'exclude', onclick: 'handleInsertImage()' },
 
   // ── Formatting › Designer Fonts ───────────────────────────────────────────
-  { function: 'openFontPickerModal', isAutomatable: true,   icon: 'slab_serif',            name: 'Designer Fonts',        under: ['formatting', 'Fonts'], batch: 'once:font', onclick: 'openFontPickerModal()' },
+  { function: 'openFontPickerModal', isAutomatable: true,   icon: 'slab-serif',            name: 'Designer Fonts',        under: ['formatting', 'Fonts'], batch: 'once:font', onclick: 'openFontPickerModal()' },
 
   // ── Operations ───────────────────────────────────────────────────────────
   { function: 'findandreplace', isAutomatable: false,        icon: 'magnifying-glass',          name: 'Find and Replace',      under: ['operations'], batch: 'app', onclick: 'findandreplace()' },
   { function: 'openWorkflowPanel', isAutomatable: false,     icon: 'link',                  name: 'Workflows',             under: ['operations'], batch: 'app', onclick: 'window.openWorkflowPanel && window.openWorkflowPanel()' },
-  { function: 'handleCleanarrow-upText', isAutomatable: true,     icon: 'cleaning_services',     name: 'Cleanarrow-up Text',          under: ['operations'], batch: 'exclude', onclick: 'handleCleanarrow-upText()' },
+  { function: 'handleCleanupText', isAutomatable: true,     icon: 'cleaning-services',     name: 'Cleanup Text',          under: ['operations'], batch: 'exclude', onclick: 'handleCleanupText()' },
   { function: 'handlePattern', isAutomatable: true,         icon: 'swap-horiz',            name: 'Pattern Replacement',   under: ['operations'], batch: 'exclude', onclick: 'handlePattern()' },
   { function: 'handleAdd', isAutomatable: true,             icon: 'add',                   name: 'Add Text',              under: ['operations'], batch: 'exclude', onclick: 'handleAdd()' },
 
@@ -265,14 +265,14 @@ FunctionRegistry.registerMany([
   { function: 'cipher', isAutomatable: true,                icon: 'key',                   name: 'Cipher',                under: ['code'], batch: 'once:cipher', onclick: 'cipher()' },
   { function: 'MD5', isAutomatable: true,                   icon: 'encrypted',             name: 'MD5 Hash',              under: ['code'], batch: 'file', onclick: 'MD5()' },
   { function: 'SHA256', isAutomatable: true,                icon: 'encrypted',             name: 'SHA256 Hash',           under: ['code'], batch: 'file', onclick: 'SHA256()' },
-  { function: 'handleRemoveHtml', isAutomatable: true,      icon: 'html',                  name: 'Remove HTML',           under: ['code'], batch: 'file', onclick: 'handleRemoveHtml()' },
-  { function: 'handleEscapeHtml', isAutomatable: true,      icon: 'html',                  name: 'Escape HTML',           under: ['code'], batch: 'file', onclick: 'handleEscapeHtml()' },
-  { function: 'handleUnescapeHtml', isAutomatable: true,    icon: 'html',                  name: 'Unescape HTML',         under: ['code'], batch: 'file', onclick: 'handleUnescapeHtml()' },
+  { function: 'handleRemoveHtml', isAutomatable: true,      icon: 'code',                  name: 'Remove HTML',           under: ['code'], batch: 'file', onclick: 'handleRemoveHtml()' },
+  { function: 'handleEscapeHtml', isAutomatable: true,      icon: 'code',                  name: 'Escape HTML',           under: ['code'], batch: 'file', onclick: 'handleEscapeHtml()' },
+  { function: 'handleUnescapeHtml', isAutomatable: true,    icon: 'code',                  name: 'Unescape HTML',         under: ['code'], batch: 'file', onclick: 'handleUnescapeHtml()' },
   { function: 'handleTextToTable', isAutomatable: true,     icon: 'table',                 name: 'Text To HTML Table',    under: ['code'], batch: 'once:tabletext', onclick: 'handleTextToTable()' },
-  { function: 'optimisecss', isAutomatable: true,           icon: 'css',                   name: 'Optimise CSS',          under: ['code'], batch: 'file', onclick: 'optimisecss()' },
-  { function: 'minifycss', isAutomatable: true,             icon: 'css',                   name: 'Minify CSS',            under: ['code'], batch: 'file', onclick: 'minifycss()' },
-  { function: 'optimisejs', isAutomatable: true,            icon: 'javascript',            name: 'Optimise JS',           under: ['code'], batch: 'file', onclick: 'optimisejs()' },
-  { function: 'minifyjs', isAutomatable: true,              icon: 'javascript',            name: 'Minify JS',             under: ['code'], batch: 'file', onclick: 'minifyjs()' },
+  { function: 'optimisecss', isAutomatable: true,           icon: 'brackets-curly',                   name: 'Optimise CSS',          under: ['code'], batch: 'file', onclick: 'optimisecss()' },
+  { function: 'minifycss', isAutomatable: true,             icon: 'brackets-curly',                   name: 'Minify CSS',            under: ['code'], batch: 'file', onclick: 'minifycss()' },
+  { function: 'optimisejs', isAutomatable: true,            icon: 'code',            name: 'Optimise JS',           under: ['code'], batch: 'file', onclick: 'optimisejs()' },
+  { function: 'minifyjs', isAutomatable: true,              icon: 'code',            name: 'Minify JS',             under: ['code'], batch: 'file', onclick: 'minifyjs()' },
   { function: 'handleLatex', isAutomatable: false,           icon: 'data-object',           name: 'Handle Latex',          under: ['code'], batch: 'file', onclick: 'handleLatex()' },
   { function: 'openCsvexecFunctions', isAutomatable: false,  icon: 'table',                 name: 'CSVExec Functions',     under: ['code'], batch: 'exclude', onclick: 'openCsvexecFunctions()' },
 
@@ -281,43 +281,43 @@ FunctionRegistry.registerMany([
   { function: 'handleOpenFile', isAutomatable: false,        icon: 'folder-open',           name: 'Open File',             under: ['document'], batch: 'app', onclick: 'handleOpenFile()' },
   { function: 'debug', isAutomatable: false,                 icon: 'bug',            name: 'Debug',                 under: ['document'], batch: 'app', onclick: 'debug()' },
   { function: 'openVersionRecovery', isAutomatable: false,   icon: 'history',               name: 'Recover Versions',      under: ['document'], batch: 'app', onclick: 'openVersionRecovery()' },
-  { function: 'forceSyncToCloud', isAutomatable: false,      icon: 'arrow-upload',          name: 'Force Sync to Cloud',   under: ['document'], batch: 'app', onclick: 'forceSyncToCloud()' },
-{ function: 'foldAll', isAutomatable: false,                   icon: 'unfold_less',   name: 'Fold All',                    under: ['document'], onclick: 'foldAll()' },
-{ function: 'unfoldAll', isAutomatable: false,                 icon: 'unfold_more',   name: 'Unfold All',                  under: ['document'], onclick: 'unfoldAll()' },
-{ function: 'removeContentInsideFolds', isAutomatable: false,  icon: 'compress',      name: 'Remove Folded Contents',      under: ['document'], onclick: 'removeContentInsideFolds()' },
+  { function: 'forceSyncToCloud', isAutomatable: false,      icon: 'upload',          name: 'Force Sync to Cloud',   under: ['document'], batch: 'app', onclick: 'forceSyncToCloud()' },
+{ function: 'foldAll', isAutomatable: false,                   icon: 'chevrons-down-up',   name: 'Fold All',                    under: ['document'], onclick: 'foldAll()' },
+{ function: 'unfoldAll', isAutomatable: false,                 icon: 'unfold-more',   name: 'Unfold All',                  under: ['document'], onclick: 'unfoldAll()' },
+{ function: 'removeContentInsideFolds', isAutomatable: false,  icon: 'minimize',      name: 'Remove Folded Contents',      under: ['document'], onclick: 'removeContentInsideFolds()' },
 
   // ── Transformer ──────────────────────────────────────────────────────────
   { function: 'openDocsCopier', isAutomatable: false,        icon: 'paste',                 name: 'Docscopier', under: ['transformer'], batch: 'exclude', onclick: 'openDocsCopier()' },
 
   // ── Markdown (Design mode) ────────────────────────────────────────────────
   // Block type
-  { function: 'mdParagraph', isAutomatable: false, icon: 'text_fields',            name: 'Paragraph',          under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('p')" },
+  { function: 'mdParagraph', isAutomatable: false, icon: 'text-t',            name: 'Paragraph',          under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('p')" },
   { function: 'mdH1', isAutomatable: false,        icon: 'title',                  name: 'Heading 1',          under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('h1')" },
   { function: 'mdH2', isAutomatable: false,        icon: 'title',                  name: 'Heading 2',          under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('h2')" },
   { function: 'mdH3', isAutomatable: false,        icon: 'title',                  name: 'Heading 3',          under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('h3')" },
-  { function: 'mdBullets', isAutomatable: false,   icon: 'format_list_bulleted',   name: 'Bullet List',        under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('ul')" },
-  { function: 'mdNumbers', isAutomatable: false,   icon: 'format_list_numbered',   name: 'Numbered List',      under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('ol')" },
-  { function: 'mdTasks', isAutomatable: false,     icon: 'format_list_bulleted',   name: 'Task List',          under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('task')" },
-  { function: 'mdQuote', isAutomatable: false,     icon: 'format_indent_increase', name: 'Quote',              under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('quote')" },
+  { function: 'mdBullets', isAutomatable: false,   icon: 'format-list-bulleted',   name: 'Bullet List',        under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('ul')" },
+  { function: 'mdNumbers', isAutomatable: false,   icon: 'format-list-numbered',   name: 'Numbered List',      under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('ol')" },
+  { function: 'mdTasks', isAutomatable: false,     icon: 'format-list-bulleted',   name: 'Task List',          under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('task')" },
+  { function: 'mdQuote', isAutomatable: false,     icon: 'format-indent-increase', name: 'Quote',              under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('quote')" },
   { function: 'mdCode', isAutomatable: false,      icon: 'code',                   name: 'Code Block',         under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('code')" },
   { function: 'mdMermaid', isAutomatable: false,   icon: 'hub',                    name: 'Mermaid Diagram',    under: ['markdown', 'Block type'], batch: 'exclude', onclick: "dexMdRun('mermaid')" },
   // Inline
-  { function: 'mdBold', isAutomatable: false,      icon: 'format_bold',            name: 'Bold (toggle)',      under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('bold')" },
-  { function: 'mdItalic', isAutomatable: false,    icon: 'format_italic',          name: 'Italic (toggle)',    under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('italic')" },
-  { function: 'mdStrike', isAutomatable: false,    icon: 'format_underlined',      name: 'Strikethrough',      under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('strike')" },
+  { function: 'mdBold', isAutomatable: false,      icon: 'format-bold',            name: 'Bold (toggle)',      under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('bold')" },
+  { function: 'mdItalic', isAutomatable: false,    icon: 'format-italic',          name: 'Italic (toggle)',    under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('italic')" },
+  { function: 'mdStrike', isAutomatable: false,    icon: 'format-underlined',      name: 'Strikethrough',      under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('strike')" },
   { function: 'mdInlineCode', isAutomatable: false,icon: 'code',                   name: 'Inline Code',        under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('icode')" },
   { function: 'mdLink', isAutomatable: false,      icon: 'link',                   name: 'Link…',              under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('link')" },
-  { function: 'mdImage', isAutomatable: false,     icon: 'image',                  name: 'Image…',             under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('image')" },
+  { function: 'mdImage', isAutomatable: false,     icon: 'image-square',                  name: 'Image…',             under: ['markdown', 'Inline'],     batch: 'exclude', onclick: "dexMdRun('image')" },
   // Insert
   { function: 'mdTable', isAutomatable: false,     icon: 'table',                  name: 'Insert Table…',      under: ['markdown', 'Insert'],     batch: 'exclude', onclick: "dexMdRun('table')" },
-  { function: 'mdDivider', isAutomatable: false,   icon: 'ttt_separator',          name: 'Insert Divider',     under: ['markdown', 'Insert'],     batch: 'exclude', onclick: "dexMdRun('hr')" },
+  { function: 'mdDivider', isAutomatable: false,   icon: 'minus',          name: 'Insert Divider',     under: ['markdown', 'Insert'],     batch: 'exclude', onclick: "dexMdRun('hr')" },
   // Arrange
-  { function: 'mdarrow-up', isAutomatable: false,        icon: 'chevron-downrons-arrow-up',   name: 'Move Block arrow-up',   under: ['markdown', 'Arrange'],   batch: 'exclude', onclick: "dexMdRun('arrow-up')" },
-  { function: 'mdDown', isAutomatable: false,      icon: 'chevron-downrons-down', name: 'Move Block Down', under: ['markdown', 'Arrange'],   batch: 'exclude', onclick: "dexMdRun('down')" },
-  { function: 'mdDarrow-up', isAutomatable: false,       icon: 'copy',                   name: 'Darrow-uplicate Block',    under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('darrow-up')" },
+  { function: 'mdUp', isAutomatable: false,        icon: 'chevrons-up',   name: 'Move Block Up',   under: ['markdown', 'Arrange'],   batch: 'exclude', onclick: "dexMdRun('up')" },
+  { function: 'mdDown', isAutomatable: false,      icon: 'chevrons-down', name: 'Move Block Down', under: ['markdown', 'Arrange'],   batch: 'exclude', onclick: "dexMdRun('down')" },
+  { function: 'mdDup', isAutomatable: false,       icon: 'copy',                   name: 'Duplicate Block',    under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('dup')" },
   { function: 'mdDel', isAutomatable: false,       icon: 'delete',                 name: 'Delete Block',       under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('del')" },
   { function: 'mdSelBlock', isAutomatable: false,  icon: 'selectAll',              name: 'Select Block',       under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('selblock')" },
-  { function: 'mdIndent', isAutomatable: false,    icon: 'format_indent_increase', name: 'Indent List Item',   under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('indent')" },
-  { function: 'mdOutdent', isAutomatable: false,   icon: 'format_indent_decrease', name: 'Outdent List Item',  under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('outdent')" },
+  { function: 'mdIndent', isAutomatable: false,    icon: 'format-indent-increase', name: 'Indent List Item',   under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('indent')" },
+  { function: 'mdOutdent', isAutomatable: false,   icon: 'format-indent-decrease', name: 'Outdent List Item',  under: ['markdown', 'Arrange'],    batch: 'exclude', onclick: "dexMdRun('outdent')" },
 
 ]);

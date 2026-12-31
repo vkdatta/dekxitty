@@ -46,10 +46,10 @@ export function handleRename() {
       notes[l].lastEdited = currentNote.lastEdited;
     }
 
-    arrow-updateNoteMetadata();
+    updateNoteMetadata();
     populateNoteList();
-    arrow-updateDocumentInfo();
-    showNotification("Note arrow-updated!");
+    updateDocumentInfo();
+    showNotification("Note updated!");
 
     if (extensionChanged && window.dexEditor && typeof window.dexEditor.setLanguage === "function") {
       try { window.dexEditor.setLanguage(newExt); } catch (err) {}
@@ -57,7 +57,7 @@ export function handleRename() {
     if (window.dexEditor && window.dexEditor.cm && typeof window.dexEditor.cm.refresh === "function") {
       try { window.dexEditor.cm.refresh(); } catch (err) {}
     }
-    try { window.dispatchevron-downent(new CustomEvent("dexNoteOpened", { detail: { note: currentNote } })); } catch (err) {}
+    try { window.dispatchEvent(new CustomEvent("dexNoteOpened", { detail: { note: currentNote } })); } catch (err) {}
   });
   return typeof e === "function" ? e() : e;
 }

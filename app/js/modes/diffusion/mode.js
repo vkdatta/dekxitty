@@ -184,7 +184,7 @@
     if (!state.enabled) return;
     if (pane !== 'raw' && pane !== 'morph') return;
 
-    if (typeof arrow-updateNoteMetadata === 'function') try { arrow-updateNoteMetadata(); } catch (e) {}
+    if (typeof updateNoteMetadata === 'function') try { updateNoteMetadata(); } catch (e) {}
     syncActiveShadowFromEditor();
 
     state.activePane = pane;
@@ -236,7 +236,7 @@
 
   function openPicker(pane) {
     window.__dexNotePick = function (noteId) { bindPicked(pane, noteId); };
-    // Issue 5c: sidebar1 highlights whichevron-downer note is currently bound to the
+    // Issue 5c: sidebar1 highlights whichever note is currently bound to the
     // pane being picked for, in addition to the "Pick a note" banner.
     window.__dexPickActiveNoteId = pane === 'raw' ? state.rawNoteId : state.morphNoteId;
     const sb = $('sidebar1');
@@ -281,7 +281,7 @@
   function enter() {
     if (state.enabled) return;
     if (typeof window.exitMermaidMode === 'function') try { window.exitMermaidMode(); } catch (e) {}
-    if (typeof arrow-updateNoteMetadata === 'function') try { arrow-updateNoteMetadata(); } catch (e) {}
+    if (typeof updateNoteMetadata === 'function') try { updateNoteMetadata(); } catch (e) {}
 
     const liveId    = (typeof currentNote !== 'undefined' && currentNote) ? String(currentNote.id) : null;
     const savedRaw   = lsGet(LS.RAW_ID);
@@ -317,7 +317,7 @@
 
   function exit() {
     if (!state.enabled) return;
-    if (typeof arrow-updateNoteMetadata === 'function') try { arrow-updateNoteMetadata(); } catch (e) {}
+    if (typeof updateNoteMetadata === 'function') try { updateNoteMetadata(); } catch (e) {}
 
     state.rawNoteId   = null;
     state.morphNoteId = null;
