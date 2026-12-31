@@ -52,11 +52,11 @@ export async function fetchUrlToCurrentNote(url) {
       notes[idx].extension = currentNote.extension;
       notes[idx].lastEdited = currentNote.lastEdited;
     }
-    if (typeof updateNoteMetadata === "function") updateNoteMetadata();
+    if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
     if (typeof populateNoteList === "function") populateNoteList();
-    if (typeof updateDocumentInfo === "function") updateDocumentInfo();
+    if (typeof arrow-updateDocumentInfo === "function") arrow-updateDocumentInfo();
     if (typeof immediatePlainRender === "function") immediatePlainRender();
-    if (typeof scheduleUpdate === "function") scheduleUpdate(true);
+    if (typeof schedulearrow-update === "function") schedulearrow-update(true);
     showNotification("Fetched and appended. Note extension set to .html");
   } catch (err) {
     showNotification(err && err.message ? err.message : "Request failed: " + err);

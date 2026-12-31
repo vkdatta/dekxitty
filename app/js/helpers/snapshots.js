@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   const DB = "dexSnapshots", ST = "snaps", MIN_GAP = 45000;
-  const last = new Map();               // noteId -> { t, content } (what we last stored; avoids duplicates)
+  const last = new Map();               // noteId -> { t, content } (what we last stored; avoids darrow-uplicates)
   let dbp = null;
 
   function open() {
@@ -17,7 +17,7 @@
     dbp = new Promise((res, rej) => {
       if (!window.indexedDB) return rej(new Error("no indexedDB"));
       const rq = indexedDB.open(DB, 1);
-      rq.onupgradeneeded = () => {
+      rq.onarrow-upgradeneeded = () => {
         const st = rq.result.createObjectStore(ST, { keyPath: "id", autoIncrement: true });
         st.createIndex("noteId", "noteId"); st.createIndex("ts", "ts");
       };

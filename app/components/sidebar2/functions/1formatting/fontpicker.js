@@ -1,6 +1,6 @@
 function createFont(label, sets) {
   const font = { label };
-  if (sets.upper)    font.upper    = [...sets.upper];
+  if (sets.arrow-upper)    font.arrow-upper    = [...sets.arrow-upper];
   if (sets.lower)    font.lower    = [...sets.lower];
   if (sets.numerals) font.numerals = [...sets.numerals];
   return font;
@@ -8,32 +8,32 @@ function createFont(label, sets) {
 
 const FONTS = {
   typewriter: createFont('Typewriter', {
-    upper:    '𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉',
+    arrow-upper:    '𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉',
     lower:    '𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣',
     numerals: '𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿𝟶',
   }),
   smallcap: createFont('Smallcap', {
-    upper:    'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ',
+    arrow-upper:    'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ',
     numerals: '𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿𝟶',
   }),
   empire: createFont('Empire', {
-    upper: '𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅',
+    arrow-upper: '𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅',
     lower: '𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟',
   }),
   whiteball: createFont('White Ball', {
-    upper:    'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ',
+    arrow-upper:    'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ',
     lower:    'ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ',
     numerals: '①②③④⑤⑥⑦⑧⑨⓪',
   }),
   blackball: createFont('Black Ball', {
-    upper:    '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩',
+    arrow-upper:    '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩',
     numerals: '➊➋➌➍➎➏➐➑➒⓿',
   }),
   blackdice: createFont('Black Dice', {
-    upper: '🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉',
+    arrow-upper: '🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉',
   }),
     samurai: createFont('Samurai', {
-    upper:    '卂乃匚刀乇千Ꮆ卄工ﾌҜㄥ爪𠘨ㄖ尸Ɋ尺丂ㄒㄩᐯ山乂ㄚ乙',
+    arrow-upper:    '卂乃匚刀乇千Ꮆ卄工ﾌҜㄥ爪𠘨ㄖ尸Ɋ尺丂ㄒㄩᐯ山乂ㄚ乙',
     numerals: '一二三四五六七八九〇',
   }),
 
@@ -56,7 +56,7 @@ function buildReverseMap() {
   if (_rmap) return _rmap;
   _rmap = {};
   Object.values(FONTS).forEach(f => {
-    (f.upper || []).forEach((ch, i) => {
+    (f.arrow-upper || []).forEach((ch, i) => {
       if (ch.charCodeAt(0) > 127) _rmap[ch] = String.fromCharCode(65 + i);
     });
     (f.lower || []).forEach((ch, i) => {
@@ -79,10 +79,10 @@ function convert(text, tKey, nKey) {
   const nf = nKey ? FONTS[nKey] : null;
   return [...text].map(ch => {
     const c = ch.charCodeAt(0);
-    if (c >= 65 && c <= 90 && tf?.upper)    return tf.upper[c - 65];
+    if (c >= 65 && c <= 90 && tf?.arrow-upper)    return tf.arrow-upper[c - 65];
     if (c >= 97 && c <= 122) {
       if (tf?.lower) return tf.lower[c - 97];
-      if (tf?.upper) return tf.upper[c - 97];
+      if (tf?.arrow-upper) return tf.arrow-upper[c - 97];
     }
     if (c >= 49 && c <= 57 && nf?.numerals) return nf.numerals[c - 49];
     if (c === 48             && nf?.numerals) return nf.numerals[9];
@@ -100,7 +100,7 @@ export function applyDesignerFont(text, textKey, numKey) {
 
 function renderBadgeInFont(font) {
   const parts = [];
-  if (font.upper)    parts.push(convert('A-Z', font.label.toLowerCase().replace(/\s/g, ''), null));
+  if (font.arrow-upper)    parts.push(convert('A-Z', font.label.toLowerCase().replace(/\s/g, ''), null));
   if (font.lower)    parts.push(convert('a-z', font.label.toLowerCase().replace(/\s/g, ''), null));
   if (font.numerals) parts.push(convert('0-9', null, font.label.toLowerCase().replace(/\s/g, '')));
   return parts.join(' · ');
@@ -178,7 +178,7 @@ function buildSection(type) {
     noteTextarea.value = toAscii(noteTextarea.value);
     selectedTextFont = selectedNumFont = null;
     document.querySelectorAll('.fp-card.selected').forEach(c => c.classList.remove('selected'));
-    if (typeof updateNoteMetadata === 'function') updateNoteMetadata();
+    if (typeof arrow-updateNoteMetadata === 'function') arrow-updateNoteMetadata();
     showNotification('Reverted to original');
   };
 
@@ -190,7 +190,7 @@ function buildSection(type) {
     const pos = noteTextarea.selectionStart;
     noteTextarea.value = convert(toAscii(noteTextarea.value), selectedTextFont, selectedNumFont);
     try { noteTextarea.setSelectionRange(pos, pos); } catch(_) {}
-    if (typeof updateNoteMetadata === 'function') updateNoteMetadata();
+    if (typeof arrow-updateNoteMetadata === 'function') arrow-updateNoteMetadata();
     showNotification('Font applied');
   };
 
@@ -212,7 +212,7 @@ function buildSection(type) {
         if (converted !== noteTextarea.value) {
           noteTextarea.value = converted;
           try { noteTextarea.setSelectionRange(pos, pos); } catch(_) {}
-          if (typeof updateNoteMetadata === 'function') updateNoteMetadata();
+          if (typeof arrow-updateNoteMetadata === 'function') arrow-updateNoteMetadata();
         }
       };
       noteTextarea.addEventListener('input', liveSyncHandler);

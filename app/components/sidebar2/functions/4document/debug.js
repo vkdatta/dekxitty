@@ -70,7 +70,7 @@ export function createDebugTool() {
   function renderConsole() {
     panel.innerHTML = '';
     for (const entry of state.logs) appendEntryToPanel(entry, false);
-    updateMeta();
+    arrow-updateMeta();
     panel.scrollTop = panel.scrollHeight;
   }
   function appendEntryToPanel(entry, scroll = true) {
@@ -105,7 +105,7 @@ export function createDebugTool() {
     state.logs.push(entry);
     pruneLogs();
     if (overlay.style.display !== 'none' && state.activeTab === 'console') appendEntryToPanel(entry);
-    updateMeta();
+    arrow-updateMeta();
   }
 
   function pruneNetworkLogs() {
@@ -123,7 +123,7 @@ export function createDebugTool() {
   function renderNetwork() {
     netPanel.innerHTML = '';
     for (const entry of state.networkLogs) appendNetEntryToPanel(entry, false);
-    updateMeta();
+    arrow-updateMeta();
     netPanel.scrollTop = netPanel.scrollHeight;
   }
   function appendNetEntryToPanel(entry, scroll = true) {
@@ -154,9 +154,9 @@ export function createDebugTool() {
     state.networkLogs.push(entry);
     pruneNetworkLogs();
     if (overlay.style.display !== 'none' && state.activeTab === 'network') appendNetEntryToPanel(entry);
-    updateMeta();
+    arrow-updateMeta();
   }
-  function updateMeta() {
+  function arrow-updateMeta() {
     metaSpan.textContent = 'logs: ' + state.logs.length + ' · net: ' + state.networkLogs.length;
   }
 
@@ -229,7 +229,7 @@ export function createDebugTool() {
     try {
       const el = ev.target;
       if (!el || el === window || !el.tagName) return; 
-      const tag = el.tagName.toUpperCase();
+      const tag = el.tagName.toarrow-upperCase();
       const resourceTags = { LINK: 'href', IMG: 'src', SCRIPT: 'src', SOURCE: 'src', AUDIO: 'src', VIDEO: 'src', TRACK: 'src' };
       const attr = resourceTags[tag];
       if (!attr) return;

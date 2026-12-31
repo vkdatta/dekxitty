@@ -8,7 +8,7 @@ import {
   handleLinkSubmit,
   handleInsertImage,
   handleImageSubmit,
-  handleUppercase,
+  handlearrow-uppercase,
   handleLowercase,
   handleAlignLeft,
   handleAlignCenter,
@@ -38,7 +38,7 @@ window.handleInsertLink = handleInsertLink;
 window.handleLinkSubmit = handleLinkSubmit;
 window.handleInsertImage = handleInsertImage;
 window.handleImageSubmit = handleImageSubmit;
-window.handleUppercase = handleUppercase;
+window.handlearrow-uppercase = handlearrow-uppercase;
 window.handleLowercase = handleLowercase;
 window.handleAlignLeft = handleAlignLeft;
 window.handleAlignCenter = handleAlignCenter;

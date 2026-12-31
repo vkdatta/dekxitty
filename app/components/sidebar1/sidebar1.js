@@ -244,7 +244,7 @@ function computeResults() {
   folders.forEach(f => { if (counts.has(f.id) && inScope(f.parentId, sc)) mF.push(f); });
   return { folders: mF, notes: mN, counts, snips: contentHits };
 }
-// Matched items + all their ancestor folders (up to the current folder) for nested view.
+// Matched items + all their ancestor folders (arrow-up to the current folder) for nested view.
 function buildNestFilter(mF, mN) {
   const vf = new Set(), vn = new Set(mN.map(n => String(n.id))), stop = currentFolderId || null;
   const chain = (fid) => {
@@ -401,21 +401,21 @@ function renderTools() {
   if (clipboard) {
     const n = (clipboard.noteIds.length + clipboard.folderIds.length);
     html += '<div class="dex-tool accent" title="Paste ' + n + ' here" onclick="sidebarPaste()">' + dellunaIcon("paste") + '</div>';
-    html += '<div class="dex-tool" title="New file or folder" onclick="sidebarAddItems()">' + dellunaIcon("plus") + '</div>';
-    if (currentFolderId) html += '<div class="dex-tool" title="Up one level" onclick="dexMoveOut()">' + dellunaIcon("up") + '</div>';
+    html += '<div class="dex-tool" title="New file or folder" onclick="sidebarAddItems()">' + dellunaIcon("add") + '</div>';
+    if (currentFolderId) html += '<div class="dex-tool" title="arrow-up one level" onclick="dexMoveOut()">' + dellunaIcon("arrow-up") + '</div>';
     html += '<div class="dex-tool" title="Cancel" onclick="sidebarCancelClipboard()">' + dellunaIcon("x") + '</div>';
   } else if (selectMode) {
     html += '<div class="dex-tool" title="Select all" onclick="sidebarSelectAll()">' + dellunaIcon("selectAll") + '</div>';
     html += '<div class="dex-tool" title="Move (cut)" onclick="sidebarStartMove()">' + dellunaIcon("move") + '</div>';
     html += '<div class="dex-tool" title="Copy" onclick="sidebarStartCopy()">' + dellunaIcon("copy") + '</div>';
-    html += '<div class="dex-tool" title="Batch apply" onclick="window.openBatchApply && window.openBatchApply()">' + dellunaIcon("bolt") + '</div>';
+    html += '<div class="dex-tool" title="Batch apply" onclick="window.openBatchApply && window.openBatchApply()">' + dellunaIcon("lightning") + '</div>';
     html += '<div class="dex-tool" title="Download" onclick="sidebarDownloadSelected()">' + dellunaIcon("download") + '</div>';
     html += '<div class="dex-tool danger" title="Delete" onclick="sidebarDeleteSelected()">' + dellunaIcon("trash") + '</div>';
     html += '<div class="dex-tool" title="Cancel" onclick="sidebarToggleSelect()">' + dellunaIcon("x") + '</div>';
   } else {
-    html += '<div class="dex-tool" title="New file or folder" onclick="sidebarAddItems()">' + dellunaIcon("plus") + '</div>';
+    html += '<div class="dex-tool" title="New file or folder" onclick="sidebarAddItems()">' + dellunaIcon("add") + '</div>';
     html += '<div class="dex-tool" title="Select" onclick="sidebarToggleSelect()">' + dellunaIcon("select") + '</div>';
-    if (currentFolderId) html += '<div class="dex-tool" title="Up one level" onclick="dexMoveOut()">' + dellunaIcon("up") + '</div>';
+    if (currentFolderId) html += '<div class="dex-tool" title="arrow-up one level" onclick="dexMoveOut()">' + dellunaIcon("arrow-up") + '</div>';
   }
   t.innerHTML = html;
 }
@@ -424,7 +424,7 @@ function closeSidebar() {
   const sb = document.getElementById("sidebar1");
   const tog = document.getElementById("sidebar1Toggle");
   if (sb) sb.classList.remove("open");
-  if (tog) tog.innerHTML = '<delluna-icon name="view_object_track"></delluna-icon>';
+  if (tog) tog.innerHTML = '<delluna-icon name="view-object-track"></delluna-icon>';
   const m = document.getElementById("dexSortMenu"); if (m) m.remove();
   const m2 = document.getElementById("dexSearchMenu"); if (m2) m2.remove();
   clipboard = null;
@@ -442,11 +442,11 @@ function renderFileRow(n) {
   html += '<div class="dex-ic">' + dellunaIcon("file") + "</div>";
   // raw / exe — per-file view choice, only for file types that have an exe view
   // (.csv -> spreadsheet, .md -> rendered). Sits right after the file name. Hidden
-  // while selecting or while a Diffusion/Mermaid "pick a note" prompt is up.
+  // while selecting or while a Diffusion/Mermaid "pick a note" prompt is arrow-up.
   let viewHtml = "";
-  if (!selectMode && window.dexView && window.dexView.supports(n) && !window.__dexNotePick) {
+  if (!selectMode && window.dexView && window.dexView.sarrow-upports(n) && !window.__dexNotePick) {
     const v = window.dexView.get(n);
-    viewHtml = '<div class="dex-view" role="group" aria-label="View mode">' +
+    viewHtml = '<div class="dex-view" role="groarrow-up" aria-label="View mode">' +
       '<span class="dex-view-opt' + (v === "raw" ? " on" : "") + '" data-view="raw" title="Raw text">raw</span>' +
       '<span class="dex-view-opt' + (v === "exec" ? " on" : "") + '" data-view="exec" title="' + (window.dexView.kind(n) === "csv" ? "Spreadsheet with formulas" : "Rendered markdown") + '">exe</span>' +
       "</div>";
@@ -507,7 +507,7 @@ function renderFolderNode(f) {
   const count = kidFolders.length + kidFiles.length;
   let html = "";
   if (selectMode) html += '<div class="dex-check' + (isSel("f:" + f.id) ? " on" : "") + '">' + (isSel("f:" + f.id) ? dellunaIcon("tick") : "") + "</div>";
-  else html += '<div class="dex-chev' + (isOpen ? " open" : "") + (pathFolderIds.has(f.id) ? " onpath" : "") + '" data-chev="1">' + dellunaIcon("chev") + "</div>";
+  else html += '<div class="dex-chevron-down' + (isOpen ? " open" : "") + (pathFolderIds.has(f.id) ? " onpath" : "") + '" data-chevron-down="1">' + dellunaIcon("chevron-down") + "</div>";
   html += '<div class="dex-ic dex-ic-folder">' + dellunaIcon("folder") + "</div>";
   html += '<div class="dex-name folder">' + escapeHtml(f.name) + "</div>";
   html += '<div class="dex-badge">' + count + "</div>";
@@ -580,7 +580,7 @@ function renderSidebar() {
   if (!subs.length && !files.length) {
     const e = document.createElement("div");
     e.className = "dex-empty";
-    e.textContent = clipboard ? "Empty \u2014 Paste here or go up" : "Empty \u2014 tap + to add";
+    e.textContent = clipboard ? "Empty \u2014 Paste here or go arrow-up" : "Empty \u2014 tap + to add";
     tree.appendChild(e);
   }
 }
@@ -1074,7 +1074,7 @@ async function syncFoldersManifest(fileIdMap, byName) {
     localStorage.setItem("foldersLastEdited", cloudMeta.lastEdited || new Date().toISOString());
   } else {
     const payload = JSON.stringify({ folders, lastEdited: localEdited });
-    if (cloudFile) await driveUpdate(cloudFile.id, payload);
+    if (cloudFile) await drivearrow-update(cloudFile.id, payload);
     else fileIdMap["__folders__"] = await driveCreate(name, payload);
   }
 }

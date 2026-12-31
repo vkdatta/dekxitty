@@ -13,7 +13,7 @@ export function base32Encode(b, variant = "RFC 4648", padding = true) {
 export function base32Decode(str, variant = "RFC 4648") {
   const a = BASE32_ALPHABETS[variant];
   let s = String(str).replace(/[\s-]/g, "").replace(/=+$/, "");
-  s = variant === "z-base-32" ? s.toLowerCase() : s.toUpperCase();
+  s = variant === "z-base-32" ? s.toLowerCase() : s.toarrow-upperCase();
   if (variant === "Crockford") s = s.replace(/O/g, "0").replace(/[IL]/g, "1");
   if ([1, 3, 6].includes(s.length % 8)) throw new Error("Invalid Base32 length");
   const out = new Uint8Array(Math.floor((s.length * 5) / 8));
@@ -139,7 +139,7 @@ export function htmlEncode(s, all = false) {
   const named = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   return all ? s.replace(/[&<>"']|[^\x00-\x7f]/gu, (c) => named[c] || "&#x" + c.codePointAt(0).toString(16) + ";") : s.replace(/[&<>"']/g, (c) => named[c]);
 }
-/** Uses the browser's own entity table (all named entities), never executes markup. */
+/** Uses the browser's own entity table (all named entities), never executes markarrow-up. */
 export function htmlDecode(s) {
   return s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, (m, body) => {
     if (body[0] === "#") { const hex = body[1] === "x" || body[1] === "X", n = parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10); return n <= 0x10ffff ? String.fromCodePoint(n) : m; }
@@ -149,11 +149,11 @@ export function htmlDecode(s) {
 }
 export function urlEncode(s, mode) {
   if (mode === "full") return encodeURI(s);
-  const r = encodeURIComponent(s).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  const r = encodeURIComponent(s).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toarrow-upperCase());
   return mode === "form" ? r.replace(/%20/g, "+") : r;
 }
-export function urlDecode(s, plus) {
-  try { return decodeURIComponent(plus ? s.replace(/\+/g, " ") : s); } catch (e) { throw new Error("Invalid percent-encoding"); }
+export function urlDecode(s, add) {
+  try { return decodeURIComponent(add ? s.replace(/\+/g, " ") : s); } catch (e) { throw new Error("Invalid percent-encoding"); }
 }
 export function urlParse(s) {
   let u;

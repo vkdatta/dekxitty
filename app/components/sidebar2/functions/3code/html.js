@@ -327,7 +327,7 @@ export function handleRemoveHtml() {
   if (!currentNote || !noteTextarea) return;
   try {
     noteTextarea.value = htmlToPlainText(noteTextarea.value);
-    if (typeof updateNoteMetadata === "function") updateNoteMetadata();
+    if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
     showNotification("HTML removed");
   } catch (err) {
     console.error("RemoveHTML error:", err);
@@ -338,14 +338,14 @@ export function handleRemoveHtml() {
 export function handleEscapeHtml() {
   if (!currentNote || !noteTextarea) return;
   noteTextarea.value = escapeHtmlText(noteTextarea.value);
-  if (typeof updateNoteMetadata === "function") updateNoteMetadata();
+  if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
   showNotification("HTML escaped");
 }
 
 export function handleUnescapeHtml() {
   if (!currentNote || !noteTextarea) return;
   noteTextarea.value = unescapeHtmlText(noteTextarea.value);
-  if (typeof updateNoteMetadata === "function") updateNoteMetadata();
+  if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
   showNotification("HTML unescaped");
 }
 
@@ -355,7 +355,7 @@ export async function handleTextToTable() {
   if (!params) return;
   try {
     noteTextarea.value = textToHtmlTable(noteTextarea.value, params);
-    if (typeof updateNoteMetadata === "function") updateNoteMetadata();
+    if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
     showNotification("Text converted to table");
   } catch (err) {
     console.error("TextToHTMLTable error:", err);

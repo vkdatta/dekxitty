@@ -162,9 +162,9 @@ html[data-theme="light"] .homepage-button delluna-icon svg * {
   max-width: 90%;
   opacity: 0;
   transform: translateY(20px);
-  animation: fadeInUp 0.8s ease-out forwards;
+  animation: fadeInarrow-up 0.8s ease-out forwards;
   font-family: 'classy', sans-serif;
 }
-@keyframes fadeInUp {
+@keyframes fadeInarrow-up {
   to { opacity: 1; transform: translateY(0); }
 }

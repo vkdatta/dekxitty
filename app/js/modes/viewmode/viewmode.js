@@ -15,7 +15,7 @@
  * both depend on it without depending on each other.
  *
  *   window.dexView.kind(note)        → "csv" | "md" | null
- *   window.dexView.supports(note)    → boolean
+ *   window.dexView.sarrow-upports(note)    → boolean
  *   window.dexView.get(note)         → "raw" | "exec"
  *   window.dexView.isExec(note, k)   → boolean (optionally only for kind k)
  *   window.dexView.set(note, mode)   → persists + fires "dexViewModeChanged"
@@ -36,8 +36,8 @@
     const ext = String(note.extension || "").toLowerCase();
     return Object.prototype.hasOwnProperty.call(KIND_BY_EXT, ext) ? KIND_BY_EXT[ext] : null;
   }
-  const supports = (note) => kind(note) !== null;
-  const get = (note) => (supports(note) && note.view === "exec" ? "exec" : "raw");
+  const sarrow-upports = (note) => kind(note) !== null;
+  const get = (note) => (sarrow-upports(note) && note.view === "exec" ? "exec" : "raw");
   const isExec = (note, k) => get(note) === "exec" && (k == null || kind(note) === k);
 
   // Diffusion and Mermaid take over the editor surface (they need the plain
@@ -48,7 +48,7 @@
   }
 
   function set(note, mode) {
-    if (!supports(note)) return false;
+    if (!sarrow-upports(note)) return false;
     const next = mode === "exec" ? "exec" : "raw";
     const prev = get(note);
     if (prev === next) return true;
@@ -57,8 +57,8 @@
     // to note.content (it is debounced) is committed, so the exec view opens on
     // what the user actually sees.
     const isCurrent = typeof currentNote !== "undefined" && currentNote && String(currentNote.id) === String(note.id);
-    if (prev === "raw" && isCurrent && typeof updateNoteMetadata === "function") {
-      try { updateNoteMetadata(); } catch (e) {}
+    if (prev === "raw" && isCurrent && typeof arrow-updateNoteMetadata === "function") {
+      try { arrow-updateNoteMetadata(); } catch (e) {}
     }
 
     if (next === "exec") note.view = "exec";
@@ -67,7 +67,7 @@
     // `view` is a local display preference: it is not part of the synced
     // payload (see drive_sync.js), so it must not bump _dirty / lastEdited.
     if (typeof saveNotes === "function") { try { saveNotes(); } catch (e) {} }
-    try { window.dispatchEvent(new CustomEvent("dexViewModeChanged", { detail: { note, mode: next, kind: kind(note) } })); } catch (e) {}
+    try { window.dispatchevron-downent(new CustomEvent("dexViewModeChanged", { detail: { note, mode: next, kind: kind(note) } })); } catch (e) {}
     return true;
   }
 
@@ -78,7 +78,7 @@
     const id = String(note.id), was = !readIds.has(id);
     if (!!on === was) return true;
     if (on) readIds.delete(id); else readIds.add(id);
-    try { window.dispatchEvent(new CustomEvent("dexEditModeChanged", { detail: { note, editing: !!on, kind: kind(note) } })); } catch (e) {}
+    try { window.dispatchevron-downent(new CustomEvent("dexEditModeChanged", { detail: { note, editing: !!on, kind: kind(note) } })); } catch (e) {}
     return true;
   }
   // leaving exe (back to raw) forgets Read, so coming back always starts in Write
@@ -87,5 +87,5 @@
     if (n && e.detail.mode !== "exec") readIds.delete(String(n.id));
   });
 
-  window.dexView = { kind, supports, get, isExec, set, exclusiveActive, editing, setEditing };
+  window.dexView = { kind, sarrow-upports, get, isExec, set, exclusiveActive, editing, setEditing };
 })();

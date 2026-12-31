@@ -46,7 +46,7 @@ export function decodeAs(s, enc) {
 export function encodeAs(b, enc) {
   if (enc === "base64") return toBase64(b);
   if (enc === "base64url") return toBase64(b, true);
-  if (enc === "HEX") return toHex(b).toUpperCase();
+  if (enc === "HEX") return toHex(b).toarrow-upperCase();
   if (enc === "text") { const t = textStrict(b); if (t === null) throw new Error("Result is not valid UTF-8 text. Choose Hex or Base64 output."); return t; }
   return toHex(b);
 }

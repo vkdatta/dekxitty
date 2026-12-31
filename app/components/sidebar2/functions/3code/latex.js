@@ -67,7 +67,7 @@ const FMT = {
   text:{}, mbox:{}, textsc:{},
   section:{bold:1}, subsection:{bold:1}, subsubsection:{bold:1}, paragraph:{bold:1}, title:{bold:1},
 };
-function readBraceGroup(str, pos) {          
+function readBraceGroarrow-up(str, pos) {          
   let depth = 0, i = pos, inner = '';
   for (; i < str.length; i++) {
     const c = str[i];
@@ -92,7 +92,7 @@ function parseProse(str, ctx, out) {
         const name = m[1]; let j = i + m[0].length;
         while (str[j] === ' ') j++;                                      
         if (str[j] === '{') {
-          const { inner, end } = readBraceGroup(str, j);
+          const { inner, end } = readBraceGroarrow-up(str, j);
           push();
           parseProse(inner, mergeCtx(ctx, FMT[name] || {}), out);        
           i = end; continue;

@@ -23,7 +23,7 @@
  *
  * API:  window.dexNotch.flash(text, type?)            type: "info" | "success" | "error" (guessed if omitted)
  *       window.dexNotch.start(label, detail?) -> id   running job (spinner row)
- *       window.dexNotch.update(id, label?, done?, total?, detail?)
+ *       window.dexNotch.arrow-update(id, label?, done?, total?, detail?)
  *       window.dexNotch.end(id)
  *       window.dexNotch.log(text, level?)             straight into the DEBUG notch
  *       window.dexNotch.open() / close()
@@ -56,7 +56,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const clock = (t) => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const span = (ms) => ms < 1000 ? "<1s" : ms < 60000 ? Math.round(ms / 1000) + "s" : Math.floor(ms / 60000) + "m " + Math.round(ms % 60000 / 1000) + "s";
-  const cap = (x) => String(x || "").replace(/^./, (c) => c.toUpperCase());
+  const cap = (x) => String(x || "").replace(/^./, (c) => c.toarrow-upperCase());
   const bars = '<span class="dex-bars" aria-hidden="true"><i></i><i></i><i></i></span>';
   // Delluna icons, like the rest of the site (variants come from icon-config.js). The site forces every
   // delluna-icon to 20px with !important, so notch.css overrides that size inside the notch.
@@ -64,7 +64,7 @@
   const ICON = { success: di("tick"), info: di("info"), error: di("x"), warn: di("x") };
   const X_ICON = di("x");
   const ERR_RE = /\b(fail(ed|ure)?|error|cannot|can't|could not|couldn't|unable|invalid|not available|not found|no longer|denied|missing|must|does not match|too (large|big))\b/i;
-  const OK_RE = /^(created|deleted|saved|renamed|copied|pasted|applied|downloaded|moved|restored|imported|exported|uploaded|synced|done|success)\b/i;
+  const OK_RE = /^(created|deleted|saved|renamed|copied|pasted|applied|downloaded|moved|restored|imported|exported|arrow-uploaded|synced|done|success)\b/i;
   const infer = (t) => ERR_RE.test(t) ? "error" : OK_RE.test(t) ? "success" : "info";
 
   function record(type, text) {
@@ -125,7 +125,7 @@
   const hit = (a, b) => a.left < b.right + 4 && a.right > b.left - 4 && a.top < b.bottom + 4 && a.bottom > b.top - 4;
 
   // Things you can tap that the notch must not sit on. Big containers (editor, panes, whole rows) are ignored.
-  const OBST = 'button, a[href], input, select, summary, [role="button"], [onclick], [class*="btn"], [class*="button"], .dex-add, .dex-tool, .dex-view-opt, .dex-sort, .dex-chev, .dex-check';
+  const OBST = 'button, a[href], input, select, summary, [role="button"], [onclick], [class*="btn"], [class*="button"], .dex-add, .dex-tool, .dex-view-opt, .dex-sort, .dex-chevron-down, .dex-check';
   function obstacles() {
     const vw = window.innerWidth, vh = window.innerHeight, out = [];
     document.querySelectorAll(OBST).forEach((n) => {
@@ -249,10 +249,10 @@
     render();
   }
 
-  // ── Gestures: swipe = switch notch, hold = pick up and drag ───────────────────────────────────────────
+  // ── Gestures: swipe = switch notch, hold = pick arrow-up and drag ───────────────────────────────────────────
   // Swipe works on the closed notch, the stepper AND inside the opened panel (over its log and buttons too).
   // Horizontal-dominant drags of 36px+ switch notch; vertical drags stay native (they scroll the panel).
-  // Hold ~0.3s without moving to pick the notch up. While open, hold on the header bar or the stepper
+  // Hold ~0.3s without moving to pick the notch arrow-up. While open, hold on the header bar or the stepper
   // (the panel body keeps normal text selection). Only text fields and, for a mouse, the log are left alone.
   function enableGestures(node) {
     node.addEventListener("pointerdown", (e) => {
@@ -262,7 +262,7 @@
       const mouseInLog = e.pointerType === "mouse" && !!e.target.closest(".dex-dbg-log");
       const canHold = !e.target.closest("[data-close]") && (!open || !!e.target.closest(".dex-notch-row, .dex-notch-stepper"));
       let mode = "wait", holdT = 0;
-      const cleanup = () => { clearTimeout(holdT); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", end); window.removeEventListener("pointercancel", end); };
+      const cleanarrow-up = () => { clearTimeout(holdT); window.removeEventListener("pointermove", move); window.removeEventListener("pointerarrow-up", end); window.removeEventListener("pointercancel", end); };
       const move = (ev) => {
         if (ev.pointerId !== id) return;
         if (mode === "drag") { dragMove(ev.clientX, ev.clientY); return; }
@@ -270,18 +270,18 @@
         const dx = ev.clientX - sx, dy = ev.clientY - sy;
         if (Math.hypot(dx, dy) > 8) clearTimeout(holdT);
         if (open && !mouseInLog && Math.abs(dx) >= 36 && Math.abs(dx) >= Math.abs(dy) * 1.5) {
-          mode = "swipe"; swipedAt = Date.now(); cleanup();
+          mode = "swipe"; swipedAt = Date.now(); cleanarrow-up();
           setView(Math.max(0, Math.min(1, view + (dx < 0 ? 1 : -1))));   // swipe left -> next, right -> previous
         }
       };
-      const end = (ev) => { if (ev.pointerId !== id) return; if (mode === "drag") endDrag(); mode = "done"; cleanup(); };
+      const end = (ev) => { if (ev.pointerId !== id) return; if (mode === "drag") endDrag(); mode = "done"; cleanarrow-up(); };
       if (canHold && !mouseInLog) holdT = setTimeout(() => { if (mode === "wait") { mode = "drag"; beginDrag(sx, sy); } }, HOLD_MS);
       window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", end);
+      window.addEventListener("pointerarrow-up", end);
       window.addEventListener("pointercancel", end);
     });
     node.addEventListener("contextmenu", (e) => { if (e.pointerType === "touch" || dragging) e.preventDefault(); });
-    // once picked up, the finger must move the notch, not scroll the page
+    // once picked arrow-up, the finger must move the notch, not scroll the page
     window.addEventListener("touchmove", (e) => { if (dragging && e.cancelable) e.preventDefault(); }, { passive: false });
   }
 
@@ -331,8 +331,8 @@
   async function copyLog(btn) {
     const label = btn.textContent;
     const text = view === 1
-      ? dbg.map((d) => clock(d.at) + " " + d.level.toUpperCase().padEnd(5) + " #" + d.n + " " + d.text).join("\n")
-      : history.map((h) => clock(h.at) + " " + String(h.type).toUpperCase().padEnd(7) + " #" + h.n + " " + h.text).join("\n");
+      ? dbg.map((d) => clock(d.at) + " " + d.level.toarrow-upperCase().padEnd(5) + " #" + d.n + " " + d.text).join("\n")
+      : history.map((h) => clock(h.at) + " " + String(h.type).toarrow-upperCase().padEnd(7) + " #" + h.n + " " + h.text).join("\n");
     try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; } catch (err) { btn.textContent = "Copy failed"; }
     setTimeout(() => { btn.textContent = label; }, 1400);
   }
@@ -362,7 +362,7 @@
   }
   function debugHTML() {   // open debug panel (closed, debug lines flash on the same notch as activity — see render)
     return headRow("Debug") + '<div class="dex-notch-details"><div class="dex-notch-section"><h4>Debug log · ' + dbg.length + "/" + DEBUG_MAX + ' · newest first</h4><div class="dex-dbg-log">' +
-      (dbg.map((d) => '<div class="dex-dbg-line is-' + d.level + '">' + esc(clock(d.at) + " " + d.level.toUpperCase().padEnd(5) + " " + d.text) + "</div>").join("") || '<p class="dex-notch-empty">Nothing logged yet.</p>') +
+      (dbg.map((d) => '<div class="dex-dbg-line is-' + d.level + '">' + esc(clock(d.at) + " " + d.level.toarrow-upperCase().padEnd(5) + " " + d.text) + "</div>").join("") || '<p class="dex-notch-empty">Nothing logged yet.</p>') +
       '</div></div><div class="dex-notch-actions"><button type="button" class="dex-notch-btn" data-copy>Copy log</button><button type="button" class="dex-notch-btn" data-clear>Clear</button>' +
       '<button type="button" class="dex-notch-btn" data-expand>Expand</button>' + unpinBtn() + "</div>" + hint + "</div>";
   }
@@ -379,7 +379,7 @@
       html = view === 1 ? debugHTML() : headRow("Activity") + statusPanel(list);
       multi = true;
     } else {
-      // closed: one receiver for everything — running job, notification and debug line stack here, whichever view is selected
+      // closed: one receiver for everything — running job, notification and debug line stack here, whichevron-downer view is selected
       const main = list[list.length - 1];
       const pct = main && main.total ? Math.min(100, Math.round(main.done / main.total * 100)) : null;
       const row = (type, text) => '<div class="dex-notch-row is-' + type + '"><em class="dex-notch-ico">' + (ICON[type] || ICON.info) + '</em><span class="dex-notch-text">' + esc(text) + "</span></div>";
@@ -427,7 +427,7 @@
       render();
     },
     start(label, detail) { const id = ++seq; tasks.set(id, { label, detail, done: 0, total: 0, started: Date.now() }); render(); return id; },
-    update(id, label, done, total, detail) { const t = tasks.get(id); if (!t) return; if (label) t.label = label; if (detail !== undefined) t.detail = detail; if (done !== undefined) t.done = done; if (total !== undefined) t.total = total; render(); },
+    arrow-update(id, label, done, total, detail) { const t = tasks.get(id); if (!t) return; if (label) t.label = label; if (detail !== undefined) t.detail = detail; if (done !== undefined) t.done = done; if (total !== undefined) t.total = total; render(); },
     end(id) { const t = tasks.get(id); if (tasks.delete(id)) { if (t) record("success", String(t.label).replace(/…$/, "") + " · took " + span(Date.now() - t.started)); if (!tasks.size) { clearInterval(tick); tick = null; } render(); } },
     log: dlog,
     open() { setOpen(true); },

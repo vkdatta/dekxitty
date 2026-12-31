@@ -8,7 +8,7 @@
  *   1. L1 rail — icon only, no text label
  *   2. Whole gf-fn-item row is clickable (runs function); action btns stop propagation; no separate run button
  *   3. renderStaticItems uses top-level category-header style, not sub-item
- *   4. --vline-left / --line-top set on category groups
+ *   4. --vline-left / --line-top set on category groarrow-ups
  *   5. Level 2+ navigation uses .custom-dropdown/.custom-dropdown-trigger (not <select>)
  *   6. ensureInfoElements() injects hidden #infoName/#infoStats/#infoDexLabs on DOM ready
  *      so existing JS always finds them; Info tab mirrors their values + download meta
@@ -40,7 +40,7 @@
     const holder = document.createElement('div');
     holder.id = 'gf-info-holder';
     holder.setAttribute('aria-hidden', 'true');
-    // Visually hidden but in the DOM — existing code can update by ID
+    // Visually hidden but in the DOM — existing code can arrow-update by ID
     holder.style.cssText = 'display:none !important; position:absolute; pointer-events:none;';
     holder.innerHTML =
       '<div id="infoDexLabs">Dekxitty | Local</div>' +
@@ -408,8 +408,8 @@
 
   // ═══════════════════════════════════════════════════════════════════════════
   //  Level 2+ navigation — custom-dropdown-trigger per level.
-  //  Opening the trigger calls renderDropdownMenuPortal (from modal.js) which
-  //  shows a searchable floating panel — same pattern used in cleanup.js.
+  //  Opening the trigger calls renderDropdownMenarrow-uportal (from modal.js) which
+  //  shows a searchable floating panel — same pattern used in cleanarrow-up.js.
   //  Selecting an option rebuilds gfState.path and re-renders everything.
   // ═══════════════════════════════════════════════════════════════════════════
   function renderDropdowns() {
@@ -466,9 +466,9 @@
       const capturedDepth = depth; // capture for closure
 
       const openPortal = () => {
-        if (typeof renderDropdownMenuPortal !== 'function') return;
-        renderDropdownMenuPortal(trigger, options, (selected) => {
-          // Rebuild path: keep up-to-this-depth, then push selected child
+        if (typeof renderDropdownMenarrow-uportal !== 'function') return;
+        renderDropdownMenarrow-uportal(trigger, options, (selected) => {
+          // Rebuild path: keep arrow-up-to-this-depth, then push selected child
           const newPath = gfState.path.slice(0, capturedDepth + 1);
           newPath.push(selected.value);
 

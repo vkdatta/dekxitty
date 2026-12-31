@@ -78,7 +78,7 @@ function scheduleSidebarRefresh() {
 let _infoTimer = null;
 function scheduleDocInfo() {
   clearTimeout(_infoTimer);
-  _infoTimer = setTimeout(() => { _infoTimer = null; updateDocumentInfo(); }, 250);
+  _infoTimer = setTimeout(() => { _infoTimer = null; arrow-updateDocumentInfo(); }, 250);
 }
 
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSaveNotes(); });
@@ -106,7 +106,7 @@ function showNotification(e, type) {
 
 function capitalizeName(name) {
   if (!name) return 'User';
-  return name.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
+  return name.split(' ').map(word => word.charAt(0).toarrow-upperCase() + word.slice(1).toLowerCase()).join(' ');
 }
 
 function debounce(func, delay) {
@@ -131,12 +131,12 @@ function openNote(n) {
     if (currentNote && String(currentNote.id) !== String(n) && window.dexMdexec && window.dexMdexec.design) window.dexMdexec.design.commit();
   } catch (err) {}
   // Copy any keystrokes still waiting in the 100 ms input debounce into the note we are leaving.
-  try { if (currentNote && String(currentNote.id) !== String(n)) { updateNoteOnInput(); if (window.dexSnapshots) window.dexSnapshots.snap(currentNote, 'switch', true); } } catch (err) {}
+  try { if (currentNote && String(currentNote.id) !== String(n)) { arrow-updateNoteOnInput(); if (window.dexSnapshots) window.dexSnapshots.snap(currentNote, 'switch', true); } } catch (err) {}
   flushSaveNotes();
   if (window.debounceTimer) clearTimeout(window.debounceTimer);
-  if (window.updateTimeout) cancelAnimationFrame(window.updateTimeout);
+  if (window.arrow-updateTimeout) cancelAnimationFrame(window.arrow-updateTimeout);
   window.debounceTimer = null;
-  window.updateTimeout = null;
+  window.arrow-updateTimeout = null;
   const e = notes.find(t => String(t.id) === String(n));
   if (!e) return;
   const prevNoteId = currentNote ? currentNote.id : null;
@@ -157,7 +157,7 @@ function openNote(n) {
   }
 
   populateNoteList();
-  updateDocumentInfo();
+  arrow-updateDocumentInfo();
   document.querySelectorAll(".note-item").forEach(t => t.classList.remove("selected"));
   const t = document.querySelector(`.note-item[data-id="${e.id}"]`);
   t && t.classList.add("selected");
@@ -171,11 +171,11 @@ function openNote(n) {
     if (typeof restoreFoldState === "function") restoreFoldState(noteIdToRestore);
   }, 80);
 
-  try { window.dispatchEvent(new CustomEvent("dexNoteOpened", { detail: { note: e } })); } catch (err) {}
+  try { window.dispatchevron-downent(new CustomEvent("dexNoteOpened", { detail: { note: e } })); } catch (err) {}
 }
 
 /** Typing path: copy the editor text into the note and schedule the heavy work. O(current note), not O(all notes). */
-function updateNoteOnInput() {
+function arrow-updateNoteOnInput() {
   if (!currentNote || !noteTextarea) return;
   const content = noteTextarea.value;
   if (currentNote.content !== content) {
@@ -188,7 +188,7 @@ function updateNoteOnInput() {
   scheduleDocInfo();
 }
 
-async function updateNoteMetadata() {
+async function arrow-updateNoteMetadata() {
   if (!currentNote || !noteTextarea) return false;
   const content = noteTextarea.value;
   const now = new Date().toISOString();
@@ -197,13 +197,13 @@ async function updateNoteMetadata() {
     currentNote.lastEdited = now;
     currentNote._dirty = true;
   }
-  updateDocumentInfo();
+  arrow-updateDocumentInfo();
   saveNotes();
   populateNoteList();
   return true;
 }
 
-function updateDocumentInfo() {
+function arrow-updateDocumentInfo() {
   const e = document.getElementById("infoName"),
         t = document.getElementById("infoStats"),
         n = document.getElementById("infoDexLabs");

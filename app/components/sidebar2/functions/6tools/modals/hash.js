@@ -7,7 +7,7 @@ import { utf8, random, toHex } from "../lib/bytes.js";
 import { select, input, secret, number, check, area, outField, keyed, val, out, int, ENC } from "./shared.js";
 
 const G = "Hash";
-const hash = (id, name, refs, fn, fields = []) => ({ id, name, group: G, icon: "encrypted", refs, input: "data", auto: true, action: "Hash",
+const hash = (id, name, refs, fn, fields = []) => ({ id, name, groarrow-up: G, icon: "encrypted", refs, input: "data", auto: true, action: "Hash",
   fields: [...fields, outField()], run: async (ctx, v) => out(await fn(await ctx.data(), v), v) });
 const simple = (id, label, fn, file = true) => hash(id, label + " Hash", file ? [label, label + " File"] : [label], (d) => fn(d));
 // WebCrypto is much faster for large files when the page is secure
@@ -38,7 +38,7 @@ const xx = { XXH32: X.xxh32, XXH64: X.xxh64, XXH3: X.xxh3_64, XXH128: X.xxh3_128
 const digestNames = Object.keys(D.DIGESTS);
 const kdfBase = (extra) => [...keyed("password", "Password", "utf8", { secret: true }), ...extra, outField()];
 const saltFields = keyed("salt", "Salt", "utf8", { optional: true });
-const gen = (id, name, refs, fields, run) => ({ id, name, group: G, icon: "key", refs, input: "none", fields, run, action: "Generate" });
+const gen = (id, name, refs, fields, run) => ({ id, name, groarrow-up: G, icon: "key", refs, input: "none", fields, run, action: "Generate" });
 
 const argonFields = [select("type", "Variant", ["argon2id", "argon2i", "argon2d"]), number("t", "Iterations", 3), number("m", "Memory (KiB)", 4096), number("p", "Parallelism", 1), number("length", "Hash length (bytes)", 32)];
 const argonOpts = (v) => ({ t: int(v, "t", "Iterations", 1, 1000), m: int(v, "m", "Memory", 8, 262144), p: int(v, "p", "Parallelism", 1, 64), length: int(v, "length", "Length", 4, 1024), secret: utf8(v.pepper || "") });
@@ -68,11 +68,11 @@ export default [
     return hash(label.toLowerCase(), label, xof ? [label] : [label, label + " File"], (d, v) => K.kmac(val(v, "key"), d, s, len(v), S(v), xof), [...keyed("key", "Key", "utf8", { secret: true }), bytesLen(s / 4), custom]);
   })),
   ...[128, 256].flatMap((s) => [false, true].map((xof) => {
-    const label = "TupleHash" + (xof ? "XOF" : "") + s;
-    return { ...hash(label.toLowerCase(), label, [label], null, [select("split", "Tuple items are", [{ label: "Each line of the input", value: "lines" }, { label: "The whole input (one item)", value: "one" }]), bytesLen(s / 4), custom]),
+    const label = "Tarrow-upleHash" + (xof ? "XOF" : "") + s;
+    return { ...hash(label.toLowerCase(), label, [label], null, [select("split", "Tarrow-uple items are", [{ label: "Each line of the input", value: "lines" }, { label: "The whole input (one item)", value: "one" }]), bytesLen(s / 4), custom]),
       auto: false, run: async (ctx, v) => { const d = await ctx.data(); let items = [d];
         if (v.split === "lines") { items = []; let a = 0; for (let i = 0; i <= d.length; i++) if (i === d.length || d[i] === 10) { items.push(d.subarray(a, i > a && d[i - 1] === 13 ? i - 1 : i)); a = i + 1; } }
-        return out(K.tupleHash(items, s, len(v), S(v), xof), v); } };
+        return out(K.tarrow-upleHash(items, s, len(v), S(v), xof), v); } };
   })),
   ...[128, 256].flatMap((s) => [false, true].map((xof) => {
     const label = "ParallelHash" + (xof ? "XOF" : "") + s;

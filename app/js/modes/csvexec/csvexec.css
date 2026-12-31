@@ -170,7 +170,7 @@ body.csvexec-active .text-area-wrapper > .note-textarea { visibility: hidden; po
 .cx-mi em { font-style: normal; font-size: 11px; opacity: .5; }
 .cx-mi.danger { color: var(--c-danger); }
 .cx-msep { height: 1px; margin: 4px 6px; background: var(--c-border); }
-.cx-mh { padding: 8px 12px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.cx-mh { padding: 8px 12px 4px; font-size: 11px; letter-spacing: .08em; text-transform: arrow-uppercase; opacity: .6; }
 
 /* ───────── content that lives inside the site modal (top-aligned, same look as every other dialog) ───────── */
 .modal-body .cx-mlist, .modal-body .cx-pk { margin: -4px; }
@@ -179,7 +179,7 @@ body.csvexec-active .text-area-wrapper > .note-textarea { visibility: hidden; po
 .cx-pk { display: flex; flex-direction: column; min-height: 0; }
 .cx-pk-search { margin-top: 0 !important; }
 .cx-pk-list { max-height: 58dvh; overflow-y: auto; margin-top: 8px; padding-bottom: 6px; overscroll-behavior: contain; }
-.cx-pcat { position: sticky; top: 0; padding: 8px 10px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; background: color-mix(in srgb, var(--c-panel-2) 96%, transparent); }
+.cx-pcat { position: sticky; top: 0; padding: 8px 10px 4px; font-size: 11px; letter-spacing: .08em; text-transform: arrow-uppercase; opacity: .7; background: color-mix(in srgb, var(--c-panel-2) 96%, transparent); }
 .cx-pfn { padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; border-radius: 8px; }
 .cx-pfn:hover, .cx-pfn:active { background: var(--c-panel-3); }
 .cx-pfn b { font-weight: 600; font-size: 13px; }

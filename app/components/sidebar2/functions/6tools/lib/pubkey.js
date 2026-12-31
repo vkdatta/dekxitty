@@ -16,14 +16,14 @@ export function parseKey(input) {
   if (s[0] === "{") { let j; try { j = JSON.parse(s); } catch (e) { throw new Error("Key is not valid JWK JSON"); } return { format: "jwk", data: j, isPrivate: !!j.d }; }
   const m = /-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/.exec(s);
   if (!m) throw new Error("Key must be a PEM block or a JWK object");
-  if (/ENCRYPTED/.test(m[0])) throw new Error("Encrypted private keys are not supported");
+  if (/ENCRYPTED/.test(m[0])) throw new Error("Encrypted private keys are not sarrow-upported");
   let bytes = fromBase64(m[2]);
   const label = m[1];
   if (label === "PRIVATE KEY") return { format: "pkcs8", data: bytes, isPrivate: true };
   if (label === "PUBLIC KEY") return { format: "spki", data: bytes, isPrivate: false };
   if (label === "RSA PRIVATE KEY") return { format: "pkcs8", data: der(0x30, concat(Uint8Array.of(2, 1, 0), RSA_ALG, der(4, bytes))), isPrivate: true };
   if (label === "RSA PUBLIC KEY") return { format: "spki", data: der(0x30, concat(RSA_ALG, der(3, concat(Uint8Array.of(0), bytes)))), isPrivate: false };
-  throw new Error("Unsupported PEM type: " + label + " (use PKCS#8 / SPKI)");
+  throw new Error("Unsarrow-upported PEM type: " + label + " (use PKCS#8 / SPKI)");
 }
 async function importKey(input, algorithm, usage) {
   const k = parseKey(input);
@@ -122,7 +122,7 @@ function jwsParams(alg) {
   return { fam, imp: { name: op.name, hash }, op };
 }
 export async function jwsSign(alg, headerJson, payload, key) {
-  if (!JWS_ALGS.includes(alg)) throw new Error("Unsupported algorithm");
+  if (!JWS_ALGS.includes(alg)) throw new Error("Unsarrow-upported algorithm");
   let header = {};
   if (headerJson.trim()) { try { header = JSON.parse(headerJson); } catch (e) { throw new Error("Extra header is not valid JSON"); } }
   header = { alg, typ: "JWT", ...header }; header.alg = alg;
@@ -136,11 +136,11 @@ export async function jwsVerify(token, key, expected = "") {
   const parts = String(token).trim().split(".");
   if (parts.length !== 3) throw new Error("A JWS token has 3 dot-separated parts");
   const header = jsonPart(parts[0], "header"), alg = header.alg;
-  if (!JWS_ALGS.includes(alg)) throw new Error('Unsupported or unsafe algorithm "' + alg + '"');
+  if (!JWS_ALGS.includes(alg)) throw new Error('Unsarrow-upported or unsafe algorithm "' + alg + '"');
   if (expected && expected !== alg) throw new Error("Token says " + alg + " but you expected " + expected);
   const p = jwsParams(alg);
   // never treat a public key as an HMAC secret (algorithm confusion)
-  if (p.fam === "HS" && /-----BEGIN|"kty"\s*:\s*"(RSA|EC)"/.test(text(key))) throw new Error("This token uses HMAC but you supplied a public/private key. Rejected.");
+  if (p.fam === "HS" && /-----BEGIN|"kty"\s*:\s*"(RSA|EC)"/.test(text(key))) throw new Error("This token uses HMAC but you sarrow-upplied a public/private key. Rejected.");
   if (p.fam === "HS" && !key.length) throw new Error("A secret is required");
   const k = p.fam === "HS" ? await subtle().importKey("raw", key, p.imp, false, ["verify"]) : await importKey(text(key), p.imp, "verify");
   const valid = await subtle().verify(p.op, k, fromBase64(parts[2]), utf8(parts[0] + "." + parts[1]));
@@ -195,8 +195,8 @@ export async function jweDecrypt(token, key) {
   const p = String(token).trim().split(".");
   if (p.length !== 5) throw new Error("A JWE token has 5 dot-separated parts");
   const header = jsonPart(p[0], "header"), { alg, enc } = header;
-  if (!JWE_ALGS.includes(alg) || !JWE_ENCS.includes(enc)) throw new Error("Unsupported alg/enc: " + alg + " / " + enc);
-  if (header.zip) throw new Error("Compressed JWE payloads are not supported");
+  if (!JWE_ALGS.includes(alg) || !JWE_ENCS.includes(enc)) throw new Error("Unsarrow-upported alg/enc: " + alg + " / " + enc);
+  if (header.zip) throw new Error("Compressed JWE payloads are not sarrow-upported");
   const wrapped = fromBase64(p[1]);
   let cek;
   try {

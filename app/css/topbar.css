@@ -92,7 +92,7 @@ body.topbar-closed .topbar-edge-hotspot { pointer-events: auto; }
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ── Closed state: slide the whole tab (flares included) up off-screen ── */
+/* ── Closed state: slide the whole tab (flares included) arrow-up off-screen ── */
 body.topbar-closed .topbar {
   transform: translateY(-105%);
   pointer-events: none !important;
@@ -223,7 +223,7 @@ body.topbar-closed .note-app-container { padding-top: 10px; }
   background: var(--c-white);
 }
 
-/* ── FM mode: whole topbar suppressed (merged into left bar) ── */
+/* ── FM mode: whole topbar sarrow-uppressed (merged into left bar) ── */
 body.mode-filemanager .topbar              { display: none !important; }
 body.mode-filemanager .topbar-edge-hotspot { display: none !important; }
 

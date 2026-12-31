@@ -169,7 +169,7 @@ window.addEventListener('mousemove', e => {
     px += e.clientX - lx; py += e.clientY - ly;
     lx = e.clientX; ly = e.clientY; applyT();
 });
-window.addEventListener('mouseup', () => {
+window.addEventListener('mousearrow-up', () => {
     isDragging = false; previewContainer.classList.remove('panning');
 });
 

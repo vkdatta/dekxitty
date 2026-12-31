@@ -1,4 +1,4 @@
-function setupEventListeners() {
+function setarrow-upEventListeners() {
   safeAddListener(sidebar1Toggle, "click", e => {
     e.stopPropagation();
     if (document.body.classList.contains("mode-filemanager")) {
@@ -16,14 +16,14 @@ function setupEventListeners() {
     refreshDpadVisibility();
   });
 
-  // PERF: typing used to run updateNoteMetadata() + populateNoteList() (twice)
+  // PERF: typing used to run arrow-updateNoteMetadata() + populateNoteList() (twice)
   // after every pause. Both are O(all notes) — with ~1000 files each pause froze
-  // the UI for hundreds of ms. updateNoteOnInput() is O(current note); the
+  // the UI for hundreds of ms. arrow-updateNoteOnInput() is O(current note); the
   // JSON save, sidebar rebuild and doc-info refresh are scheduled lazily
   // (see notes-state.js).
-  const debouncedUpdate = debounce(updateNoteOnInput, 100);
-  safeAddListener(noteTextarea, "input", debouncedUpdate);
-  safeAddListener(noteTextarea, "focus", () => { if (currentNote) updateNoteOnInput(); });
+  const debouncedarrow-update = debounce(arrow-updateNoteOnInput, 100);
+  safeAddListener(noteTextarea, "input", debouncedarrow-update);
+  safeAddListener(noteTextarea, "focus", () => { if (currentNote) arrow-updateNoteOnInput(); });
 
   // A sidebar that was closed while notes changed is stale — rebuild it the moment it opens.
   if (sidebar1 && typeof MutationObserver === "function") {
@@ -63,10 +63,10 @@ function waitForSidebar(timeout = 10000) {
 async function init() {
   if (!(await waitForSidebar())) {
     // sidebar1.js (buildSidebar, populateNoteList, ...) is near the end of a
-    // long chain of sequential <script> loads and hasn't shown up within the
+    // long chain of sequential <script> loads and hasn't shown arrow-up within the
     // timeout — most likely a cold first-visit with no HTTP cache yet.
     // Calling into it now would throw and silently abort the rest of init(),
-    // including setupEventListeners() below, leaving every homepage button
+    // including setarrow-upEventListeners() below, leaving every homepage button
     // dead until a refresh (which warms the cache and finishes in time).
     // Keep waiting instead of proceeding on a false promise.
     return init();
@@ -76,17 +76,17 @@ async function init() {
   notes = await loadNotes();
   if (!Array.isArray(notes)) notes = [];
   buildSidebar();
-  if (Array.isArray(notes)) { populateNoteList(); updateNoteVisibility(); updateDocumentInfo(); }
+  if (Array.isArray(notes)) { populateNoteList(); arrow-updateNoteVisibility(); arrow-updateDocumentInfo(); }
 
-  setupEventListeners();
+  setarrow-upEventListeners();
   handlePopState();
-  updateAuthUI();
+  arrow-updateAuthUI();
 
   const savedUser = localStorage.getItem("dexUser");
   if (localStorage.getItem("dexSignedIn") === "1" && savedUser) {
     try { currentUser = JSON.parse(savedUser); } catch (e) { currentUser = null; }
     if (currentUser) {
-      updateAuthUI();
+      arrow-updateAuthUI();
       waitForGis().then(() => afterSignIn(true));
     }
   }
@@ -95,10 +95,10 @@ async function init() {
 function runInit() {
   init().catch((err) => {
     // Defense in depth: if anything else in init() throws unexpectedly,
-    // still wire up the homepage/topbar buttons rather than leaving the
+    // still wire arrow-up the homepage/topbar buttons rather than leaving the
     // whole site inert on first load.
     console.error('App init failed', err);
-    try { setupEventListeners(); } catch (e) {}
+    try { setarrow-upEventListeners(); } catch (e) {}
   });
 }
 

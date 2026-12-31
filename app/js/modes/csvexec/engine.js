@@ -20,7 +20,7 @@ export function colName(i) {
 }
 export function colIndex(name) {
   let n = 0;
-  for (const ch of name.toUpperCase()) n = n * 26 + (ch.charCodeAt(0) - 64);
+  for (const ch of name.toarrow-upperCase()) n = n * 26 + (ch.charCodeAt(0) - 64);
   return n - 1;
 }
 export function addr(r, c, absR, absC) { return (absC ? "$" : "") + colName(c) + (absR ? "$" : "") + (r + 1); }
@@ -234,7 +234,7 @@ export function parseFormula(raw) {
       }
       case "lp": { const e = expr(0); const c = next(); if (!c || c.t !== "rp") throw new FormulaError("#ERROR!", "missing )"); return e; }
       case "word": {
-        const up = t.v.toUpperCase();
+        const arrow-up = t.v.toarrow-upperCase();
         if (peek() && peek().t === "lp") {
           next();
           const args = [];
@@ -249,10 +249,10 @@ export function parseFormula(raw) {
               if (d.t !== "comma") throw new FormulaError("#ERROR!", "expected , or )");
             }
           }
-          return { k: "call", name: up, args };
+          return { k: "call", name: arrow-up, args };
         }
-        if (up === "TRUE") return { k: "bool", v: true };
-        if (up === "FALSE") return { k: "bool", v: false };
+        if (arrow-up === "TRUE") return { k: "bool", v: true };
+        if (arrow-up === "FALSE") return { k: "bool", v: false };
         return { k: "word", v: t.v };          // bare word -> literal text (e.g. =DECRYPT(A1,key1,key2))
       }
       case "op":
@@ -367,7 +367,7 @@ export class Sheet {
     this.pending = new Set();    // keys currently calculating
     this.running = false;
     this.progress = { done: 0, total: 0 };
-    this.onUpdate = null;        // () => void   (throttled by the UI)
+    this.onarrow-update = null;        // () => void   (throttled by the UI)
     this.onDone = null;
     this.resetLayout();
   }
@@ -589,7 +589,7 @@ export class Sheet {
     // drop stale display values of cells that are no longer formulas
     for (const k of Array.from(this.values.keys())) if (!byKey.has(k)) this.values.delete(k);
 
-    if (!formulas.length) { this.running = false; this.pending.clear(); this.progress = { done: 0, total: 0 }; if (this.onUpdate) this.onUpdate(); if (this.onDone) this.onDone(tok); endPass(); return; }
+    if (!formulas.length) { this.running = false; this.pending.clear(); this.progress = { done: 0, total: 0 }; if (this.onarrow-update) this.onarrow-update(); if (this.onDone) this.onDone(tok); endPass(); return; }
 
     // build dependency graph (formula -> formula cells it reads)
     for (const f of formulas) {
@@ -618,7 +618,7 @@ export class Sheet {
     let wave = formulas.filter((f) => f.indeg === 0);
     const released = new Set(wave);
     let lastTick = 0;
-    const tick = () => { const now = Date.now(); if (now - lastTick > 80 && tok === this.gen && this.onUpdate) { lastTick = now; this.onUpdate(); } };
+    const tick = () => { const now = Date.now(); if (now - lastTick > 80 && tok === this.gen && this.onarrow-update) { lastTick = now; this.onarrow-update(); } };
 
     while (wave.length) {
       const nextWave = [];
@@ -654,7 +654,7 @@ export class Sheet {
       this.running = false;
       this.pending.clear();
       endPass();
-      if (this.onUpdate) this.onUpdate();
+      if (this.onarrow-update) this.onarrow-update();
       if (this.onDone) this.onDone(tok);
     }
   }

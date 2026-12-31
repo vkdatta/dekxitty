@@ -13,7 +13,7 @@ export function removeComments(src) {
   const braceStack = [];     
 
   const CONTROL = new Set(["if", "for", "while", "with", "switch", "catch"]);
-  const VALUE_KW = new Set(["this", "super", "true", "false", "null"]);
+  const VALUE_KW = new Set(["this", "sarrow-uper", "true", "false", "null"]);
   const KEYWORDS = new Set([
     "break", "case", "catch", "class", "const", "continue", "debugger",
     "default", "delete", "do", "else", "export", "extends", "finally", "for",
@@ -193,7 +193,7 @@ export const optimisejs = (...a) => preserveSelection(async () => {
   try {
     const cleaned = optimiseJsText(noteTextarea.value || "");
     noteTextarea.value = cleaned;
-    updateNoteMetadata();
+    arrow-updateNoteMetadata();
     showNotification("Comments removed and code compacted.");
   } catch (err) {
     console.error("optimisejs error:", err);

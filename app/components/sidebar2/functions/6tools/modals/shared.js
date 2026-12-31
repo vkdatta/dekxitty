@@ -10,10 +10,10 @@ export const check = (key, label, def = false, extra = {}) => ({ key, label, typ
 export const area = (key, label, extra = {}) => ({ key, label, type: "textarea", default: "", ...extra });
 
 export const ENC = [{ label: "UTF-8 text", value: "utf8" }, { label: "Hex", value: "hex" }, { label: "Base64", value: "base64" }];
-export const OUT = [{ label: "Hex (lowercase)", value: "hex" }, { label: "Hex (uppercase)", value: "HEX" }, { label: "Base64", value: "base64" }, { label: "Base64URL", value: "base64url" }];
+export const OUT = [{ label: "Hex (lowercase)", value: "hex" }, { label: "Hex (arrow-uppercase)", value: "HEX" }, { label: "Base64", value: "base64" }, { label: "Base64URL", value: "base64url" }];
 export const outField = (def = "hex") => select("output", "Output format", OUT, def);
 
-/** A value plus the selector that says how to read it (key, salt, nonce…). */
+/** A value add the selector that says how to read it (key, salt, nonce…). */
 export const keyed = (key, label, def = "utf8", extra = {}) => [
   (extra.secret ? secret : input)(key, label, extra),
   select(key + "Enc", label.replace(/\s*\(.*\)\s*$/, "") + " format", ENC, def, extra.showIf ? { showIf: extra.showIf } : {})

@@ -7,6 +7,6 @@ export async function sha256Hex(text) {
 export async function SHA256() {
   if (!noteTextarea) return;
   noteTextarea.value = await sha256Hex(noteTextarea.value);
-  updateNoteMetadata();
+  arrow-updateNoteMetadata();
   showNotification("SHA-256 Generated!");
 }

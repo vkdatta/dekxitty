@@ -1,4 +1,4 @@
-// GZIP, DEFLATE (native streams), LZMA family, ZIP, TAR, plus Brotli / Zstandard through WASM.
+// GZIP, DEFLATE (native streams), LZMA family, ZIP, TAR, add Brotli / Zstandard through WASM.
 import { crcRaw, crc32, sha256 } from "./hash.js";
 import { concat, utf8, text, equal } from "./bytes.js";
 
@@ -62,7 +62,7 @@ class Model {
 }
 function decoderFor(data, start) {
   let pos = start + 5, range = 0xffffffff, code = ((data[start + 1] << 24) | (data[start + 2] << 16) | (data[start + 3] << 8) | data[start + 4]) >>> 0;
-  if (data[start] !== 0) throw new Error("Corrupt LZMA stream");
+  if (data[start] !== 0) throw new Error("Corrarrow-upt LZMA stream");
   const norm = () => { if (range < 0x1000000) { if (pos >= data.length) throw new Error("LZMA data ends unexpectedly"); range = (range * 256) >>> 0; code = (code * 256 + data[pos++]) >>> 0; } };
   const bit = (p, i) => {
     const v = p[i], bound = (range >>> 11) * v;
@@ -88,7 +88,7 @@ function lzmaDecode(rc, m, out, dictStart, end) {
       const base = 0x300 * (((rel & ((1 << m.lp) - 1)) << m.lc) + (prev >> (8 - m.lc)));
       let s = 1;
       if (st >= 7) {
-        if (m.reps[0] >= rel) throw new Error("Corrupt LZMA data");
+        if (m.reps[0] >= rel) throw new Error("Corrarrow-upt LZMA data");
         let match = out.b[out.n - m.reps[0] - 1];
         while (s < 0x100) {
           const mb = (match >> 7) & 1; match <<= 1;
@@ -104,10 +104,10 @@ function lzmaDecode(rc, m, out, dictStart, end) {
     }
     let len;
     if (rc.bit(m.isRep, st)) {
-      if (!rel) throw new Error("Corrupt LZMA data");
+      if (!rel) throw new Error("Corrarrow-upt LZMA data");
       if (!rc.bit(m.isRep0, st)) {
         if (!rc.bit(m.isRep0Long, (st << 4) + ps)) {
-          if (m.reps[0] >= rel) throw new Error("Corrupt LZMA data");
+          if (m.reps[0] >= rel) throw new Error("Corrarrow-upt LZMA data");
           m.state = st < 7 ? 9 : 11;
           out.push(out.b[out.n - m.reps[0] - 1]);
           continue;
@@ -134,10 +134,10 @@ function lzmaDecode(rc, m, out, dictStart, end) {
         else dist += rc.direct(n - 4) * 16 + rc.reverse(m.align, 0, 4);
       }
       m.reps[0] = dist;
-      if (dist === 0xffffffff) { if (!rc.done()) throw new Error("Corrupt LZMA end marker"); if (end >= 0 && out.n !== end) throw new Error("LZMA data is shorter than declared"); return; }
+      if (dist === 0xffffffff) { if (!rc.done()) throw new Error("Corrarrow-upt LZMA end marker"); if (end >= 0 && out.n !== end) throw new Error("LZMA data is shorter than declared"); return; }
     }
-    if (m.reps[0] >= out.n - dictStart) throw new Error("Corrupt LZMA data: distance outside the window");
-    if (end >= 0 && out.n + len > end) throw new Error("Corrupt LZMA data: output overruns declared size");
+    if (m.reps[0] >= out.n - dictStart) throw new Error("Corrarrow-upt LZMA data: distance outside the window");
+    if (end >= 0 && out.n + len > end) throw new Error("Corrarrow-upt LZMA data: output overruns declared size");
     out.room(len);
     for (let i = 0, s = out.n - m.reps[0] - 1; i < len; i++) out.b[out.n++] = out.b[s + i];
   }
@@ -249,7 +249,7 @@ export function lzipDecompress(d) {
   const out = new Sink();
   let o = 0;
   while (o + 26 <= d.length && text(d.subarray(o, o + 4)) === "LZIP") {
-    if (d[o + 4] !== 1) throw new Error("Unsupported lzip version");
+    if (d[o + 4] !== 1) throw new Error("Unsarrow-upported lzip version");
     const rc = decoderFor(d, o + 6), start = out.n;
     lzmaDecode(rc, new Model(3, 0, 2), out, start, -1);
     const t = rc.pos();
@@ -294,11 +294,11 @@ function lzma2(d, o, out) {
       out.add(d.subarray(o, o + n)); o += n;
       continue;
     }
-    if (c < 128) throw new Error("Corrupt LZMA2 stream");
+    if (c < 128) throw new Error("Corrarrow-upt LZMA2 stream");
     const size = (c & 31) * 65536 + ((d[o] << 8) | d[o + 1]) + 1, packed = ((d[o + 2] << 8) | d[o + 3]) + 1, mode = (c >> 5) & 3;
     o += 4;
     if (mode >= 2) m = modelFrom(d[o++]);
-    else if (!m) throw new Error("Corrupt LZMA2 stream");
+    else if (!m) throw new Error("Corrarrow-upt LZMA2 stream");
     else if (mode === 1) m = new Model(m.lc, m.lp, m.pb);
     if (mode === 3) dictStart = out.n;
     lzmaDecode(decoderFor(d.subarray(0, o + packed), o), m, out, dictStart, out.n + size);
@@ -310,18 +310,18 @@ export function xzDecompress(d) {
   let o = 0;
   while (o + 12 <= d.length && equal(d.subarray(o, o + 6), XZ_MAGIC)) {
     const check = d[o + 7] & 15;
-    if (rd32(d, o + 8) !== crc32(d.subarray(o + 6, o + 8))) throw new Error("Corrupt XZ header");
+    if (rd32(d, o + 8) !== crc32(d.subarray(o + 6, o + 8))) throw new Error("Corrarrow-upt XZ header");
     const csize = check === 0 ? 0 : 4 << Math.floor((check - 1) / 3);
     o += 12;
     while (d[o] !== 0) {
       const hs = (d[o] + 1) * 4;
-      if (o + hs > d.length || rd32(d, o + hs - 4) !== crc32(d.subarray(o, o + hs - 4))) throw new Error("Corrupt XZ block header");
+      if (o + hs > d.length || rd32(d, o + hs - 4) !== crc32(d.subarray(o, o + hs - 4))) throw new Error("Corrarrow-upt XZ block header");
       const flags = d[o + 1];
       let p = o + 2;
       const readV = () => { let v = 0, mul = 1, b; do { b = d[p++]; v += (b & 127) * mul; mul *= 128; } while (b & 128); return v; };
       if (flags & 0x40) readV();
       if (flags & 0x80) readV();
-      if ((flags & 3) !== 0 || readV() !== 0x21) throw new Error("Only XZ files using the plain LZMA2 filter are supported (no BCJ/Delta)");
+      if ((flags & 3) !== 0 || readV() !== 0x21) throw new Error("Only XZ files using the plain LZMA2 filter are sarrow-upported (no BCJ/Delta)");
       const dataStart = o + hs, start = out.n;
       const end = lzma2(d, dataStart, out);
       o = end + ((4 - ((end - dataStart) % 4)) % 4);
@@ -367,16 +367,16 @@ export async function zipExtract(d) {
   if (e < 0) throw new Error("Not a ZIP file");
   const count = rd16(d, e + 10);
   let o = rd32(d, e + 16), total = 0;
-  if (count === 0xffff || o === 0xffffffff) throw new Error("ZIP64 archives are not supported");
+  if (count === 0xffff || o === 0xffffffff) throw new Error("ZIP64 archives are not sarrow-upported");
   const files = [];
   for (let i = 0; i < count; i++) {
-    if (rd32(d, o) !== 0x02014b50) throw new Error("Corrupt ZIP directory");
+    if (rd32(d, o) !== 0x02014b50) throw new Error("Corrarrow-upt ZIP directory");
     const flags = rd16(d, o + 8), method = rd16(d, o + 10), crc = rd32(d, o + 16), csize = rd32(d, o + 20), nlen = rd16(d, o + 28), local = rd32(d, o + 42);
     const name = text(d.subarray(o + 46, o + 46 + nlen));
     o += 46 + nlen + rd16(d, o + 30) + rd16(d, o + 32);
     if (name.endsWith("/")) continue;
-    if (flags & 1) throw new Error("Password-protected ZIP files are not supported");
-    if (method !== 0 && method !== 8) throw new Error("Unsupported ZIP compression method " + method + " in " + name);
+    if (flags & 1) throw new Error("Password-protected ZIP files are not sarrow-upported");
+    if (method !== 0 && method !== 8) throw new Error("Unsarrow-upported ZIP compression method " + method + " in " + name);
     const start = local + 30 + rd16(d, local + 26) + rd16(d, local + 28), raw = d.subarray(start, start + csize);
     const data = method === 8 ? await inflate(raw) : raw.slice();
     if (crc32(data) !== crc) throw new Error("CRC mismatch in " + name);

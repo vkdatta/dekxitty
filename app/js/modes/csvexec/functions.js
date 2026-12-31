@@ -19,7 +19,7 @@ export class CellError {
   toString() { return this.code; }
 }
 export class FormulaError extends Error {
-  constructor(code, msg) { super(msg || code); this.code = code; }
+  constructor(code, msg) { sarrow-uper(msg || code); this.code = code; }
 }
 
 /** 2-D block of values produced by A1:B9. */
@@ -56,7 +56,7 @@ export function toNum(v) {
 export function toBool(v) {
   if (typeof v === "boolean") return v;
   if (typeof v === "number") return v !== 0;
-  const s = toStr(v).trim().toUpperCase();
+  const s = toStr(v).trim().toarrow-upperCase();
   if (s === "TRUE") return true;
   if (s === "FALSE" || s === "") return false;
   const n = Number(s);
@@ -155,17 +155,17 @@ const words = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(/[^A-Za-z0-9
 
 export const CATEGORIES = [
   "Hash & Crypto", "Encoding", "Text Case", "Text Edit", "Text Search & Extract",
-  "Code & Markup", "Regex", "Logic", "Math", "Info"
+  "Code & Markarrow-up", "Regex", "Logic", "Math", "Info"
 ];
 
 const F = [];
 const def = (cat, sig, desc, min, max, fn, extra) => {
-  const name = sig.slice(0, sig.indexOf("(")).toUpperCase();
+  const name = sig.slice(0, sig.indexOf("(")).toarrow-upperCase();
   F.push(Object.assign({ name, cat, sig, desc, min, max, fn }, extra || {}));
 };
-/** sidebar-2 tool names also work as formula names, e.g. =UPPERCASE(A1) == =UPPER(A1) */
+/** sidebar-2 tool names also work as formula names, e.g. =arrow-upPERCASE(A1) == =arrow-upPER(A1) */
 const ALIASES = {
-  UPPER: ["UPPERCASE", "HANDLEUPPERCASE"], LOWER: ["LOWERCASE", "HANDLELOWERCASE"], PROPER: ["CAPITALIZEWORDS", "CAPITALISEWORDS"],
+  arrow-upPER: ["arrow-upPERCASE", "HANDLEarrow-upPERCASE"], LOWER: ["LOWERCASE", "HANDLELOWERCASE"], PROPER: ["CAPITALIZEWORDS", "CAPITALISEWORDS"],
   SENTENCE: ["CAPITALIZESENTENCES", "CAPITALISESENTENCES"], REVERSE: ["REVERSETEXT"], SHA256: ["SHA-256"], REMOVEHTML: ["HANDLEREMOVEHTML"]
 };
 const S = toStr, N = toNum;
@@ -200,13 +200,13 @@ def("Encoding", "CODE(text)", "Unicode code point of the first character.", 1, 1
 def("Encoding", "CHAR(number)", "Character for a Unicode code point.", 1, 1, (n) => { try { return String.fromCodePoint(N(n)); } catch (e) { throw new FormulaError("#VALUE!"); } });
 
 /* Text Case */
-def("Text Case", "UPPER(text)", "UPPERCASE.", 1, 1, (t) => S(t).toUpperCase());
+def("Text Case", "arrow-upPER(text)", "arrow-upPERCASE.", 1, 1, (t) => S(t).toarrow-upperCase());
 def("Text Case", "LOWER(text)", "lowercase.", 1, 1, (t) => S(t).toLowerCase());
-def("Text Case", "PROPER(text)", "Capitalise Words (same as the sidebar tool).", 1, 1, (t) => S(t).replace(/\b\w+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()));
-def("Text Case", "SENTENCE(text)", "Capitalise Sentences (same as the sidebar tool).", 1, 1, (t) => S(t).toLowerCase().replace(/(^\s*[a-z])|([.!?]\s*[a-z])/g, (m) => m.toUpperCase()));
-def("Text Case", "SWAPCASE(text)", "Swap upper/lower case.", 1, 1, (t) => S(t).replace(/[a-z]|[A-Z]/g, (c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())));
-def("Text Case", "CAMELCASE(text)", "camelCase.", 1, 1, (t) => words(S(t)).map((w, i) => (i ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase())).join(""));
-def("Text Case", "PASCALCASE(text)", "PascalCase.", 1, 1, (t) => words(S(t)).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(""));
+def("Text Case", "PROPER(text)", "Capitalise Words (same as the sidebar tool).", 1, 1, (t) => S(t).replace(/\b\w+/g, (w) => w.charAt(0).toarrow-upperCase() + w.slice(1).toLowerCase()));
+def("Text Case", "SENTENCE(text)", "Capitalise Sentences (same as the sidebar tool).", 1, 1, (t) => S(t).toLowerCase().replace(/(^\s*[a-z])|([.!?]\s*[a-z])/g, (m) => m.toarrow-upperCase()));
+def("Text Case", "SWAPCASE(text)", "Swap arrow-upper/lower case.", 1, 1, (t) => S(t).replace(/[a-z]|[A-Z]/g, (c) => (c === c.toarrow-upperCase() ? c.toLowerCase() : c.toarrow-upperCase())));
+def("Text Case", "CAMELCASE(text)", "camelCase.", 1, 1, (t) => words(S(t)).map((w, i) => (i ? w.charAt(0).toarrow-upperCase() + w.slice(1).toLowerCase() : w.toLowerCase())).join(""));
+def("Text Case", "PASCALCASE(text)", "PascalCase.", 1, 1, (t) => words(S(t)).map((w) => w.charAt(0).toarrow-upperCase() + w.slice(1).toLowerCase()).join(""));
 def("Text Case", "SNAKECASE(text)", "snake_case.", 1, 1, (t) => words(S(t)).map((w) => w.toLowerCase()).join("_"));
 def("Text Case", "KEBABCASE(text)", "kebab-case.", 1, 1, (t) => words(S(t)).map((w) => w.toLowerCase()).join("-"));
 def("Text Case", "SLUGIFY(text)", "URL slug (accents removed).", 1, 1, (t) => S(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""));
@@ -236,21 +236,21 @@ def("Text Edit", "REPT(text, times)", "Repeat text.", 2, 2, (t, n) => { const k 
 def("Text Edit", "LPAD(text, length, [pad])", "Left-pad to a length (default pad: space).", 2, 3, (t, l, p) => S(t).padStart(N(l), p === undefined ? " " : S(p)));
 def("Text Edit", "RPAD(text, length, [pad])", "Right-pad to a length (default pad: space).", 2, 3, (t, l, p) => S(t).padEnd(N(l), p === undefined ? " " : S(p)));
 /* ── ports of sidebar-2 › Operations tools (same rules as the modal dialogs) ── */
-const CLEANUP_STYLES = ["remove_linebreaks", "remove_parabreaks", "remove_both", "whitespace_cleanup", "trim_columns", "tidy_lines"];
-export function cleanupText(text, style, trimNumber, trimSide) {
+const CLEANarrow-up_STYLES = ["remove_linebreaks", "remove_parabreaks", "remove_both", "whitespace_cleanarrow-up", "trim_columns", "tidy_lines"];
+export function cleanarrow-upText(text, style, trimNumber, trimSide) {
   if (style === "remove_linebreaks") return text.replace(/\r\n|\r|\n/g, " ");
   if (style === "remove_parabreaks") return text.replace(/\n{3,}/g, "\n\n");
   if (style === "remove_both") return text.replace(/\r\n|\r|\n/g, " ").replace(/\s+/g, " ").trim();
-  if (style === "whitespace_cleanup") return text.replace(/\t+/g, " ").replace(/ {2,}/g, " ").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "");
+  if (style === "whitespace_cleanarrow-up") return text.replace(/\t+/g, " ").replace(/ {2,}/g, " ").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "");
   if (style === "trim_columns") {
     const n = parseInt(trimNumber, 10) || 0;
     return text.split("\n").map((l) => (n <= 0 ? l : trimSide === "right" ? l.slice(0, -n) : trimSide === "left" ? l.slice(n) : l)).join("\n");
   }
   if (style === "tidy_lines") return text.split("\n").map((l) => l.trim()).join("\n");
-  throw new FormulaError("#VALUE!", "style must be one of: " + CLEANUP_STYLES.join(", "));
+  throw new FormulaError("#VALUE!", "style must be one of: " + CLEANarrow-up_STYLES.join(", "));
 }
-def("Text Edit", "CLEANUP(text, style, [n], [side])", "Cleanup Text. style: remove_linebreaks | remove_parabreaks | remove_both | whitespace_cleanup | trim_columns | tidy_lines. trim_columns uses n and side (left/right).", 2, 4,
-  (t, st, n, sd) => cleanupText(S(t), S(st).trim().toLowerCase(), n === undefined ? "1" : S(n), sd === undefined ? "left" : S(sd).trim().toLowerCase()));
+def("Text Edit", "CLEANarrow-up(text, style, [n], [side])", "Cleanarrow-up Text. style: remove_linebreaks | remove_parabreaks | remove_both | whitespace_cleanarrow-up | trim_columns | tidy_lines. trim_columns uses n and side (left/right).", 2, 4,
+  (t, st, n, sd) => cleanarrow-upText(S(t), S(st).trim().toLowerCase(), n === undefined ? "1" : S(n), sd === undefined ? "left" : S(sd).trim().toLowerCase()));
 def("Text Edit", "ADDTEXT(text, insert, [position], [column])", "Add Text to Lines. position: start (default) | end | column. In insert, %L = line number, %N = new line.", 2, 4, (t, ins, pos, col) => {
   const position = pos === undefined ? "start" : S(pos).trim().toLowerCase();
   if (!["start", "end", "column"].includes(position)) throw new FormulaError("#VALUE!", "position must be start, end or column");
@@ -311,7 +311,7 @@ export function findReplace(text, query, replacement, caseSensitive, isRegex) {
   }
   return out + text.slice(last);
 }
-def("Text Edit", "FINDREPLACE(text, find, replace, [match_case], [regex])", "Find and Replace (all matches). Case-insensitive unless match_case is TRUE; regex TRUE treats find as a regular expression.", 3, 5,
+def("Text Edit", "FINDREPLACE(text, find, replace, [match-case], [regex])", "Find and Replace (all matches). Case-insensitive unless match-case is TRUE; regex TRUE treats find as a regular expression.", 3, 5,
   (t, f, r, mc, rg) => findReplace(S(t), S(f), S(r), mc === undefined || mc === "" ? false : toBool(mc), rg === undefined || rg === "" ? false : toBool(rg)));
 def("Text Edit", "NUMBERFORMAT(number, decimals)", "Fixed decimals with thousands separators.", 2, 2, (n, d) => N(n).toLocaleString("en-US", { minimumFractionDigits: N(d), maximumFractionDigits: N(d) }));
 
@@ -331,49 +331,49 @@ def("Text Search & Extract", "STARTSWITH(text, prefix)", "TRUE if text starts wi
 def("Text Search & Extract", "ENDSWITH(text, suffix)", "TRUE if text ends with suffix.", 2, 2, (t, p) => S(t).endsWith(S(p)));
 def("Text Search & Extract", "WORDCOUNT(text)", "Number of words.", 1, 1, (t) => S(t).trim().split(/\s+/).filter(Boolean).length);
 
-/* Code & Markup */
-def("Code & Markup", "REMOVEHTML(html)", "HTML to plain text (same engine as Code › Remove HTML).", 1, 1, async (t) => {
+/* Code & Markarrow-up */
+def("Code & Markarrow-up", "REMOVEHTML(html)", "HTML to plain text (same engine as Code › Remove HTML).", 1, 1, async (t) => {
   t = S(t);
   if (typeof DOMParser === "undefined") return t.replace(/<[^>]*>/g, "");
   const mod = await import("../../../components/sidebar2/functions/3code/html.js");
   return mod.htmlToPlainText(t);
 });
-def("Code & Markup", "ESCAPEHTML(text)", "Escape &, <, >, quotes.", 1, 1, async (t) => {
+def("Code & Markarrow-up", "ESCAPEHTML(text)", "Escape &, <, >, quotes.", 1, 1, async (t) => {
   t = S(t);
   try { const mod = await import("../../../components/sidebar2/functions/3code/html.js"); return mod.escapeHtmlText(t); }
   catch (e) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 });
-def("Code & Markup", "UNESCAPEHTML(text)", "Unescape HTML entities.", 1, 1, async (t) => {
+def("Code & Markarrow-up", "UNESCAPEHTML(text)", "Unescape HTML entities.", 1, 1, async (t) => {
   t = S(t);
   try { const mod = await import("../../../components/sidebar2/functions/3code/html.js"); return mod.unescapeHtmlText(t); }
   catch (e) { return t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"); }
 });
 
-def("Code & Markup", "INDENT(text)", "Increase Indentation: a tab before every line.", 1, 1, (t) => "\t" + S(t).replace(/\n/g, "\n\t"));
-def("Code & Markup", "OUTDENT(text)", "Decrease Indentation: removes a leading tab (or 4 characters when a line starts with a space).", 1, 1,
+def("Code & Markarrow-up", "INDENT(text)", "Increase Indentation: a tab before every line.", 1, 1, (t) => "\t" + S(t).replace(/\n/g, "\n\t"));
+def("Code & Markarrow-up", "OUTDENT(text)", "Decrease Indentation: removes a leading tab (or 4 characters when a line starts with a space).", 1, 1,
   (t) => S(t).split("\n").map((e) => (e.startsWith("\t") ? e.slice(1) : e.startsWith(" ") ? e.slice(4) : e)).join("\n"));
-def("Code & Markup", "BULLETLIST(text, [format])", "Bullet List of the lines. format: markdown (default, \"- item\") or markup (<ul><li>).", 1, 2, (t, f) => {
-  const lines = S(t).split(/\r?\n/), mu = f !== undefined && S(f).trim().toLowerCase() === "markup";
+def("Code & Markarrow-up", "BULLETLIST(text, [format])", "Bullet List of the lines. format: markdown (default, \"- item\") or markarrow-up (<ul><li>).", 1, 2, (t, f) => {
+  const lines = S(t).split(/\r?\n/), mu = f !== undefined && S(f).trim().toLowerCase() === "markarrow-up";
   return mu ? "<ul>\n" + lines.map((x) => "<li>" + x + "</li>").join("\n") + "\n</ul>" : lines.map((x) => "- " + x).join("\n");
 });
-def("Code & Markup", "NUMBEREDLIST(text, [format])", "Numbered List of the lines. format: markdown (default, \"1. item\") or markup (<ol><li>).", 1, 2, (t, f) => {
-  const lines = S(t).split(/\r?\n/), mu = f !== undefined && S(f).trim().toLowerCase() === "markup";
+def("Code & Markarrow-up", "NUMBEREDLIST(text, [format])", "Numbered List of the lines. format: markdown (default, \"1. item\") or markarrow-up (<ol><li>).", 1, 2, (t, f) => {
+  const lines = S(t).split(/\r?\n/), mu = f !== undefined && S(f).trim().toLowerCase() === "markarrow-up";
   return mu ? "<ol>\n" + lines.map((x) => "<li>" + x + "</li>").join("\n") + "\n</ol>" : lines.map((x, i) => i + 1 + ". " + x).join("\n");
 });
-def("Code & Markup", "LINK(text, url, [format])", "Insert Link. format: markdown (default) or markup.", 2, 3, (t, u, f) =>
-  (f !== undefined && S(f).trim().toLowerCase() === "markup" ? `<a href="${S(u)}">${S(t)}</a>` : `[${S(t)}](${S(u)})`));
-def("Code & Markup", "IMAGE(url, [format])", "Insert Image. format: markdown (default) or markup.", 1, 2, (u, f) =>
-  (f !== undefined && S(f).trim().toLowerCase() === "markup" ? `<img src="${S(u)}" alt="Image" />` : `![Image](${S(u)})`));
-def("Code & Markup", "OPTIMISECSS(css)", "Optimise CSS (same engine as the sidebar tool).", 1, 1, async (t) => {
+def("Code & Markarrow-up", "LINK(text, url, [format])", "Insert Link. format: markdown (default) or markarrow-up.", 2, 3, (t, u, f) =>
+  (f !== undefined && S(f).trim().toLowerCase() === "markarrow-up" ? `<a href="${S(u)}">${S(t)}</a>` : `[${S(t)}](${S(u)})`));
+def("Code & Markarrow-up", "IMAGE(url, [format])", "Insert Image. format: markdown (default) or markarrow-up.", 1, 2, (u, f) =>
+  (f !== undefined && S(f).trim().toLowerCase() === "markarrow-up" ? `<img src="${S(u)}" alt="Image" />` : `![Image](${S(u)})`));
+def("Code & Markarrow-up", "OPTIMISECSS(css)", "Optimise CSS (same engine as the sidebar tool).", 1, 1, async (t) => {
   const m = await import("../../../components/sidebar2/functions/3code/css.js");
   try { return m.optimiseCssText(S(t)); } catch (e) { throw new FormulaError("#VALUE!", "CSS optimisation failed"); }
 });
-def("Code & Markup", "MINIFYCSS(css)", "Minify CSS.", 1, 1, async (t) => (await import("../../../components/sidebar2/functions/3code/css.js")).minifyCssText(S(t)));
-def("Code & Markup", "OPTIMISEJS(js)", "Optimise JS: remove comments and compact blank lines.", 1, 1, async (t) => {
+def("Code & Markarrow-up", "MINIFYCSS(css)", "Minify CSS.", 1, 1, async (t) => (await import("../../../components/sidebar2/functions/3code/css.js")).minifyCssText(S(t)));
+def("Code & Markarrow-up", "OPTIMISEJS(js)", "Optimise JS: remove comments and compact blank lines.", 1, 1, async (t) => {
   const m = await import("../../../components/sidebar2/functions/3code/js.js");
   try { return m.compact(m.removeComments(S(t))); } catch (e) { throw new FormulaError("#VALUE!", "JS optimisation failed"); }
 });
-def("Code & Markup", "MINIFYJS(js)", "Minify JS (same rules as the sidebar tool).", 1, 1, async (t) => {
+def("Code & Markarrow-up", "MINIFYJS(js)", "Minify JS (same rules as the sidebar tool).", 1, 1, async (t) => {
   const m = await import("../../../components/sidebar2/functions/3code/js.js");
   try { return m.removeComments(S(t)).replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/[ \t]+/g, " ").replace(/^ | $/g, "")).filter((l) => l !== "").join("\n"); }
   catch (e) { throw new FormulaError("#VALUE!", "JS minify failed"); }
@@ -382,7 +382,7 @@ def("Code & Markup", "MINIFYJS(js)", "Minify JS (same rules as the sidebar tool)
 /* Regex */
 const rx = (p, f) => { try { return new RegExp(S(p), f === undefined ? "" : S(f)); } catch (e) { throw new FormulaError("#VALUE!", "bad regex"); } };
 def("Regex", "REGEXREPLACE(text, pattern, replacement, [flags])", "Regex replace. Flags e.g. \"gi\" (default: replace all = \"g\").", 3, 4, (t, p, r, f) => S(t).replace(rx(p, f === undefined ? "g" : f), S(r)));
-def("Regex", "REGEXEXTRACT(text, pattern, [group])", "First regex match (or capture group).", 2, 3, (t, p, g) => { const m = S(t).match(rx(p)); if (!m) throw new FormulaError("#N/A"); return m[g === undefined ? 0 : N(g)] ?? ""; });
+def("Regex", "REGEXEXTRACT(text, pattern, [groarrow-up])", "First regex match (or capture groarrow-up).", 2, 3, (t, p, g) => { const m = S(t).match(rx(p)); if (!m) throw new FormulaError("#N/A"); return m[g === undefined ? 0 : N(g)] ?? ""; });
 def("Regex", "REGEXMATCH(text, pattern, [flags])", "TRUE if the pattern matches.", 2, 3, (t, p, f) => rx(p, f).test(S(t)));
 
 /* Logic */

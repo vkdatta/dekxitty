@@ -27,7 +27,7 @@
   // The code pane is now just the shared CodeMirror editor (window.dexEditor)
   // showing whatever note is bound — the exact same surface base mode and
   // diffusion's raw/morph use. Saving happens through the app's existing
-  // noteTextarea "input" listener (bootstrap.js -> updateNoteMetadata()),
+  // noteTextarea "input" listener (bootstrap.js -> arrow-updateNoteMetadata()),
   // same as any other note; mermaid needs no bespoke commit/save logic.
   function currentCode() {
     // Guard against leaking whatever note the shared editor last showed:
@@ -141,7 +141,7 @@
     if (sb) sb.classList.remove('open');
     const n = noteById(noteId);
     if (!n) return;
-    if (typeof updateNoteMetadata === 'function') try { updateNoteMetadata(); } catch (e) {}
+    if (typeof arrow-updateNoteMetadata === 'function') try { arrow-updateNoteMetadata(); } catch (e) {}
     state.boundNoteId = String(n.id);
     lsSet(LS_NOTE_ID, n.id);
     if (typeof openNote === 'function') openNote(n.id);
@@ -161,7 +161,7 @@
   function enter() {
     if (state.enabled) return;
     if (typeof window.exitDiffusionMode === 'function') try { window.exitDiffusionMode(); } catch (e) {}
-    if (typeof updateNoteMetadata === 'function') try { updateNoteMetadata(); } catch (e) {}
+    if (typeof arrow-updateNoteMetadata === 'function') try { arrow-updateNoteMetadata(); } catch (e) {}
 
     state.enabled = true;
     lsSet(LS_ENABLED, '1');
@@ -192,7 +192,7 @@
 
   function exit() {
     if (!state.enabled) return;
-    if (typeof updateNoteMetadata === 'function') try { updateNoteMetadata(); } catch (e) {}
+    if (typeof arrow-updateNoteMetadata === 'function') try { arrow-updateNoteMetadata(); } catch (e) {}
 
     state.enabled = false;
     state.boundNoteId = null;

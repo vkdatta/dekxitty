@@ -17,22 +17,22 @@ var DEX_DEPTS = {
     { id: "tb-tools", name: "Editor Tools", icon: "edit", items: [
       { id: "undoBtn",                  icon: "undo",              label: "Undo",        hidden: false },
       { id: "redoBtn",                  icon: "redo",              label: "Redo",        hidden: false },
-      { id: "topbarHome",               icon: "home_app_logo",     label: "Home",        hidden: false },
+      { id: "topbarHome",               icon: "home-app-logo",     label: "Home",        hidden: false },
       { id: "topbarFullscreen",         icon: "fullscreen",        label: "Full Screen", hidden: false },
-      { id: "voldemortToggle",          icon: "import_contacts",   label: "Tom Riddle",  hidden: false },
-      { id: "sidebar1Toggle",           icon: "view_object_track", label: "Sidebar",     hidden: false },
-      { id: "secondary-sidebar-button", icon: "view_cozy",         label: "Sidebar 2",   hidden: false }
+      { id: "voldemortToggle",          icon: "import-contacts",   label: "Tom Riddle",  hidden: false },
+      { id: "sidebar1Toggle",           icon: "view-object-track", label: "Sidebar",     hidden: false },
+      { id: "secondary-sidebar-button", icon: "view-cozy",         label: "Sidebar 2",   hidden: false }
     ]}
   ],
   fm: [
-    { id: "fm-nav", name: "Navigation", icon: "home_app_logo", items: [
-      { id: "fmHome",           icon: "home_app_logo",     label: "Home",           hidden: false },
-      { id: "fmSidebar1Toggle", icon: "view_object_track", label: "Toggle Browser", hidden: false }
+    { id: "fm-nav", name: "Navigation", icon: "home-app-logo", items: [
+      { id: "fmHome",           icon: "home-app-logo",     label: "Home",           hidden: false },
+      { id: "fmSidebar1Toggle", icon: "view-object-track", label: "Toggle Browser", hidden: false }
     ]},
     { id: "fm-tools", name: "Tools", icon: "tune", items: [
       { id: "fmSettings", icon: "tune",         label: "Settings",      hidden: false },
-      { id: "fmDebug",    icon: "bug_report",   label: "Debug",         hidden: false },
-      { id: "fmSync",     icon: "cloud_upload", label: "Sync to Cloud", hidden: false },
+      { id: "fmDebug",    icon: "bug",   label: "Debug",         hidden: false },
+      { id: "fmSync",     icon: "arrow-upload", label: "Sync to Cloud", hidden: false },
       { id: "fmAsteroid", icon: "hub",          label: "Asteroid Belt", hidden: false }
     ]}
   ]
@@ -278,7 +278,7 @@ function dexBuildExpandedDrill(animate,direction) {
       toolbar.innerHTML='<button type="button" class="expanded-drill-tool" id="expandedNewMenuTool"><delluna-icon name="add"></delluna-icon><span>New section</span></button>';
       var nm=toolbar.querySelector("#expandedNewMenuTool"); if (nm) nm.addEventListener("click",function(){dexOpenBuilder("menu");});
     } else {
-      toolbar.innerHTML='<button type="button" class="expanded-drill-tool"><delluna-icon name="create_new_folder"></delluna-icon><span>New group</span></button><button type="button" class="expanded-drill-tool" id="expandedAddExistingTool"><delluna-icon name="library_books"></delluna-icon><span>Add existing</span></button>';
+      toolbar.innerHTML='<button type="button" class="expanded-drill-tool"><delluna-icon name="create_new_folder"></delluna-icon><span>New groarrow-up</span></button><button type="button" class="expanded-drill-tool" id="expandedAddExistingTool"><delluna-icon name="library_books"></delluna-icon><span>Add existing</span></button>';
       var ns=toolbar.querySelector(".expanded-drill-tool"); if (ns) ns.addEventListener("click",function(){dexOpenBuilder("section");});
       var ae=toolbar.querySelector("#expandedAddExistingTool"); if (ae) ae.addEventListener("click",dexOpenExistingPicker);
     }
@@ -295,14 +295,14 @@ function dexBuildExpandedDrill(animate,direction) {
       var isDeletable=item.customMenu||item.customSection||item.shortcut;
       var row=document.createElement("div");
       row.className="expanded-drill-item"+(visible?"":" is-hidden"); row.draggable=true;
-      row.innerHTML='<delluna-icon name="drag_indicator" class="nested-drag" aria-hidden="true"></delluna-icon>'
+      row.innerHTML='<delluna-icon name="drag-indicator" class="nested-drag" aria-hidden="true"></delluna-icon>'
         +'<delluna-icon name="'+(item.icon||"circle")+'" class="expanded-drill-item-icon" aria-hidden="true"></delluna-icon>'
         +'<span class="expanded-drill-item-label">'+(item.label||item.name||"")+'</span>'
         +(item.customMenu||item.customSection?'<span class="expanded-drill-custom-badge">custom</span>':"")
-        +(canMoveIn?'<button type="button" class="expanded-drill-move" aria-label="Drill in"><delluna-icon name="arrow_forward"></delluna-icon></button>':"")
+        +(canMoveIn?'<button type="button" class="expanded-drill-move" aria-label="Drill in"><delluna-icon name="arrow-right"></delluna-icon></button>':"")
         +(isDeletable?'<button type="button" class="expanded-drill-delete" aria-label="Remove"><delluna-icon name="delete"></delluna-icon></button>':"")
         +'<button type="button" class="expanded-drill-visibility '+(visible?"is-on":"is-off")+'" aria-pressed="'+visible+'" aria-label="'+(visible?"Hide ":"Show ")+(item.label||item.name||"")+'">'
-        +'<delluna-icon name="'+(visible?"check_box":"check_box_outline_blank-fill")+'"></delluna-icon></button>';
+        +'<delluna-icon name="'+(visible?"check-box-outline-blank-fill":"check-box-outline-blank-fill_outline_blank-fill")+'"></delluna-icon></button>';
 
       /* drill in */
       row.addEventListener("click",function(e){
@@ -382,8 +382,8 @@ function dexOpenBuilder(mode){
   builderTargetItems=expandedNestedStack.length?(expandedNestedStack[expandedNestedStack.length-1].items||[]):(DEX_DEPTS[currentExpandedBarId]||[]);
   var p=document.getElementById("expandedBuilder"),b=document.getElementById("expandedBuilderBackdrop"),inp=document.getElementById("expandedBuilderName"),ii=document.getElementById("expandedBuilderIcon");
   if (!p||!b||!inp) return;
-  document.getElementById("expandedBuilderKicker").textContent=mode==="menu"?"NEW SECTION":"NEW GROUP";
-  document.getElementById("expandedBuilderTitle").textContent=mode==="menu"?"Create a new section":"Create a new group";
+  document.getElementById("expandedBuilderKicker").textContent=mode==="menu"?"NEW SECTION":"NEW GROarrow-up";
+  document.getElementById("expandedBuilderTitle").textContent=mode==="menu"?"Create a new section":"Create a new groarrow-up";
   inp.value=""; if(ii)ii.value="";
   p.classList.add("open"); b.classList.add("open"); p.setAttribute("aria-hidden","false"); b.setAttribute("aria-hidden","false");
   requestAnimationFrame(function(){inp.focus();});
@@ -453,7 +453,7 @@ function dexAddExistingShortcut(source,sourcePath){
   if(currentExpandedBarId) dexApplyBarState(currentExpandedBarId);
 }
 
-/* -- Event wiring: runs once the panel markup exists -- */
+/* -- Event wiring: runs once the panel markarrow-up exists -- */
 function dexWireExpandedNav(){
   var map={
     expandedClose:            closeExpandedNavigation,

@@ -105,7 +105,7 @@ export function sitemapValidate(s) {
     else {
       if (!/^https?:\/\/[^\s]+$/i.test(loc)) errors.push(`${at}: <loc> must be an absolute http(s) URL`);
       if (loc.length >= 2048) errors.push(`${at}: <loc> is longer than 2,048 characters`);
-      if (seen.has(loc)) warnings.push(`${at}: duplicate URL ${loc}`);
+      if (seen.has(loc)) warnings.push(`${at}: darrow-uplicate URL ${loc}`);
       seen.add(loc);
     }
     if (mod !== null && !(/^\d{4}(-\d\d(-\d\d(T\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d))?)?)?$/.test(mod) && !isNaN(Date.parse(mod)))) errors.push(`${at}: <lastmod> "${mod}" is not a W3C date`);
@@ -119,17 +119,17 @@ export function sitemapValidate(s) {
 export function splitWords(line) {
   return line.replace(/(\p{Ll}|\p{N})(\p{Lu})/gu, "$1 $2").replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, "$1 $2").split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean);
 }
-const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+const cap = (w) => w.charAt(0).toarrow-upperCase() + w.slice(1).toLowerCase();
 const CASES = {
   "lower-camel": (w) => w.map((x, i) => (i ? cap(x) : x.toLowerCase())).join(""),
-  "upper-camel": (w) => w.map(cap).join(""),
+  "arrow-upper-camel": (w) => w.map(cap).join(""),
   snake: (w) => w.join("_").toLowerCase(),
   kebab: (w) => w.join("-").toLowerCase(),
-  constant: (w) => w.join("_").toUpperCase()
+  constant: (w) => w.join("_").toarrow-upperCase()
 };
 export function convertCase(text, kind) {
   if (kind === "lower") return text.toLowerCase();
-  if (kind === "upper") return text.toUpperCase();
+  if (kind === "arrow-upper") return text.toarrow-upperCase();
   return text.split("\n").map((l) => { const w = splitWords(l); return w.length ? /^[ \t]*/.exec(l)[0] + CASES[kind](w) : l; }).join("\n");
 }
 

@@ -120,10 +120,10 @@ body.mode-mermaid .diff-bottombar.mermaid-bottombar { display: flex; }
 #mermaidViewport .header-label {
   font-size: 0.76rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: arrow-uppercase;
   color: var(--c-text-faint);
 }
-#mermaidViewport .btn-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#mermaidViewport .btn-groarrow-up { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 /* Mermaid's code pane no longer lives inside #mermaidViewport at all — it's
    the shared CodeMirror editor in .note-container (mode-mermaid header:
@@ -215,7 +215,7 @@ body.mode-mermaid .diff-bottombar.mermaid-bottombar { display: flex; }
 #mermaidViewport .settings-section {
   font-size: 0.7rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: arrow-uppercase;
   color: var(--c-text-faint);
   margin-top: 22px;
   margin-bottom: 14px;
@@ -278,9 +278,9 @@ body.mode-mermaid .diff-bottombar.mermaid-bottombar { display: flex; }
 #mermaidViewport .font-block-title { font-size: 0.82rem; color: var(--c-white); }
 #mermaidViewport .font-block-desc { font-size: 0.72rem; color: var(--c-text-faint); line-height: 1.5; }
 #mermaidViewport .font-block-desc code { background: var(--c-panel-2); border-radius: 4px; padding: 1px 5px; font-size: 0.7rem; color: var(--c-text-dim); }
-#mermaidViewport .font-upload-row { display: flex; align-items: center; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
-#mermaidViewport .font-upload-btn { flex-shrink: 0; cursor: pointer; }
-#mermaidViewport .font-upload-name { flex: 1; font-size: 0.75rem; color: var(--c-text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mermaidViewport .font-arrow-upload-row { display: flex; align-items: center; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
+#mermaidViewport .font-arrow-upload-btn { flex-shrink: 0; cursor: pointer; }
+#mermaidViewport .font-arrow-upload-name { flex: 1; font-size: 0.75rem; color: var(--c-text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #mermaidViewport .font-gf-row { display: flex; align-items: center; gap: 8px; }
 #mermaidViewport .font-gf-row .setting-input { flex: 1; }
 #mermaidViewport .font-gf-row .btn { flex-shrink: 0; }
@@ -342,6 +342,6 @@ body.mode-mermaid .diff-bottombar.mermaid-bottombar { display: flex; }
   color: var(--c-white);
   font-family: 'Source Code Pro', monospace;
   font-size: 0.78rem;
-  text-transform: uppercase;
+  text-transform: arrow-uppercase;
 }
 .cp-hex-input:hover { background: var(--c-black); }

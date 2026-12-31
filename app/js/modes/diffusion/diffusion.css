@@ -155,7 +155,7 @@ body.diff-fullscreen .diff-lines-container {
 .diff-pane-header .header-label {
   font-size: 0.76rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: arrow-uppercase;
   color: var(--c-text-faint);
   flex-shrink: 0;
 }

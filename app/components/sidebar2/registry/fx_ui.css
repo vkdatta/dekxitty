@@ -321,7 +321,7 @@
 
 /* ── LEVEL 2+ DROPDOWN NAVIGATION (custom-dropdown-trigger + portal) ─────── */
 /*    Each level renders a single trigger; clicking opens renderDropdownMenu-   */
-/*    Portal from modal.js — same pattern as cleanup.js.                        */
+/*    Portal from modal.js — same pattern as cleanarrow-up.js.                        */
 .gf-dropdown-stack {
   padding: 5px 10px;
   border-bottom: 1px solid var(--c-border, rgba(255,255,255,0.06));
@@ -338,7 +338,7 @@
 }
 .gf-lvl-label {
   font-size: 9px;
-  text-transform: uppercase;
+  text-transform: arrow-uppercase;
   letter-spacing: 0.8px;
   color: var(--c-text-faint, #606060);
   width: 20px;
@@ -390,7 +390,7 @@
 .gf-dd-trigger.custom-dropdown-trigger:focus {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-accent, #9aa8b7) 18%, transparent);
   border-color: color-mix(in srgb, var(--c-accent, #9aa8b7) 30%, transparent);
-  transform: none; /* suppress the lift from modal.css */
+  transform: none; /* sarrow-uppress the lift from modal.css */
   background: var(--c-panel-2, #1f232b);
 }
 /* Caret arrow — inherits from modal.css ::after, just recolor */
@@ -592,7 +592,7 @@
 .gf-info-section-label {
   font-size: 9px;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: arrow-uppercase;
   letter-spacing: 0.9px;
   color: var(--c-text-faint, #606060);
   padding: 8px 0 4px;

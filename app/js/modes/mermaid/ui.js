@@ -135,12 +135,12 @@ function dragOn(el, onMove) {
         };
         handle(e);
         const move = ev => handle(ev);
-        const up = () => {
+        const arrow-up = () => {
             el.removeEventListener('pointermove', move);
-            el.removeEventListener('pointerup', up);
+            el.removeEventListener('pointerarrow-up', arrow-up);
         };
         el.addEventListener('pointermove', move);
-        el.addEventListener('pointerup', up);
+        el.addEventListener('pointerarrow-up', arrow-up);
     });
 }
 
@@ -154,7 +154,7 @@ function renderThumbs() {
 function commit(hex) {
     if (!pop.swatch) return;
     pop.swatch.value = hex;
-    pop.swatch.dispatchEvent(new Event('input', { bubbles: true }));
+    pop.swatch.dispatchevron-downent(new Event('input', { bubbles: true }));
     previewEl.style.backgroundColor = hex;
     if (document.activeElement !== hexFieldEl) hexFieldEl.value = hex;
 }
@@ -278,7 +278,7 @@ export function initColorPickers() {
             swatchBtn.id = cid;
             swatchBtn.className = swatchEl.className ? `${swatchEl.className} color-swatch-btn` : 'color-swatch-btn';
             swatchBtn.setAttribute('aria-label', key);
-            swatchBtn.setAttribute('aria-haspopup', 'true');
+            swatchBtn.setAttribute('aria-haspoparrow-up', 'true');
 
             let value = current;
             Object.defineProperty(swatchBtn, 'value', {
@@ -344,7 +344,7 @@ export function resyncColorSwatches() {
 
 export function initFontUI() {
     const fileInput    = $('font-file-input');
-    const uploadName   = $('font-upload-name');
+    const arrow-uploadName   = $('font-arrow-upload-name');
     const btnUseLocal  = $('btn-use-local-font');
     const gfUrlInput   = $('gf-url-input');
     const gfNameInput  = $('gf-name-input');
@@ -356,7 +356,7 @@ export function initFontUI() {
     fileInput.addEventListener('change', () => {
         const file = fileInput.files[0];
         if (!file) return;
-        uploadName.textContent = file.name;
+        arrow-uploadName.textContent = file.name;
         btnUseLocal.disabled = false;
         const ext = file.name.split('.').pop().toLowerCase();
         const mimeMap = { woff:'font/woff', woff2:'font/woff2', ttf:'font/ttf', otf:'font/otf' };

@@ -2,22 +2,22 @@
 // 'plasma' (the plurality of your earlier per-icon picks in the old
 // myvariation1.js bake); the icons below are the ones that picked something
 // else, so they're the only entries that need listing. Everything not named
-// here (copy, download, bolt, ... ) inherits 'plasma' from the default.
+// here (copy, download, lightning, ... ) inherits 'plasma' from the default.
 if (window.Delluna) {
   window.Delluna.configure({
     variant: 'plasma',
     icons: {
       folder: { variant: 'circuit' },
       file: { variant: 'circuit' },
-      plus: { variant: 'orbit' },
+      add: { variant: 'orbit' },
       select: { variant: 'orbit' },
       trash: { variant: 'orbit' },
       tick: { variant: 'orbit' },
       enter: { variant: 'orbit' },
-      up: { variant: 'orbit' },
+      arrow-up: { variant: 'orbit' },
       move: { variant: 'circuit' },
       paste: { variant: 'orbit' },
-      chev: { variant: 'orbit' },
+      chevron-down: { variant: 'orbit' },
       sort: { variant: 'circuit' },
       selectAll: { variant: 'circuit' },
       edit: { variant: 'circuit' },
@@ -28,31 +28,31 @@ if (window.Delluna) {
       // keyed by name, so this applies site-wide (file manager bar, expanded
       // navigation, sidebars ...), not just inside #topbar.
       x:                 { variant: 'og' },  // topbar close
-      home_app_logo:     { variant: 'og' },
+      home-app-logo:     { variant: 'og' },
       fullscreen:        { variant: 'og' },
-      import_contacts:   { variant: 'og' },  // Tom Riddle / voldemort toggle
-      view_object_track: { variant: 'og' },  // sidebar 1
-      view_cozy:         { variant: 'og' },  // sidebar 2
-      open_in_full:      { variant: 'og' },  // expanded navigation
+      import-contacts:   { variant: 'og' },  // Tom Riddle / voldemort toggle
+      view-object-track: { variant: 'og' },  // sidebar 1
+      view-cozy:         { variant: 'og' },  // sidebar 2
+      open-in-full:      { variant: 'og' },  // expanded navigation
       tune: { variant: 'og' },
-      bug_report: { variant: 'hud' },
+      bug: { variant: 'hud' },
       logout: { variant: 'orbit' },
       settings: { variant: 'circuit' },
       star: { variant: 'orbit' },
-      arrow_forward: { variant: 'orbit' },
+      arrow-right: { variant: 'orbit' },
       arrow_back: { variant: 'orbit' },
       arrow_left: { variant: 'orbit' },
       remove: { variant: 'orbit' },
       backspace: { variant: 'og' },
-      document_scanner: { variant: 'hud' },
-      description: { variant: 'hud' },
+      document-scanner: { variant: 'hud' },
+      scroll: { variant: 'hud' },
       table: { variant: 'circuit' },
       format_color_fill: { variant: 'hud' },
       text_fields: { variant: 'hud' },
-      uppercase: { variant: 'hud' },
+      arrow-uppercase: { variant: 'hud' },
       lowercase: { variant: 'hud' },
-      match_case: { variant: 'hud' },
-      text_up: { variant: 'hud' },
+      match-case: { variant: 'hud' },
+      text_arrow-up: { variant: 'hud' },
       fast_rewind: { variant: 'og' },
       align_horizontal_left: { variant: 'orbit' },
       format_align_left: { variant: 'orbit' },
@@ -68,15 +68,15 @@ if (window.Delluna) {
       format_list_numbered: { variant: 'orbit' },
       slab_serif: { variant: 'orbit' },
       switches: { variant: 'circuit' },
-      regular_expression: { variant: 'hud' },
+      regular-expression: { variant: 'hud' },
       key: { variant: 'circuit' },
       encrypted: { variant: 'circuit' },
       html: { variant: 'hud' },
       css: { variant: 'hud' },
       javascript: { variant: 'hud' },
       cleaning_services: { variant: 'circuit' },
-      swap_horiz: { variant: 'circuit' },
-      discover_tune: { variant: 'circuit' },
+      swap-horiz: { variant: 'circuit' },
+      discover-tune: { variant: 'circuit' },
       category: { variant: 'hud' },
       save: { variant: 'hud' },
       bookmark: { variant: 'orbit' },

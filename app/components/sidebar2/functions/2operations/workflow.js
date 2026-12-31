@@ -129,7 +129,7 @@ function readDoc(cm) {
 function writeDoc(cm, text) {
   if (cm) replaceWholeDoc(cm, text);
   else if (typeof noteTextarea !== "undefined" && noteTextarea) noteTextarea.value = text;
-  if (typeof updateNoteMetadata === "function") updateNoteMetadata();
+  if (typeof arrow-updateNoteMetadata === "function") arrow-updateNoteMetadata();
 }
 
 function setNoteExtension(ext) {
@@ -138,7 +138,7 @@ function setNoteExtension(ext) {
   const n = notes.find((x) => String(x.id) === String(currentNote.id));
   if (n) { n.extension = ext; n.lastEdited = new Date().toISOString(); }
   if (typeof populateNoteList === "function") populateNoteList();
-  if (typeof updateDocumentInfo === "function") updateDocumentInfo();
+  if (typeof arrow-updateDocumentInfo === "function") arrow-updateDocumentInfo();
 }
 
 // Runs every step on `text`. Returns { text, extension } or throws with the failing step named.
@@ -151,7 +151,7 @@ export async function runWorkflowOnText(workflow, text) {
     try {
       if (step.kind === "fn") {
         const err = validateParams(step.fn, step.params);
-        if (err) throw new Error(err + " — edit the workflow to set it up");
+        if (err) throw new Error(err + " — edit the workflow to set it arrow-up");
         const res = await AUTOMATIONS[step.fn].run(out, { ...defaultParams(step.fn), ...step.params });
         if (res && typeof res === "object") { out = res.text; if (res.extension) extension = res.extension; }
         else out = res;
@@ -305,7 +305,7 @@ function refreshVisibility(container, fnId) {
 function wireDropdownTrigger(trigger, opts, onChange) {
   trigger.addEventListener("click", (e) => {
     e.stopPropagation();
-    renderDropdownMenuPortal(trigger, opts, (selected) => {
+    renderDropdownMenarrow-uportal(trigger, opts, (selected) => {
       trigger.textContent = selected.label;
       trigger.dataset.value = selected.value;
       if (onChange) onChange(selected);
@@ -328,7 +328,7 @@ function replaceRowHtml(step) {
   return (
     '<div class="workflow-step-row" data-kind="replace">' +
       '<input type="text" class="modal-input workflow-step-find" placeholder="Text to find" value="' + attr(step.find) + '">' +
-      '<delluna-icon name="arrow_forward" class="workflow-step-arrow"></delluna-icon>' +
+      '<delluna-icon name="arrow-right" class="workflow-step-arrow"></delluna-icon>' +
       '<input type="text" class="modal-input workflow-step-replace" placeholder="Replace with" value="' + attr(step.replace) + '" data-skip-validation>' +
       '<button type="button" class="workflow-step-remove" title="Remove step"><delluna-icon name="x"></delluna-icon></button>' +
     "</div>"
@@ -339,7 +339,7 @@ function fnRowHtml(fnOptions, fnId) {
   const current = fnOptions.find((o) => o.value === fnId) || fnOptions[0];
   return (
     '<div class="workflow-step-row workflow-step-row-fn" data-kind="fn" data-fn="' + attr(current.value) + '">' +
-      '<delluna-icon name="bolt" class="workflow-step-kind-icon" title="Function step"></delluna-icon>' +
+      '<delluna-icon name="lightning" class="workflow-step-kind-icon" title="Function step"></delluna-icon>' +
       '<div class="custom-dropdown"><div class="custom-dropdown-trigger modal-input workflow-step-fn-select" data-value="' +
         attr(current.value) + '">' + escapeHtml(current.label) + "</div></div>" +
       '<button type="button" class="workflow-step-remove" title="Remove step"><delluna-icon name="x"></delluna-icon></button>' +
@@ -378,8 +378,8 @@ function openWorkflowEditor(existingNoteId) {
         '<label class="modal-label">Steps — performed in order, top to bottom, on the whole document</label>' +
         '<div id="workflowStepsList"></div>' +
         '<div class="workflow-add-row">' +
-          '<button type="button" id="workflowAddReplace" class="modal-btn workflow-add-btn"><delluna-icon name="plus"></delluna-icon>Find/replace step</button>' +
-          '<button type="button" id="workflowAddFn" class="modal-btn workflow-add-btn"><delluna-icon name="plus"></delluna-icon>Function step</button>' +
+          '<button type="button" id="workflowAddReplace" class="modal-btn workflow-add-btn"><delluna-icon name="add"></delluna-icon>Find/replace step</button>' +
+          '<button type="button" id="workflowAddFn" class="modal-btn workflow-add-btn"><delluna-icon name="add"></delluna-icon>Function step</button>' +
         "</div>" +
       "</div>",
     footer:

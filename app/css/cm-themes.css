@@ -643,7 +643,7 @@
   color: var(--cm-atom)
 }
 
-/* ---- Popups (completion hints, dialogs) ---- */
+/* ---- Poparrow-ups (completion hints, dialogs) ---- */
 .CodeMirror-hints,
 .CodeMirror-hints .CodeMirror-hint {
   background: color-mix(in srgb, var(--cm-fg) 8%, var(--c-black));

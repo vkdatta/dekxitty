@@ -36,7 +36,7 @@ const S3 = `Column A Column B Column C Column D
 77 warm bread and honey 23 orange kite in wind
 41 silver keys quiet harbor at dawn 8 seven green apples falling
 315 bright stars above lake 19 blue bicycles soft moss on stone`;
-const S5 = `| ID / Ref | Metric or Description | Details |
+const S5 = `| ID / Ref | Metric or scroll | Details |
 |---|---|---|
 | 042 | Average global rainfall | 1,200 millimeters per year |
 | 7,450 | Escalated priority queue | Status: Pending verification |
@@ -44,7 +44,7 @@ const S5 = `| ID / Ref | Metric or Description | Details |
 | 14.8 | High-density orbital sector | Sector alpha clearance required |
 | 512 | Memory allocation buffer | 32 gigabytes available |
 | Comprehensive review | 100 percent satisfaction rate | Final diagnostic passed |`;
-const S6 = `ID / RefMetric or DescriptionDetails
+const S6 = `ID / RefMetric or scrollDetails
 042Average global rainfall1,200 millimeters per year
 7,450Escalated priority queueStatus: Pending verification
 Quick-start guide99 steps to masteryVersion 2.0 release
@@ -95,7 +95,7 @@ ok("1 pipe table", () => { const r = run(S1); assert.equal(r.pattern, "pipe"); a
 ok("2 flattened words+numbers", () => { const r = run(S2); assert.equal(r.pattern, "runs"); assert.equal(shape(r), "11x4"); assert.deepEqual(r.rows[0], ["Column A","Column B","Column C","Column D"]); assert.deepEqual(r.rows[3], ["1,250","45","Silver moon light","86"]); assert.deepEqual(r.rows[4], ["Red car moves quickly","750","12","6,300"]); assert.deepEqual(r.rows[6], ["5","16","27","39"]); });
 ok("3 flattened long phrases", () => { const r = run(S3); assert.equal(r.pattern, "runs"); assert.deepEqual(r.rows[4], ["41","silver keys quiet harbor at dawn","8","seven green apples falling"]); assert.deepEqual(r.rows[1], ["58","purple lantern garden","12","green frogs jumping moonlit river stones"]); });
 ok("5 pipe 3 cols", () => { const r = run(S5); assert.equal(r.pattern, "pipe"); assert.equal(shape(r), "7x3"); });
-ok("6 glued (separators lost)", () => { const r = run(S6); assert.equal(r.pattern, "glued"); assert.deepEqual(r.rows[0], ["ID / Ref","Metric or Description","Details"]); assert.deepEqual(r.rows[1], ["042","Average global rainfall","1,200 millimeters per year"]); assert.deepEqual(r.rows[3], ["Quick-start guide","99 steps to mastery","Version 2.0 release"]); assert.deepEqual(r.rows[4], ["14.8","High-density orbital sector","Sector alpha clearance required"]); assert.deepEqual(r.rows[6], ["Comprehensive review","100 percent satisfaction rate","Final diagnostic passed"]); });
+ok("6 glued (separators lost)", () => { const r = run(S6); assert.equal(r.pattern, "glued"); assert.deepEqual(r.rows[0], ["ID / Ref","Metric or scroll","Details"]); assert.deepEqual(r.rows[1], ["042","Average global rainfall","1,200 millimeters per year"]); assert.deepEqual(r.rows[3], ["Quick-start guide","99 steps to mastery","Version 2.0 release"]); assert.deepEqual(r.rows[4], ["14.8","High-density orbital sector","Sector alpha clearance required"]); assert.deepEqual(r.rows[6], ["Comprehensive review","100 percent satisfaction rate","Final diagnostic passed"]); });
 ok("7 pipe with # column", () => { const r = run(S7); assert.equal(r.pattern, "pipe"); assert.equal(shape(r), "11x4"); assert.deepEqual(r.rows[7], ["7","12 angry badgers eating pancakes","Combo","5"]); });
 ok("8 one cell per line (4 cols)", () => { const r = run(S8); assert.equal(r.pattern, "vertical"); assert.equal(shape(r), "11x4"); assert.deepEqual(r.rows[2], ["2","Purple elephants dancing quietly","Words","4"]); assert.deepEqual(r.rows[10], ["10","Route 66 at sunset","Combo","4"]); });
 ok("9 pipe with em-dash empties", () => { const r = run(S9); assert.equal(r.pattern, "pipe"); assert.deepEqual(r.rows[1], ["87","","","",""]); assert.deepEqual(r.rows[3], ["15","Golden leaves falling slowly","42","Autumn scene","A7"]); });

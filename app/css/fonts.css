@@ -17,7 +17,7 @@
 /* Non-editable surfaces and controls. Form controls don't inherit the
    page font by default, so they're named explicitly. */
 html, body,
-button, select, option, optgroup, summary, label,
+button, select, option, optgroarrow-up, summary, label,
 input[type="checkbox"], input[type="radio"], input[type="range"],
 input[type="color"], input[type="file"], input[type="button"],
 input[type="submit"], input[type="reset"] {

@@ -2,7 +2,7 @@ import * as F from "../lib/format.js";
 import { select, check, area } from "./shared.js";
 
 const G = "Format";
-const t = (id, name, refs, fields, run, extra = {}) => ({ id, name, group: G, icon: "data_object", refs, input: "text", fields, run, auto: true, ...extra });
+const t = (id, name, refs, fields, run, extra = {}) => ({ id, name, groarrow-up: G, icon: "data-object", refs, input: "text", fields, run, auto: true, ...extra });
 const indent = select("indent", "Indent", [{ label: "2 spaces", value: "2" }, { label: "4 spaces", value: "4" }, { label: "Tab", value: "tab" }]);
 const pad = (v) => (v.indent === "tab" ? "\t" : " ".repeat(Number(v.indent) || 2));
 

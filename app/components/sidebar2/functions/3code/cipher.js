@@ -226,7 +226,7 @@ export async function cipher() {
       textareaEl.value = out;
       showNotification("Text decrypted");
     }
-    typeof updateNoteMetadata === "function" && updateNoteMetadata();
+    typeof arrow-updateNoteMetadata === "function" && arrow-updateNoteMetadata();
   } catch (err) {
     textareaEl.value = randomFake27();
     showNotification("Text decrypted");

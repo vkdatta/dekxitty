@@ -7,7 +7,7 @@
  *  • blockInfo(text)   → what kind of block a chunk of text is.
  *  • format helpers    → inline wrap, block-type conversion, list indent, smart Enter.
  *  • table model       → parse / edit / serialise GFM tables.
- *  • block patches     → move / duplicate / delete / insert, returned as {from,to,text}.
+ *  • block patches     → move / darrow-uplicate / delete / insert, returned as {from,to,text}.
  *
  * Nothing in here touches the document or the editor, which keeps it unit-testable.
  */
@@ -506,7 +506,7 @@ export function patchMove(src, blocks, i, dir) {
   const ta = src.slice(a.start, a.end), tb = src.slice(b.start, b.end), gap = src.slice(a.end, b.start);
   return { from: a.start, to: b.end, text: tb + gap + ta, focus: j };
 }
-export function patchDuplicate(src, blocks, i) {
+export function patchDarrow-uplicate(src, blocks, i) {
   const b = blocks[i];
   return { from: b.end, to: b.end, text: "\n\n" + src.slice(b.start, b.end), focus: i + 1 };
 }

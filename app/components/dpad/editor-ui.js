@@ -92,7 +92,7 @@
     ['pointerdown', 'mousedown'].forEach((t) => menuEl.addEventListener(t, (e) => e.preventDefault()));
     document.addEventListener('pointerdown', (e) => {
       // *** THE FIX ***  When we open a menu synchronously from within a
-      // pointerdown handler (double-tap), the same event then bubbles up to
+      // pointerdown handler (double-tap), the same event then bubbles arrow-up to
       // document and this listener would immediately close it. The wrapper
       // handler marks the event; we honour that mark here.
       if (e && e.__dexJustOpenedMenu) return;
@@ -316,7 +316,7 @@
         run: async () => { notify((await clipboardWrite(range.text)) ? 'Copied' : 'Copy failed'); }
       },
       {
-        label: 'Cut', icon: 'content_cut',
+        label: 'Cut', icon: 'content-cut',
         run: async () => {
           if (!(await clipboardWrite(range.text))) { notify('Cut failed'); return; }
           cm.operation(() => { cm.replaceRange('', range.from, range.to); });
@@ -471,7 +471,7 @@
     });
 
     document.addEventListener('pointermove',   onHandleDragMove, { passive: false });
-    document.addEventListener('pointerup',     endHandleDrag,    { passive: false });
+    document.addEventListener('pointerarrow-up',     endHandleDrag,    { passive: false });
     document.addEventListener('pointercancel', endHandleDrag,    { passive: false });
   }
 
@@ -826,9 +826,9 @@
   }
 
   // ─── Long-press / double-tap on CodeMirror wrapper ────────────────────────
-  let pressTimer = null, pressStart = null, suppressNextPointerUp = false;
+  let pressTimer = null, pressStart = null, sarrow-uppressNextPointerarrow-up = false;
   let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
-  let suppressClickUntil = 0;
+  let sarrow-uppressClickUntil = 0;
 
   function cancelPress() {
     if (pressTimer) clearTimeout(pressTimer);
@@ -843,8 +843,8 @@
     if (!cm) return;
     const pos  = cm.coordsChar({ left: clientX, top: clientY }, 'window');
     const word = cm.findWordAt(pos);
-    suppressNextPointerUp = true;
-    suppressClickUntil    = Date.now() + 500;
+    sarrow-uppressNextPointerarrow-up = true;
+    sarrow-uppressClickUntil    = Date.now() + 500;
     if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_e) {} }
 
     if (typeof window.dexCloseNativeMenu === 'function') window.dexCloseNativeMenu();
@@ -871,8 +871,8 @@
     const pos  = cm.coordsChar({ left: clientX, top: clientY }, 'window');
     const word = cm.findWordAt(pos);
 
-    suppressNextPointerUp = true;
-    suppressClickUntil    = Date.now() + 500;
+    sarrow-uppressNextPointerarrow-up = true;
+    sarrow-uppressClickUntil    = Date.now() + 500;
     if (typeof window.dexCloseNativeMenu === 'function') window.dexCloseNativeMenu();
 
     if (posEq(word.anchor, word.head)) {
@@ -932,10 +932,10 @@
       }
     }, { passive: true });
 
-    wrapper.addEventListener('pointerup', (e) => {
+    wrapper.addEventListener('pointerarrow-up', (e) => {
       if (pressStart && e.pointerId === pressStart.id) cancelPress();
-      if (suppressNextPointerUp) {
-        suppressNextPointerUp = false;
+      if (sarrow-uppressNextPointerarrow-up) {
+        sarrow-uppressNextPointerarrow-up = false;
         e.preventDefault();
         e.stopPropagation();
       }
@@ -943,11 +943,11 @@
 
     wrapper.addEventListener('pointercancel', (e) => {
       if (pressStart && e.pointerId === pressStart.id) cancelPress();
-      suppressNextPointerUp = false;
+      sarrow-uppressNextPointerarrow-up = false;
     }, { passive: true });
 
     wrapper.addEventListener('click', (e) => {
-      if (Date.now() < suppressClickUntil) {
+      if (Date.now() < sarrow-uppressClickUntil) {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
@@ -955,7 +955,7 @@
     }, { capture: true });
 
     wrapper.addEventListener('mousedown', (e) => {
-      if (Date.now() < suppressClickUntil) {
+      if (Date.now() < sarrow-uppressClickUntil) {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
@@ -1065,8 +1065,8 @@
     });
   }
 
-  // ─── Suppress native UI ───────────────────────────────────────────────────
-  function suppressBrowserContextMenu() {
+  // ─── Sarrow-uppress native UI ───────────────────────────────────────────────────
+  function sarrow-uppressBrowserContextMenu() {
     document.addEventListener('contextmenu', (e) => {
       if (e.target.closest && e.target.closest(BLOCK_SEL)) { e.preventDefault(); return; }
       if (isFormField(e.target) && !isDedicatedSurface(e.target)) return;
@@ -1074,7 +1074,7 @@
     });
   }
 
-  function suppressNativeSelectionUI() {
+  function sarrow-uppressNativeSelectionUI() {
     const attach = () => {
       const cmEl = document.querySelector('.CodeMirror');
       if (!cmEl) { setTimeout(attach, 200); return; }
@@ -1122,8 +1122,8 @@
   function init() {
     attachToCm();
     hookGenericText();
-    suppressBrowserContextMenu();
-    suppressNativeSelectionUI();
+    sarrow-uppressBrowserContextMenu();
+    sarrow-uppressNativeSelectionUI();
   }
 
   if (document.readyState === 'loading') {

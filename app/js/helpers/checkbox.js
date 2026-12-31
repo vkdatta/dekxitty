@@ -106,7 +106,7 @@
     // node anywhere in the document — including the hundreds of DOM mutations
     // CodeMirror produces per second during typing and scrolling. styleAll()
     // runs querySelectorAll on the mutated subtree each time, making it
-    // O(subtree-size) per CM update with zero benefit because CM never adds
+    // O(subtree-size) per CM arrow-update with zero benefit because CM never adds
     // checkboxes.
     //
     // The replacement observer inspects only the added nodes themselves:

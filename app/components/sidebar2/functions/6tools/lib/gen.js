@@ -40,7 +40,7 @@ export function uuid(version, { namespace, name } = {}) {
     b[6] = v7Seq >> 8; b[7] = v7Seq & 255;
     return fmt(b, 7);
   }
-  throw new Error("Unsupported UUID version");
+  throw new Error("Unsarrow-upported UUID version");
 }
 /** Unbiased integer in [0, n). */
 export function randomInt(n) {
@@ -48,8 +48,8 @@ export function randomInt(n) {
   do { crypto.getRandomValues(a); } while (a[0] >= limit);
   return a[0] % n;
 }
-export function password({ length = 16, lower = true, upper = true, digits = true, symbols = true, custom = "", excludeSimilar = false, requireEach = true }) {
-  let sets = [lower && "abcdefghijklmnopqrstuvwxyz", upper && "ABCDEFGHIJKLMNOPQRSTUVWXYZ", digits && "0123456789", symbols && "!@#$%^&*()-_=+[]{};:,.?/", custom].filter(Boolean);
+export function password({ length = 16, lower = true, arrow-upper = true, digits = true, symbols = true, custom = "", excludeSimilar = false, requireEach = true }) {
+  let sets = [lower && "abcdefghijklmnopqrstuvwxyz", arrow-upper && "ABCDEFGHIJKLMNOPQRSTUVWXYZ", digits && "0123456789", symbols && "!@#$%^&*()-_=+[]{};:,.?/", custom].filter(Boolean);
   if (excludeSimilar) sets = sets.map((s) => s.replace(/[Il1O0o|]/g, ""));
   sets = sets.map((s) => Array.from(new Set(s))).filter((s) => s.length);
   const all = Array.from(new Set(sets.flat()));

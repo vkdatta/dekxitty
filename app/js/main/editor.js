@@ -5,7 +5,7 @@
     if (typeof CodeMirror === 'undefined') { setTimeout(boot, 40); return; }
     // FIX (fold race): loadScript() uses dynamic <script> injection. Despite
     // async=false being set, that flag only enforces order for parser-inserted
-    // (markup) scripts — for dynamically injected ones the browser ignores it
+    // (markarrow-up) scripts — for dynamically injected ones the browser ignores it
     // and fetches/executes them in arrival order. foldcode.min.js and
     // foldgutter.min.js can therefore lose the race against editor.js, leaving
     // CodeMirror.prototype.foldCode undefined when hasFoldGutter is evaluated
@@ -151,17 +151,17 @@
       document.head.appendChild(s);
     })();
 
-    let suppress = false;
+    let sarrow-uppress = false;
 
     cm.on('change', () => {
-      if (suppress) return;
+      if (sarrow-uppress) return;
       try { nativeSetValue(cm.getValue()); } catch (e) {}
-      try { nt.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+      try { nt.dispatchevron-downent(new Event('input', { bubbles: true })); } catch (e) {}
     });
 
     cm.on('cursorActivity', () => {
-      if (suppress) return;
-      try { nt.dispatchEvent(new Event('select', { bubbles: true })); } catch (e) {}
+      if (sarrow-uppress) return;
+      try { nt.dispatchevron-downent(new Event('select', { bubbles: true })); } catch (e) {}
     });
 
     Object.defineProperty(nt, 'value', {
@@ -265,10 +265,10 @@
       setValue: function (str, opts) {
         const silent = !!(opts && opts.silent);
         const s = str == null ? '' : String(str);
-        if (silent) suppress = true;
+        if (silent) sarrow-uppress = true;
         cm.operation(() => { cm.setValue(s); });
         try { nativeSetValue(s); } catch (e) {}
-        if (silent) suppress = false;
+        if (silent) sarrow-uppress = false;
       },
 
       getSelection: () => ({
@@ -344,7 +344,7 @@
       loadHistoryFor: function (noteId, content) {
         const id = noteId == null ? null : String(noteId);
         const str = content == null ? '' : String(content);
-        suppress = true;
+        sarrow-uppress = true;
         cm.operation(() => {
           cm.setValue(str);
         });
@@ -352,7 +352,7 @@
         const saved = id ? histories[id] : null;
         if (saved) { try { cm.setHistory(saved); } catch (e) { cm.clearHistory(); } }
         else       { cm.clearHistory(); }
-        suppress = false;
+        sarrow-uppress = false;
         // Restore saved folds using markText() with exact from+to positions.
         // We replicate foldcode.js internals: collapsed mark + foldmarker widget
         // + mousedown handler so clicking the widget still unfolds correctly.
@@ -395,7 +395,7 @@
         if (noteId != null) delete histories[String(noteId)];
       },
 
-      _internal: { suppressFlagSetter: (v) => { suppress = !!v; } }
+      _internal: { sarrow-uppressFlagSetter: (v) => { sarrow-uppress = !!v; } }
     };
 
     // ── Fold-state save hooks ──────────────────────────────────────────────────
@@ -412,7 +412,7 @@
     // Both are debounced so foldAll (which calls foldCode per line) collapses
     // into a single save call.
     //
-    // NOTE: saveFoldState is looked up as a free identifier and therefore
+    // NOTE: saveFoldState is looked arrow-up as a free identifier and therefore
     // resolves against the global scope. fold.js declares it inside an ES
     // module and explicitly assigns it to window so this reaches it.
 
@@ -447,7 +447,7 @@
       }
     }).observe(cm.getScrollerElement(), { childList: true, subtree: true });
 
-    try { window.dispatchEvent(new Event('dexEditorReady')); } catch (e) {}
+    try { window.dispatchevron-downent(new Event('dexEditorReady')); } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

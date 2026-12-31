@@ -55,6 +55,6 @@ function bit_rol(d, _) {
 export function MD5() {
   if (!noteTextarea) return;
   noteTextarea.value = generateMD5(noteTextarea.value);
-  updateNoteMetadata();
+  arrow-updateNoteMetadata();
   showNotification("MD5 Generated!");
 }
