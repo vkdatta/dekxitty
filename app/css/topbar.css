@@ -1,0 +1,233 @@
+/* ── TOPBAR ─────────────────────────────────────────────────────────
+   Shape: hanging "tab" glued to the top screen edge. Where it meets the
+   edge the outline flares outward in a concave curve (--tab-flare); the two
+   free bottom corners are big convex rounds (--tab-radius). The whole shape
+   is painted with gradient layers on the element itself, so it works at any
+   width with no SVG/JS and nothing is clipped by overflow.
+   Layout: [close] [section flex:1 centered] [expand]
+   ────────────────────────────────────────────────────────────────── */
+
+/* ── Top-edge hotspot: invisible, reopens bar when closed ── */
+.topbar-edge-hotspot {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 3px;
+  background: transparent;
+  border: 0;
+  border-radius: 0 0 999px 999px;
+  cursor: pointer;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.5;
+  transition:
+    width  .22s cubic-bezier(.4,0,.2,1),
+    height .22s cubic-bezier(.4,0,.2,1),
+    background .22s ease,
+    opacity .18s ease;
+}
+body.topbar-closed .topbar-edge-hotspot { pointer-events: auto; }
+.topbar-edge-hotspot:hover,
+.topbar-edge-hotspot:focus-visible {
+  width: 58px;
+  height: 18px;
+  background: color-mix(in srgb, var(--c-white) 10%, transparent);
+  opacity: 1;
+}
+@media (hover: none), (pointer: coarse) {
+  .topbar-edge-hotspot {
+    width: 72px;
+    height: 34px;
+    background: color-mix(in srgb, var(--c-white) 06%, transparent);
+    opacity: 0.72;
+  }
+  .topbar-edge-hotspot:hover { width: 72px; height: 34px; }
+}
+
+/* ── Bar wrapper ── */
+.topbar {
+  --sh: var(--shape-bg);
+  --F: var(--tab-flare);
+  --R: var(--tab-radius);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(100vw, 520px);
+  height: var(--topbar-height);
+  padding: 6px calc(var(--F) + 8px) 6px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  z-index: 100;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-image:
+    linear-gradient(var(--sh), var(--sh)),                                                          /* body (left/right of centre) */
+    linear-gradient(var(--sh), var(--sh)),                                                          /* body (full-height centre)   */
+    radial-gradient(circle at 100% 0, var(--sh) var(--R), transparent calc(var(--R) + 1px)),       /* bottom-left  convex round   */
+    radial-gradient(circle at 0 0,    var(--sh) var(--R), transparent calc(var(--R) + 1px)),       /* bottom-right convex round   */
+    radial-gradient(circle at 0 100%,    transparent var(--F), var(--sh) calc(var(--F) + 1px)),    /* top-left  concave flare     */
+    radial-gradient(circle at 100% 100%, transparent var(--F), var(--sh) calc(var(--F) + 1px));    /* top-right concave flare     */
+  background-size:
+    calc(100% - 2 * var(--F)) calc(100% - var(--R)),
+    calc(100% - 2 * var(--F) - 2 * var(--R)) 100%,
+    var(--R) var(--R),
+    var(--R) var(--R),
+    var(--F) var(--F),
+    var(--F) var(--F);
+  background-position:
+    var(--F) 0,
+    calc(var(--F) + var(--R)) 0,
+    var(--F) 100%,
+    calc(100% - var(--F)) 100%,
+    0 0,
+    100% 0;
+  transform: translateY(0);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Closed state: slide the whole tab (flares included) up off-screen ── */
+body.topbar-closed .topbar {
+  transform: translateY(-105%);
+  pointer-events: none !important;
+}
+body.topbar-closed .note-app-container { padding-top: 10px; }
+
+/* ── Expand control (left end, order 1) ── */
+.topbar-expand {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-text-faint);
+  cursor: pointer;
+  order: 1;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+.topbar-expand delluna-icon svg,
+.topbar-expand delluna-icon svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.topbar-expand:hover  { background: color-mix(in srgb, var(--c-white) 06%, transparent); color: var(--c-white); }
+.topbar-expand:hover delluna-icon svg,
+.topbar-expand:hover delluna-icon svg * {
+  fill: var(--c-white);
+  stroke: var(--c-white);
+}
+.topbar-expand:active { transform: scale(0.9); }
+.topbar-expand:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -4px; }
+
+/* ── Nav section (centre, order 2) ── */
+.topbar-section {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  justify-content: safe center;
+  gap: 2px;
+  order: 2;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topbar-section::-webkit-scrollbar { display: none; }
+
+/* ── Close control (right end, order 3) ── */
+.topbar-close {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-text-faint);
+  cursor: pointer;
+  order: 3;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+.topbar-close delluna-icon svg,
+.topbar-close delluna-icon svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.topbar-close:hover  { background: color-mix(in srgb, var(--c-white) 06%, transparent); color: var(--c-white); }
+.topbar-close:hover delluna-icon svg,
+.topbar-close:hover delluna-icon svg * {
+  fill: var(--c-white);
+  stroke: var(--c-white);
+}
+.topbar-close:active { transform: scale(0.9); }
+.topbar-close:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -4px; }
+
+/* ── Icon items ── */
+.topbar-button {
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 52px;        /* template: bar-h .icon-item height = 52px */
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-text-faint);
+  cursor: pointer;
+  transition: color .16s ease, transform .16s ease, background .16s ease;
+}
+.topbar-button delluna-icon svg,
+.topbar-button delluna-icon svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.topbar-button:hover  { color: var(--c-white); background: color-mix(in srgb, var(--c-white) 06%, transparent); }
+.topbar-button:hover delluna-icon svg,
+.topbar-button:hover delluna-icon svg * {
+  fill: var(--c-white);
+  stroke: var(--c-white);
+}
+.topbar-button:active { transform: scale(.88); }
+.topbar-button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -6px; }
+
+/* Active indicator — bottom dot, per template .bar-h .icon-item.active::after */
+.topbar-button.active { color: var(--c-white); }
+.topbar-button.active delluna-icon svg,
+.topbar-button.active delluna-icon svg * {
+  fill: var(--c-white);
+  stroke: var(--c-white);
+}
+.topbar-button.active::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 6px;
+  width: 15px; height: 2px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--c-white);
+}
+
+/* ── FM mode: whole topbar suppressed (merged into left bar) ── */
+body.mode-filemanager .topbar              { display: none !important; }
+body.mode-filemanager .topbar-edge-hotspot { display: none !important; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .topbar { width: 100vw; }
+}

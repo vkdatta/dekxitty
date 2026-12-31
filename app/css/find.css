@@ -1,0 +1,439 @@
+.find-replace-container {
+  background: var(--c-black);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(2dvh + 60px);
+  top: 0;
+}
+.find-replace-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  flex-shrink: 0;
+}
+.find-replace-search-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--c-panel-2);
+  color: var(--c-white);
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Source Code Pro", monospace;
+  transition: box-shadow var(--transition-speed),
+    transform var(--transition-speed), background var(--transition-speed);
+}
+.find-replace-search-bar delluna-icon svg,
+.find-replace-search-bar delluna-icon svg * {
+  fill: var(--c-white);
+  stroke: var(--c-white);
+}
+.find-replace-search-bar:focus-within {
+  box-shadow: 0 0 0 var(--focus-ring) color-mix(in srgb, var(--c-accent) 08%, transparent);
+  border-color: color-mix(in srgb, var(--c-accent) 18%, transparent);
+  transform: translateY(-1px);
+}
+.find-replace-mode-switch {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  padding-right: 6px;
+  border-right: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.find-replace-inputs-wrapper {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 50px;
+}
+.find-replace-text-input {
+  flex: 1;
+  height: 28px;
+  background: transparent;
+  border: none;
+  color: var(--c-white);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  padding: 4px 6px;
+  min-width: 0;
+}
+.find-replace-text-input:focus {
+  border: none;
+  outline: none;
+}
+.find-replace-mode-replace #find-replace-find-input {
+  display: none;
+}
+.find-replace-mode-find #find-replace-replace-input {
+  display: none;
+}
+.find-replace-shared-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.find-replace-icon-button {
+  background: transparent;
+  border: none;
+  color: var(--c-text-faint);
+  cursor: pointer;
+  padding: var(--btn-padding);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+  flex-shrink: 0;
+}
+.find-replace-icon-button delluna-icon svg,
+.find-replace-icon-button delluna-icon svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.find-replace-icon-button.active {
+  color: var(--c-green);
+}
+.find-replace-icon-button.active delluna-icon svg,
+.find-replace-icon-button.active delluna-icon svg * {
+  fill: var(--c-green);
+  stroke: var(--c-green);
+}
+.find-replace-main-button {
+  background: var(--c-panel-2);
+  color: var(--c-white);
+  padding: var(--btn-padding);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: 0.15s;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  outline: none;
+  border-radius: 8px;
+}
+.find-replace-main-button delluna-icon svg,
+.find-replace-main-button delluna-icon svg * {
+  fill: var(--c-white);
+  stroke: var(--c-white);
+}
+.find-replace-main-button.active {
+  color: var(--c-black);
+}
+.find-replace-main-button.active delluna-icon svg,
+.find-replace-main-button.active delluna-icon svg * {
+  fill: var(--c-black);
+  stroke: var(--c-black);
+}
+.find-replace-controls-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px 6px 6px;
+  flex-wrap: wrap;
+  margin-top: -1px;
+}
+.find-replace-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.find-replace-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--c-panel-3);
+  margin: 0 8px;
+}
+.find-replace-count-label {
+  font-size: 11px;
+  color: var(--c-text-faint);
+  min-width: 40px;
+  text-align: center;
+  user-select: none;
+}
+.find-replace-range-input {
+  width: calc(100dvw / 3);
+  background: var(--c-panel-2);
+  color: var(--c-white);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: 0.15s;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  outline: none;
+  border-radius: 8px;
+}
+.find-replace-all-indicator {
+  font-size: 10px;
+  font-weight: 700;
+  margin: 0 4px;
+  user-select: none;
+}
+.hl-match {
+  background: var(--c-accent) !important;
+  color: var(--c-black) !important;
+  border-radius: 2px !important;
+  padding: 0 0px !important;
+  display: inline !important;
+}
+.hl-current {
+  background: var(--c-green) !important;
+  color: var(--c-black) !important;
+  border-radius: 2px !important;
+  padding: 0 0px !important;
+  display: inline !important;
+}
+.find-replace-hidden {
+  display: none !important;
+}
+.find-replace-on-top {
+  position: fixed !important;
+  top: 10px !important;
+  left: 16px !important;
+  right: 16px !important;
+  margin: 0 auto !important;
+  max-width: calc(100% - 32px) !important;
+  z-index: 4000 !important;
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--c-black) 60%, transparent);
+  background: color-mix(in srgb, var(--c-black) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c-white) 8%, transparent);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.find-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow-y: scroll;
+  font-family: "Source Code Pro", monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-word;
+  tab-size: 4;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scrollbar-width: 0;
+  scrollbar-color: var(--c-black) transparent;
+  contain: layout style;
+  will-change: scroll-position;
+}
+.find-backdrop {
+  background: transparent;
+  color: var(--c-danger);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.find-backdrop::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+.find-backdrop::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--c-white) 30%, transparent);
+  border-radius: 4px;
+}
+.find-backdrop::-webkit-scrollbar {
+  display: none;
+}
+#findBackdrop {
+  font-family: Source Code Pro;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  tab-size: 4;
+  padding: 15px;
+  margin: 0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+  color: transparent;
+  z-index: 1;
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+#workflowList,
+#batchActionList,
+#workflowFnParams {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.workflow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--c-panel-2);
+  border: 1px solid var(--c-border);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.workflow-row:hover { background: var(--c-panel-3); }
+.workflow-info { flex: 1; min-width: 0; }
+.workflow-name {
+  color: var(--c-white);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workflow-meta {
+  color: var(--c-text-faint);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.workflow-meta delluna-icon svg,
+.workflow-meta delluna-icon svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.workflow-edit {
+  background: transparent;
+  border: none;
+  color: var(--c-text-dim);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.workflow-edit delluna-icon svg,
+.workflow-edit delluna-icon svg * {
+  fill: var(--c-text-dim);
+  stroke: var(--c-text-dim);
+}
+.workflow-edit:hover { color: var(--c-accent); background: var(--c-border-soft); }
+.workflow-edit:hover delluna-icon svg,
+.workflow-edit:hover delluna-icon svg * {
+  fill: var(--c-accent);
+  stroke: var(--c-accent);
+}
+.workflow-empty {
+  color: var(--c-text-faint);
+  font-size: 13.5px;
+  padding: 16px 4px;
+  text-align: center;
+}
+
+#workflowStepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+.workflow-step-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.workflow-step-params {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 0 4px 26px;
+}
+.workflow-step-params:empty { display: none; }
+.workflow-param { display: flex; flex-direction: column; gap: 4px; }
+.workflow-param-check { flex-direction: row; align-items: center; gap: 8px; }
+.workflow-param-check .modal-input { flex: none; width: auto; }
+.workflow-param .modal-input { width: 100%; box-sizing: border-box; }
+.workflow-step-row .modal-input { flex: 1; min-width: 0; }
+.workflow-step-arrow {
+  color: var(--c-text-faint);
+  flex-shrink: 0;
+}
+.workflow-step-arrow delluna-icon svg,
+.workflow-step-arrow delluna-icon svg *,
+delluna-icon.workflow-step-arrow svg,
+delluna-icon.workflow-step-arrow svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.workflow-step-row-fn .custom-dropdown { flex: 1; min-width: 0; }
+.workflow-step-kind-icon {
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+.workflow-step-kind-icon delluna-icon svg,
+.workflow-step-kind-icon delluna-icon svg *,
+delluna-icon.workflow-step-kind-icon svg,
+delluna-icon.workflow-step-kind-icon svg * {
+  fill: var(--c-accent);
+  stroke: var(--c-accent);
+}
+.workflow-step-remove {
+  background: transparent;
+  border: none;
+  color: var(--c-text-faint);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+.workflow-step-remove delluna-icon svg,
+.workflow-step-remove delluna-icon svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.workflow-step-remove:hover { color: var(--c-danger); background: color-mix(in srgb, var(--c-danger) 10%, transparent); }
+.workflow-step-remove:hover delluna-icon svg,
+.workflow-step-remove:hover delluna-icon svg * {
+  fill: var(--c-danger);
+  stroke: var(--c-danger);
+}
+
+.workflow-add-row { display: flex; gap: 8px; margin-top: 6px; }
+.workflow-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

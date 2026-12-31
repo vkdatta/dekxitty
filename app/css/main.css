@@ -1,0 +1,182 @@
+html,
+body,
+* {
+  -webkit-touch-callout: none !important;
+}
+input, textarea, [contenteditable] {
+  -webkit-touch-callout: default !important;
+}
+.CodeMirror,
+.CodeMirror textarea {
+  -webkit-touch-callout: none !important;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+input::placeholder { text-transform: none; }
+
+html {
+  height: 100%;
+  font-size: 16px;
+}
+body {
+  background: var(--primary);
+  color: var(--color);
+  font-family: classy;
+  min-height: 100%;
+  height: 100%;
+  line-height: 1.6;
+}
+button { font-family: classy; }
+
+.note-app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  opacity: 0;
+  transform: translateY(0);
+  animation: fadeInUp 0.8s ease-out 0.2s forwards;
+  background: 0;
+  /* topbar is glued to the top edge: height 64px + 10px gap */
+  padding-top: calc(var(--topbar-height) + 10px);
+  margin: 0;
+}
+
+
+#noteAppContainer { display: none; }
+
+
+
+.text-area-wrapper .CodeMirror {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 14px;
+  background: transparent;
+}
+.text-area-wrapper .CodeMirror-scroll { min-height: 100%; }
+
+/* Editor background matches the site's base surface (--c-black, same as the
+   page); the gutter below uses a different surface (--c-panel) so it stands
+   out. Editor themes (cm-themes.css) colour text only. */
+.text-area-wrapper .CodeMirror,
+.text-area-wrapper .CodeMirror .CodeMirror-gutter-filler,
+.text-area-wrapper .CodeMirror .CodeMirror-scrollbar-filler {
+  background: var(--editor-bg) !important;
+}
+/* ── Gutter: left-edge tab (concave flares at top/bottom, convex round on the right) ──
+   CodeMirror keeps .CodeMirror-gutters as one tall box (min-height:100%), so the
+   outline is painted with gradient layers on that box. The lines get matching
+   vertical padding so the first/last number sits inside the body, not in a flare. */
+.text-area-wrapper .CodeMirror {
+  --gutter-bg: var(--editor-gutter);
+  --editor-pad-x: 12px;
+  --gF: 12px;
+  --gR: 16px;
+}
+.text-area-wrapper .CodeMirror-lines { padding: 10px 0; }
+.text-area-wrapper .CodeMirror:not(.dex-no-gutter) .CodeMirror-lines { padding: calc(var(--gF) + 8px) 0; }
+.text-area-wrapper .CodeMirror pre.CodeMirror-line,
+.text-area-wrapper .CodeMirror pre.CodeMirror-line-like { padding: 0 var(--editor-pad-x); }
+.text-area-wrapper .CodeMirror .CodeMirror-gutters {
+  --sh: var(--gutter-bg);
+  border: 0 !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-origin: border-box !important;
+  background-image:
+    linear-gradient(var(--sh), var(--sh)),
+    linear-gradient(var(--sh), var(--sh)),
+    radial-gradient(circle at 0 100%, var(--sh) var(--gR), transparent calc(var(--gR) + 1px)),
+    radial-gradient(circle at 0 0,    var(--sh) var(--gR), transparent calc(var(--gR) + 1px)),
+    radial-gradient(circle at 100% 0,    transparent var(--gF), var(--sh) calc(var(--gF) + 1px)),
+    radial-gradient(circle at 100% 100%, transparent var(--gF), var(--sh) calc(var(--gF) + 1px)) !important;
+  background-size:
+    calc(100% - var(--gR)) calc(100% - 2 * var(--gF)),
+    100% calc(100% - 2 * var(--gF) - 2 * var(--gR)),
+    var(--gR) var(--gR),
+    var(--gR) var(--gR),
+    var(--gF) var(--gF),
+    var(--gF) var(--gF) !important;
+  background-position:
+    0 var(--gF),
+    0 calc(var(--gF) + var(--gR)),
+    100% var(--gF),
+    100% calc(100% - var(--gF)),
+    0 0,
+    0 100% !important;
+}
+.text-area-wrapper .CodeMirror .CodeMirror-linenumber { padding: 0 8px 0 10px; }
+
+/* Line numbers follow the theme (--cm-linenum is derived in cm-themes.css);
+   the old fixed colours are only the fallback when no theme is active. */
+html[data-cm-tone="dark"] .CodeMirror-linenumber,
+html:not([data-cm-tone]) .CodeMirror-linenumber {
+  color: var(--cm-linenum, color-mix(in srgb, var(--c-white) 50%, transparent)) !important;
+}
+
+html[data-cm-tone="light"] .CodeMirror-linenumber {
+  color: var(--cm-linenum, #1a1a1a) !important;
+}
+
+#noteTextarea { display: none !important; }
+#noteBackdrop { display: none !important; }
+
+.CodeMirror.ink-vanish, .CodeMirror.ink-appear { pointer-events: none; }
+
+.pane-empty-state {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+  background: var(--primary);
+}
+.pane-empty-state.show { display: flex; }
+#textAreaWrapper.pane-empty .CodeMirror { visibility: hidden; }
+
+delluna-icon.pane-empty-icon { width: 42px; height: 42px; opacity: 0.6; }
+delluna-icon.pane-empty-icon svg,
+delluna-icon.pane-empty-icon svg * {
+  fill: var(--c-text-faint);
+  stroke: var(--c-text-faint);
+}
+.pane-empty-text { font-size: 14px; color: var(--c-text-faint); }
+
+/* FIX (empty gutter): when line numbers are disabled, setLineNumbers() sets
+ * the dex-no-gutter class on the CM wrapper and collapses gutters[] to [].
+ * The .CodeMirror-gutters div still exists in the DOM at that point, and the
+ * themed background rules above (which use !important) would otherwise paint
+ * a visible strip even with no columns inside it.  This rule wins via higher
+ * specificity (three class selectors vs the two above) and hides the container
+ * entirely.  The fold-gutter addon remains active; it simply renders no column
+ * while its name is absent from the gutters[] array. */
+.CodeMirror.dex-no-gutter .CodeMirror-gutters {
+  display: none !important;
+}
+
+button, image {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+input, textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
