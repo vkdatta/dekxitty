@@ -5,6 +5,7 @@
 @import "./misc.css";
 @import "./textarea.css";
 @import "./topbar.css";
+@import "../components/dpad/pad.css";
 @import "./home.css";
 @import "./asteroid.css";
 @import "./fonts.css";

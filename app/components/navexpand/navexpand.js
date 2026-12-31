@@ -18,8 +18,9 @@ var DEX_DEPTS = {
       { id: "undoBtn",                  icon: "undo",              label: "Undo",        hidden: false },
       { id: "redoBtn",                  icon: "redo",              label: "Redo",        hidden: false },
       { id: "topbarHome",               icon: "home",     label: "Home",        hidden: false },
-      { id: "topbarFullscreen",         icon: "fullscreen",        label: "Full Screen", hidden: false },
-      { id: "voldemortToggle",          icon: "import-contacts",   label: "Tom Riddle",  hidden: false },
+      { id: "topbarFullscreen",         icon: "fullscreen",        label: "Full Screen", hidden: true },
+      { id: "voldemortToggle",          icon: "import-contacts",   label: "Tom Riddle",  hidden: true },
+      { id: "dpadToggle",               icon: "circle",            label: "Dpad",        hidden: false },
       { id: "sidebar1Toggle",           icon: "view-object-track", label: "Sidebar",     hidden: false },
       { id: "secondary-sidebar-button", icon: "view-cozy",         label: "Sidebar 2",   hidden: false }
     ]}
@@ -103,6 +104,9 @@ function dexApplyBarState(barId) {
 /* -- Restore from localStorage (runs as IIFE - bar elements are
    above the script in DOM so getElementById works immediately)  */
 (function dexRestoreState() {
+  // One time only: ignore the old saved visibility of the two items that are now off by default.
+  var reset = false;
+  try { reset = !localStorage.getItem("dex-dept-mig-dpad"); } catch(e) {}
   ["topbar","fm"].forEach(function(barId) {
     try {
       var rawDepts = localStorage.getItem("dex-dept-state-" + barId);
@@ -116,6 +120,7 @@ function dexApplyBarState(barId) {
           dept.items.forEach(function(item) {
             if (!sd.items) return;
             for (var j = 0; j < sd.items.length; j++) {
+              if (reset && (item.id === "topbarFullscreen" || item.id === "voldemortToggle")) break;
               if (sd.items[j].id === item.id) { item.hidden = sd.items[j].hidden; break; }
             }
           });
@@ -125,6 +130,7 @@ function dexApplyBarState(barId) {
     } catch(e) {}
     dexApplyBarState(barId);
   });
+  try { localStorage.setItem("dex-dept-mig-dpad", "1"); } catch(e) {}
 })();
 
 /* -- Open / Close ------------------------------------------------ */
