@@ -17,7 +17,7 @@ var DEX_DEPTS = {
     { id: "tb-tools", name: "Editor Tools", icon: "edit", items: [
       { id: "undoBtn",                  icon: "undo",              label: "Undo",        hidden: false },
       { id: "redoBtn",                  icon: "redo",              label: "Redo",        hidden: false },
-      { id: "topbarHome",               icon: "home-app-logo",     label: "Home",        hidden: false },
+      { id: "topbarHome",               icon: "home",     label: "Home",        hidden: false },
       { id: "topbarFullscreen",         icon: "fullscreen",        label: "Full Screen", hidden: false },
       { id: "voldemortToggle",          icon: "import-contacts",   label: "Tom Riddle",  hidden: false },
       { id: "sidebar1Toggle",           icon: "view-object-track", label: "Sidebar",     hidden: false },
@@ -25,8 +25,8 @@ var DEX_DEPTS = {
     ]}
   ],
   fm: [
-    { id: "fm-nav", name: "Navigation", icon: "home-app-logo", items: [
-      { id: "fmHome",           icon: "home-app-logo",     label: "Home",           hidden: false },
+    { id: "fm-nav", name: "Navigation", icon: "home", items: [
+      { id: "fmHome",           icon: "home",     label: "Home",           hidden: false },
       { id: "fmSidebar1Toggle", icon: "view-object-track", label: "Toggle Browser", hidden: false }
     ]},
     { id: "fm-tools", name: "Tools", icon: "tune", items: [

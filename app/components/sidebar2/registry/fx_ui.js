@@ -119,7 +119,7 @@
         </div>
         <div class="gf-header-right">
           <button class="gf-db-btn" id="gfDbBtn" title="Switch database">
-            ${icIcon('square_swap')}
+            ${icIcon('swap')}
             <span id="gfDbLabel">MASTER</span>
             <span class="gf-db-count" id="gfDbCount">0</span>
           </button>
@@ -546,7 +546,7 @@
     }
 
     if (!filtered.length) {
-      container.innerHTML = `<div class="gf-empty">${icIcon('search_off')} No functions found.</div>`;
+      container.innerHTML = `<div class="gf-empty"><delluna-icon name="magnifying-glass" badge="x" badge-size="50%" badge-position="109.5% 109.5%" badge-bg="transparent" badge-color="#17181a" badge-cut badge-gap="4%"></delluna-icon> No functions found.</div>`;
       return;
     }
 
@@ -562,7 +562,7 @@
           <div class="gf-fn-actions">
             <button class="gf-pin-btn${pinned ? ' pinned' : ''}" data-fn-id="${fn.id}"
               title="${pinned ? 'Unpin from sidebar' : 'Pin to sidebar'}"
-            >${pinned ? `<delluna-icon name="star-fill" class="gf-pin-star"></delluna-icon>` : icIcon('star_border')}</button>
+            >${pinned ? `<delluna-icon name="star-fill" class="gf-pin-star"></delluna-icon>` : icIcon('star')}</button>
             ${!isUser
               ? `<button class="gf-add-btn${inUser ? ' added' : ''}" data-fn-id="${fn.id}"
                    title="${inUser ? 'In User DB' : 'Add to User DB'}"${inUser ? ' disabled' : ''}
@@ -602,7 +602,7 @@
         togglePin({ onclick: fn.onclick, icon: fn.icon, text: fn.name });
         const nowPinned = isPinned(fn.onclick);
         btn.classList.toggle('pinned', nowPinned);
-        btn.innerHTML = nowPinned ? `<delluna-icon name="star-fill" class="gf-pin-star"></delluna-icon>` : icIcon('star_border');
+        btn.innerHTML = nowPinned ? `<delluna-icon name="star-fill" class="gf-pin-star"></delluna-icon>` : icIcon('star');
         btn.title     = nowPinned ? 'Unpin from sidebar' : 'Pin to sidebar';
       });
     });

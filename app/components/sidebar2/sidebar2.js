@@ -217,7 +217,7 @@
         <delluna-icon name="category"></delluna-icon>
         <span class="secondary-sidebar-label">Categories</span>
       </span>
-      <delluna-icon name="maximize" class="secondary-sidebar-chevron"></delluna-icon>`;
+      <delluna-icon name="chevron-down" class="secondary-sidebar-chevron"></delluna-icon>`;
 
     const outerContent = document.createElement('div');
     outerContent.id        = 'sidebar2Categories';
@@ -289,7 +289,7 @@
         ${iconHtml}
         <span class="secondary-sidebar-label">${escHtml(node.name)}</span>
       </span>
-      <delluna-icon name="maximize" class="secondary-sidebar-chevron"></delluna-icon>`;
+      <delluna-icon name="chevron-down" class="secondary-sidebar-chevron"></delluna-icon>`;
 
     const subList = document.createElement('div');
     subList.className = 'secondary-sidebar-sub-list';
@@ -485,7 +485,7 @@
     left.className = 'secondary-sidebar-left';
 
     const ic = document.createElement('delluna-icon');
-    ic.setAttribute('name', 'function_arrow');
+    ic.setAttribute('name', 'function-arrow');
 
     const label = document.createElement('span');
     label.className   = 'secondary-sidebar-label';

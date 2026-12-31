@@ -20,7 +20,7 @@ export function createFindAndReplace() {
     suspendSearch: false,
     preferredAnchor: null
   };
-  const modeIconMap = { find: "location_searching", replace: "cached" };
+  const modeIconMap = { find: "crosshair", replace: "refresh" };
   const replaceBtnTexts = ["Replace", "Range", "Replace All"];
   let searchDebounceTimer = null;
   let contentDebounceTimer = null;

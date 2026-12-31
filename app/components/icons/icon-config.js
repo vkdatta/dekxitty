@@ -1,11 +1,8 @@
-// This site's DexIcons config — load after icons.js. Global default is
-// 'plasma' (the plurality of your earlier per-icon picks in the old
-// myvariation1.js bake); the icons below are the ones that picked something
-// else, so they're the only entries that need listing. Everything not named
-// here (copy, download, bolt, ... ) inherits 'plasma' from the default.
+// This site's Delluna icon config - load after delluna.js. Global default is
+// 'og'; the icons below list their own variant.
 if (window.Delluna) {
   window.Delluna.configure({
-    variant: 'plasma',
+    variant: 'og',
     icons: {
       folder: { variant: 'circuit' },
       file: { variant: 'circuit' },
@@ -28,7 +25,7 @@ if (window.Delluna) {
       // keyed by name, so this applies site-wide (file manager bar, expanded
       // navigation, sidebars ...), not just inside #topbar.
       x:                 { variant: 'og' },  // topbar close
-      'home-app-logo':   { variant: 'og' },
+      home:     { variant: 'og' },
       fullscreen:        { variant: 'og' },
       'import-contacts': { variant: 'og' },  // Tom Riddle / voldemort toggle
       'view-object-track': { variant: 'og' },  // sidebar 1
