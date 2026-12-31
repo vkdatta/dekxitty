@@ -38,7 +38,7 @@
 
   // Icons
 
-  loadScript("https://cdn.jsdelivr.net/gh/vkdatta/delluna@v0.0.121/dist/delluna.js");
+  loadScript("https://cdn.jsdelivr.net/gh/vkdatta/delluna@v0.0.96/dist/delluna.js");
   loadScript(APP + "components/icons/icon-config.js");
 
   // Notch (bottom-right notifications)
